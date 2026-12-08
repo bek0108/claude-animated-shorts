@@ -1,0 +1,692 @@
+[
+{
+"word": "In",
+"start": 0.0,
+"end": 0.205
+},
+{
+"word": "1886",
+"start": 0.205,
+"end": 1.794
+},
+{
+"word": "a",
+"start": 1.794,
+"end": 1.923
+},
+{
+"word": "sick",
+"start": 1.923,
+"end": 2.291
+},
+{
+"word": "pharmacist",
+"start": 2.291,
+"end": 3.036
+},
+{
+"word": "named",
+"start": 3.036,
+"end": 3.317
+},
+{
+"word": "John",
+"start": 3.317,
+"end": 3.695
+},
+{
+"word": "Pemberton",
+"start": 3.695,
+"end": 4.311
+},
+{
+"word": "invented",
+"start": 4.311,
+"end": 4.83
+},
+{
+"word": "a",
+"start": 4.83,
+"end": 4.916
+},
+{
+"word": "fizzy",
+"start": 4.916,
+"end": 5.392
+},
+{
+"word": "drink",
+"start": 5.392,
+"end": 5.694
+},
+{
+"word": "in",
+"start": 5.694,
+"end": 5.802
+},
+{
+"word": "Atlanta",
+"start": 5.802,
+"end": 6.429
+},
+{
+"word": "He",
+"start": 6.969,
+"end": 7.099
+},
+{
+"word": "called",
+"start": 7.099,
+"end": 7.434
+},
+{
+"word": "it",
+"start": 7.434,
+"end": 7.693
+},
+{
+"word": "Coca-Cola",
+"start": 7.693,
+"end": 8.612
+},
+{
+"word": "But",
+"start": 8.742,
+"end": 8.86
+},
+{
+"word": "it",
+"start": 8.86,
+"end": 8.947
+},
+{
+"word": "cost",
+"start": 8.947,
+"end": 9.347
+},
+{
+"word": "more",
+"start": 9.347,
+"end": 9.552
+},
+{
+"word": "to",
+"start": 9.552,
+"end": 9.617
+},
+{
+"word": "make",
+"start": 9.617,
+"end": 10.038
+},
+{
+"word": "than",
+"start": 10.038,
+"end": 10.2
+},
+{
+"word": "he",
+"start": 10.2,
+"end": 10.362
+},
+{
+"word": "earned",
+"start": 10.362,
+"end": 11.075
+},
+{
+"word": "and",
+"start": 11.075,
+"end": 11.259
+},
+{
+"word": "he",
+"start": 11.259,
+"end": 11.378
+},
+{
+"word": "was",
+"start": 11.378,
+"end": 11.573
+},
+{
+"word": "nearly",
+"start": 11.573,
+"end": 11.972
+},
+{
+"word": "bankrupt",
+"start": 11.972,
+"end": 12.804
+},
+{
+"word": "So",
+"start": 13.345,
+"end": 13.744
+},
+{
+"word": "he",
+"start": 13.744,
+"end": 13.906
+},
+{
+"word": "started",
+"start": 13.906,
+"end": 14.274
+},
+{
+"word": "selling",
+"start": 14.274,
+"end": 14.62
+},
+{
+"word": "pieces",
+"start": 14.62,
+"end": 15.106
+},
+{
+"word": "of",
+"start": 15.106,
+"end": 15.279
+},
+{
+"word": "it",
+"start": 15.279,
+"end": 15.419
+},
+{
+"word": "A",
+"start": 15.959,
+"end": 16.035
+},
+{
+"word": "druggist",
+"start": 16.035,
+"end": 16.64
+},
+{
+"word": "named",
+"start": 16.64,
+"end": 17.018
+},
+{
+"word": "Asa",
+"start": 17.094,
+"end": 17.299
+},
+{
+"word": "Candler",
+"start": 17.299,
+"end": 17.829
+},
+{
+"word": "bought",
+"start": 17.829,
+"end": 18.185
+},
+{
+"word": "them",
+"start": 18.185,
+"end": 18.38
+},
+{
+"word": "up",
+"start": 18.38,
+"end": 19.007
+},
+{
+"word": "one",
+"start": 19.007,
+"end": 19.352
+},
+{
+"word": "by",
+"start": 19.352,
+"end": 19.525
+},
+{
+"word": "one",
+"start": 19.525,
+"end": 20.022
+},
+{
+"word": "By",
+"start": 20.563,
+"end": 20.671
+},
+{
+"word": "1891",
+"start": 20.671,
+"end": 22.064
+},
+{
+"word": "Candler",
+"start": 22.064,
+"end": 22.724
+},
+{
+"word": "owned",
+"start": 22.724,
+"end": 23.177
+},
+{
+"word": "all",
+"start": 23.177,
+"end": 23.523
+},
+{
+"word": "of",
+"start": 23.523,
+"end": 23.631
+},
+{
+"word": "it",
+"start": 23.631,
+"end": 23.869
+},
+{
+"word": "The",
+"start": 23.999,
+"end": 24.117
+},
+{
+"word": "total",
+"start": 24.117,
+"end": 24.431
+},
+{
+"word": "price",
+"start": 24.431,
+"end": 24.982
+},
+{
+"word": "Two",
+"start": 25.468,
+"end": 25.727
+},
+{
+"word": "thousand",
+"start": 25.727,
+"end": 26.268
+},
+{
+"word": "three",
+"start": 26.268,
+"end": 26.613
+},
+{
+"word": "hundred",
+"start": 26.613,
+"end": 26.981
+},
+{
+"word": "dollars",
+"start": 26.981,
+"end": 27.651
+},
+{
+"word": "Pemberton",
+"start": 28.191,
+"end": 28.753
+},
+{
+"word": "had",
+"start": 28.753,
+"end": 28.947
+},
+{
+"word": "died",
+"start": 28.947,
+"end": 29.38
+},
+{
+"word": "three",
+"start": 29.38,
+"end": 29.65
+},
+{
+"word": "years",
+"start": 29.65,
+"end": 29.996
+},
+{
+"word": "earlier",
+"start": 29.996,
+"end": 30.59
+},
+{
+"word": "never",
+"start": 30.828,
+"end": 31.206
+},
+{
+"word": "seeing",
+"start": 31.206,
+"end": 31.638
+},
+{
+"word": "what",
+"start": 31.638,
+"end": 31.8
+},
+{
+"word": "it",
+"start": 31.8,
+"end": 31.886
+},
+{
+"word": "became",
+"start": 31.886,
+"end": 32.513
+},
+{
+"word": "Then",
+"start": 33.053,
+"end": 33.561
+},
+{
+"word": "Candler",
+"start": 33.561,
+"end": 34.004
+},
+{
+"word": "made",
+"start": 34.004,
+"end": 34.21
+},
+{
+"word": "a",
+"start": 34.21,
+"end": 34.253
+},
+{
+"word": "move",
+"start": 34.253,
+"end": 34.588
+},
+{
+"word": "that",
+"start": 34.588,
+"end": 34.739
+},
+{
+"word": "looked",
+"start": 34.739,
+"end": 35.042
+},
+{
+"word": "like",
+"start": 35.042,
+"end": 35.204
+},
+{
+"word": "a",
+"start": 35.204,
+"end": 35.269
+},
+{
+"word": "terrible",
+"start": 35.269,
+"end": 36.025
+},
+{
+"word": "deal",
+"start": 36.025,
+"end": 36.446
+},
+{
+"word": "He",
+"start": 36.987,
+"end": 37.116
+},
+{
+"word": "sold",
+"start": 37.116,
+"end": 37.527
+},
+{
+"word": "the",
+"start": 37.527,
+"end": 37.613
+},
+{
+"word": "right",
+"start": 37.613,
+"end": 37.883
+},
+{
+"word": "to",
+"start": 37.883,
+"end": 37.981
+},
+{
+"word": "bottle",
+"start": 37.981,
+"end": 38.467
+},
+{
+"word": "Coca-Cola",
+"start": 38.467,
+"end": 39.18
+},
+{
+"word": "across",
+"start": 39.18,
+"end": 39.558
+},
+{
+"word": "almost",
+"start": 39.558,
+"end": 39.947
+},
+{
+"word": "the",
+"start": 39.947,
+"end": 40.098
+},
+{
+"word": "entire",
+"start": 40.098,
+"end": 40.693
+},
+{
+"word": "country",
+"start": 40.693,
+"end": 41.255
+},
+{
+"word": "for",
+"start": 41.255,
+"end": 41.438
+},
+{
+"word": "just",
+"start": 41.438,
+"end": 41.719
+},
+{
+"word": "one",
+"start": 41.719,
+"end": 42.238
+},
+{
+"word": "dollar",
+"start": 42.238,
+"end": 42.8
+},
+{
+"word": "But",
+"start": 43.34,
+"end": 43.535
+},
+{
+"word": "those",
+"start": 43.535,
+"end": 43.859
+},
+{
+"word": "men",
+"start": 43.859,
+"end": 44.226
+},
+{
+"word": "built",
+"start": 44.226,
+"end": 44.507
+},
+{
+"word": "the",
+"start": 44.507,
+"end": 44.594
+},
+{
+"word": "bottling",
+"start": 44.594,
+"end": 45.112
+},
+{
+"word": "system",
+"start": 45.112,
+"end": 45.577
+},
+{
+"word": "that",
+"start": 45.577,
+"end": 45.76
+},
+{
+"word": "put",
+"start": 45.76,
+"end": 45.998
+},
+{
+"word": "Coke",
+"start": 45.998,
+"end": 46.344
+},
+{
+"word": "in",
+"start": 46.344,
+"end": 46.549
+},
+{
+"word": "every",
+"start": 46.549,
+"end": 47.014
+},
+{
+"word": "corner",
+"start": 47.014,
+"end": 47.414
+},
+{
+"word": "shop",
+"start": 47.414,
+"end": 47.759
+},
+{
+"word": "on",
+"start": 47.759,
+"end": 47.976
+},
+{
+"word": "Earth",
+"start": 47.976,
+"end": 48.581
+},
+{
+"word": "Candler",
+"start": 49.121,
+"end": 49.575
+},
+{
+"word": "gave",
+"start": 49.575,
+"end": 49.877
+},
+{
+"word": "up",
+"start": 49.877,
+"end": 50.007
+},
+{
+"word": "the",
+"start": 50.007,
+"end": 50.093
+},
+{
+"word": "bottles",
+"start": 50.093,
+"end": 50.666
+},
+{
+"word": "and",
+"start": 50.666,
+"end": 50.904
+},
+{
+"word": "kept",
+"start": 50.904,
+"end": 51.26
+},
+{
+"word": "the",
+"start": 51.26,
+"end": 51.358
+},
+{
+"word": "secret",
+"start": 51.358,
+"end": 51.757
+},
+{
+"word": "syrup",
+"start": 51.757,
+"end": 52.265
+},
+{
+"word": "Cheap",
+"start": 52.806,
+"end": 53.13
+},
+{
+"word": "deal",
+"start": 53.13,
+"end": 53.54
+},
+{
+"word": "giant",
+"start": 53.778,
+"end": 54.426
+},
+{
+"word": "empire",
+"start": 54.426,
+"end": 55.096
+},
+{
+"word": "Follow",
+"start": 55.62,
+"end": 55.949
+},
+{
+"word": "for",
+"start": 55.949,
+"end": 56.046
+},
+{
+"word": "the",
+"start": 56.046,
+"end": 56.133
+},
+{
+"word": "next",
+"start": 56.133,
+"end": 56.355
+},
+{
+"word": "story",
+"start": 56.355,
+"end": 56.8
+}
+]
