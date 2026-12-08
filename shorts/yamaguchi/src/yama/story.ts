@@ -218,7 +218,7 @@ const f1 = B[0], f2 = B[1], f3 = B[2], f4 = B[3], f5 = B[4], f6 = B[5], f7 = B[6
 const kBomb1 = F(wt(1, "one"), 2), kCrazy = F(wt(2, "crazy"), 3), kBoom9 = F(wt(9, "one"), 2), kShat = F(SHATTER_T, 0);
 
 // shot 1: the hook. The office: the boss at his desk, the bandaged man at the window, explaining; then in on him
-const S1a = (f: number) => dolly(add(OFFICE, [-0.2, 1.45, 4.3]), add(OFFICE, [-0.2, 1.15, -1.6]), pushK(f, f1, 0.003), { fov: 58, roll: 0.02 });
+const S1a = (f: number) => dolly(add(OFFICE, [-0.45, 1.45, 4.3]), add(OFFICE, [-0.45, 1.15, -1.6]), pushK(f, f1, 0.0025), { fov: 62, roll: 0.02 });
 const S1b = (f: number) => dolly(add(YAM_O, [-1.1, 1.3, 3.9]), add(YAM_O, [-0.15, 1.2, 0]), pushK(f, CUT1B, 0.002, 0.008, 22), { fov: 48, roll: -0.025 });
 const S1c = (f: number) => dolly(add(YAM_O, [-1.1, 1.3, 3.9]), add(YAM_O, [-0.15, 1.2, 0]), pushK(f, CUT1B, 0.002, 0.008, 22) * pushK(f, kBomb1, 0, 0.014, 14), { fov: 48, roll: -0.025 });
 // shot 2: the boss, smirking; then the man and the window going white
