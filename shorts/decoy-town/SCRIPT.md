@@ -1,4 +1,4 @@
-# "The Town Built to Burn" — script v1 (draft for approval, 2026-12-08)
+# "The Town Built to Burn" — script v2, stronger hook (draft for approval, 2026-12-08)
 Format: ~60 s vertical, one steady narrator, no captions, our own characters and story.
 
 ## Facts (sources: Wikipedia "Starfish site"; Colin Dobinson, *Fields of Deception* (2000); Keele University decoy-site
@@ -17,10 +17,10 @@ Format: ~60 s vertical, one steady narrator, no captions, our own characters and
 - About 237 Starfish sites were built. Dobinson collates Turner's (conservative) figures as about 968 tons of German
   bombs dropped on the Starfish decoys; official estimates credit decoys overall with diverting some 730 attacks.
 
-## Script (188 words)
-In 1940, a British colonel saved real cities by building fake ones, and setting them on fire.
-German bombers crossed Britain every night, and in the blackout, they aimed at anything that glowed.
-So Colonel John Turner moved into a film studio, where set builders made fake factories and plywood planes.
+## Script (186 words)
+Every night in 1940, German bombers destroyed a British town that didn't exist.
+During the Blitz, every British city went dark, so the bombers aimed at anything that glowed.
+So Colonel John Turner moved into a film studio, and had its set builders make fake factories and plywood planes.
 In empty fields outside each city, his crews laid lights that looked like a town that forgot the blackout.
 When a raid began, the real city went dark, and the fake one started to burn.
 Pipes dripped water onto burning oil, so it flared in bursts, like a city already hit.
