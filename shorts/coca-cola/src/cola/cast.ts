@@ -253,13 +253,15 @@ const shot4 = (cam: CamInfo, t: number, out: Stage) => {
 const shot5 = (cam: CamInfo, t: number, out: Stage) => {
   const [ex, , ez] = EASEL;
   out.fx.push({ key: "pie6full", cw: 320, ch: 380, draw: pieDraw(6, "1891"), x: ex, y: 1.4, z: ez + 0.02, w: 0.88, h: 1.04 });
-  const p: V3 = [ex + 1.15, 0, ez + 0.7], ask = t > wt(5, "the") - LEAD && t < PRICE_T0;
-  actor(out, cam, W(30, CAND, "cand"), p, t, t < wt(5, "the")
-    ? { gesture: "point", gk: q(Math.abs(Math.sin(t * 4)), 8), expr: "grin", look: 1, headTilt: q(4 * Math.sin(t * 1.6), 2) }
-    : ask ? { gesture: "shrug", expr: "smile_closed", look: 0 } : { gesture: "up", gk: q((t * 2.4) % 1, 8), expr: "laugh", look: 0, tilt: q(3 * Math.sin(t * 6), 2) });
+  // he strides in from the right, stops left of the easel, taps the full pie, shrugs at "the total price?", then laughs and bounces
+  const p: V3 = [ex - 0.95, 0, ez + 0.75], tIn = T0(5) + 1.3, ask = t > wt(5, "the") - LEAD && t < PRICE_T0, who = W(30, CAND, "cand");
+  if (t < tIn) walker(out, cam, who, [[T0(5) - 0.2, ex + 1.6, ez + 1.2], [tIn, p[0], p[2]]], t, 0, () => ({ expr: "grin", stride: 0.8 }));
+  else actor(out, cam, who, [p[0], (t > PRICE_T0 ? 0.06 * Math.abs(Math.sin(t * 8)) : 0), p[2]], t, t < wt(5, "the")
+    ? { gesture: "point", gk: q(Math.abs(Math.sin(t * 5)), 8), expr: "grin", look: 1, headTilt: q(4 * Math.sin(t * 1.6), 2) }
+    : ask ? { gesture: "shrug", expr: "smile_closed", look: 0, headTilt: q(8 * Math.sin(t * 2.5), 2) } : { gesture: "up", gk: q((t * 2.4) % 1, 8), expr: "laugh", look: 0, tilt: q(4 * Math.sin(t * 6), 2) });
   if (t > PRICE_T0 - 0.05) {
     const v = priceAt(t), txt = "$" + v.toLocaleString("en-US"), pop = 1 + 0.18 * pulse(t, PRICE_T1, 0.25);
-    out.fx.push({ key: `price${v}`, cw: 600, ch: 220, draw: bigText(txt), x: ex + 0.75, y: 2.45, z: ez + 1.2, w: 1.7 * pop, h: 0.62 * pop });
+    out.fx.push({ key: `price${v}`, cw: 600, ch: 220, draw: bigText(txt), x: ex - 0.35, y: 2.2, z: ez + 1.2, w: 1.7 * pop, h: 0.62 * pop });
     for (let i = 0; i < 12; i++) {
       const u = ((t - PRICE_T0) * 0.9 + hh(i, 2)) % 1, w = Math.cos(t * 10 + i);
       out.fx.push({ key: `coin${q(w, 6)}`, cw: 128, ch: 128, draw: coinDraw(q(w, 6), false), x: ex - 0.6 + hh(i, 3) * 2.8, y: 3.0 - 3.0 * u, z: ez + 0.8 + hh(i, 4) * 0.8, w: 0.1, h: 0.1 });

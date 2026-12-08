@@ -188,7 +188,7 @@ const S3a = (f: number) => dolly(add(PHARM, [0.0, 1.65, 5.0]), add(PHARM, [0.0, 
 export const P4: Path = [[T0(4) - 0.3, -5.2, 0.6], [T1(4) + 0.3, 4.0, 0.6]];
 const S4a = (f: number): Shot => { const x = along(P4, T(f)).x; return { pos: [x + 0.4, 1.55, 6.2], look: [x + 0.6, 1.3, 0], fov: 50, roll: 0.02 }; };
 // shot 5: the office: the full pie on the easel, the price counter (punch on the final figure)
-const S5a = (f: number) => dolly(add(OFFICE, [-2.3, 1.55, 3.6]), add(OFFICE, [-2.4, 1.45, -1.8]), pushK(f, f5, 0.0014) * pushK(f, kPrice, 0, 0.01, 16), { fov: 54, roll: -0.02 });
+const S5a = (f: number) => dolly(add(OFFICE, [-3.2, 1.55, 3.9]), add(OFFICE, [-3.3, 1.45, -1.8]), pushK(f, f5, 0.001) * pushK(f, kPrice, 0, 0.01, 16), { fov: 56, roll: -0.02 });
 // shot 6: the grave at dusk, a slow creep in
 const S6a = (f: number) => dolly(add(GRAVE, [0.5, 1.05, 3.9]), add(GRAVE, [0.05, 0.85, 0]), pushK(f, f6, 0.0012), { fov: 44, roll: 0.02 });
 // shot 7: 1899, the office: the two young lawyers come to Candler (punch on "terrible")
