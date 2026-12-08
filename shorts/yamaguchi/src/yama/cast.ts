@@ -195,7 +195,7 @@ const shot2 = (cam: CamInfo, t: number, out: Stage) => {
     yamaTalk(out, cam, 2, t, [], () => "nervous");
   } else {
     // facing us, mid-sentence; the window behind him flares; he freezes, then throws his arms up over his face
-    const fl = smooth((f - W2a) / (W2b - W2a)), cover = t > wt(2, "white") - 0.15;
+    const f0w = Math.round(wt(2, "window") * FPS), fl = 0.3 * smooth((f - f0w) / (W2a - f0w)) + 0.7 * smooth((f - W2a) / (W2b - W2a)), cover = t > wt(2, "white") - 0.15;
     if (cover) actor(out, cam, YW(2, t), YAM_O, t, { expr: "shock", gesture: "cover", blink: 1, tilt: q(-4, 2), headTilt: q(-6, 2) });
     else if (t > wt(2, "window") - LEAD) actor(out, cam, YW(2, t), YAM_O, t, { expr: "shock", gesture: "boom", gk: 0.15, look: 0 });
     else yamaTalk(out, cam, 2, t, [[wThen + 0.05, 0.4]], () => "nervous");

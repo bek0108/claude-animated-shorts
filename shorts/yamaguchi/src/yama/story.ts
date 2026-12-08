@@ -120,7 +120,7 @@ export const CUT11B = F(wt(11, "and", 1), 3);
 export const CUT12B = F(wt(12, "asking"), 4);
 /** the office window: glow multiplier (1 = daylight view; it flares to white at the end of shot 2 and opens shot 11) */
 export const winGlow = (id: number, t: number) => {
-  if (id === 2) return 1 + 14 * smooth((t * FPS - W2a) / (W2b - W2a));
+  if (id === 2) { const f0 = F(wt(2, "window")); return 1 + 2.5 * smooth((t * FPS - f0) / (W2a - f0)) + 12 * smooth((t * FPS - W2a) / (W2b - W2a)); }
   if (id === 11) return 1 + 10 * (1 - smooth((t - T0(11)) / 0.6));
   return 1;
 };
