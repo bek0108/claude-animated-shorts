@@ -398,7 +398,8 @@ export class World {
 
   /** camera-relative sun, frozen per shot */
   private shotSun(id: number, s: ShotDef, L: LightPreset, f0: number) {
-    const [sa, sb] = segAt(id, f0), ck = id * 100000 + sa;
+    // shot 13: one sun for the stall and the crane-out (a per-set-up sun flipped the light on the cut)
+    const [sa, sb] = id === 13 ? [s.a, segAt(id, s.a)[1]] : segAt(id, f0), ck = id * 100000 + sa;
     let v = this.sunCache.get(ck);
     if (v) return v;
     let fx = 0, fz = 0;
