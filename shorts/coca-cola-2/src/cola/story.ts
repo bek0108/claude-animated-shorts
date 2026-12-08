@@ -179,7 +179,7 @@ const fs = (i: number) => B[i - 1];
 const kOne1 = F(wt(1, "one"), 2), kPrice = F(PRICE_T1, 2), kYes = F(wt(7, "yes"), 2), kOne8 = F(wt(8, "one"), 2), kMis = F(wt(9, "mistake"), 2);
 
 // 1: the hook, close on the desk: the lawyer's hand drops the dollar into Candler's palm
-const S1 = (f: number) => dolly(add(CDESK, [0.4, 1.5, 3.7]), add(CDESK, [0.35, 1.3, 0.85]), pushK(f, 0, 0.0025) * pushK(f, kOne1, 0, 0.01, 14), { fov: 52, roll: 0.02 });
+const S1 = (f: number) => dolly(add(CDESK, [0.25, 1.5, 3.8]), add(CDESK, [0.2, 1.3, 0.85]), pushK(f, 0, 0.0016) * pushK(f, kOne1, 0, 0.006, 14), { fov: 54, roll: 0.02 });
 // 2: wide: the lawyers walk out with the bottles, he waves
 const S2 = (f: number) => dolly(add(OFFICE, [-0.2, 1.6, 5.2]), add(OFFICE, [0.1, 1.3, -1.4]), pushK(f, fs(2), 0.0015), { fov: 58, roll: -0.02 });
 // 3: the back room (kettle), the desk (cash box), the counter (slices)
