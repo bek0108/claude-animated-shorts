@@ -297,7 +297,7 @@ const shot6 = (cam: CamInfo, t: number, out: Stage) => {
   const f = t * FPS;
   if (f < CUT6B) {
     const up = wt(6, "burned") - 0.1, stand = up + 0.75, ear = wt(6, "eardrums") - 0.2;
-    if (t < up) lying(out, cam, YW(6, t, true), [YX6 + 0.6, 0.28, 0.9], t, { expr: "dazed", blink: q(0.3 + 0.3 * Math.sin(t * 3), 4) }, 1.45 + 0.03 * Math.sin(t * 2));
+    if (t < up) lying(out, cam, YW(6, t, true), [YX6 + 0.3, 0.28, 0.05], t, { expr: "dazed", blink: q(0.3 + 0.3 * Math.sin(t * 3), 4) }, 1.45 + 0.03 * Math.sin(t * 2));
     else if (t < stand) out.places.push(person(cam, YW(6, t, true), YX6, 0, 0.9, front, { mode: "sit", expr: "pained", blink: lidAt(t, 1), tilt: q(8 * (1 - (t - up) / 0.75), 2), headTilt: q(-8, 2) }, {}));
     else walker(out, cam, YW(6, t, true), [[stand, YX6, 0.9], [ear, YX6, 0.9], [T1(6) + 0.5, YX6 + 1.1, 1.25]], t, 0, () => ({
       expr: "pained", stride: 0.45,
