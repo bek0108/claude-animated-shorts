@@ -1,0 +1,932 @@
+[
+{
+"word": "Every",
+"start": 0.0,
+"end": 0.36
+},
+{
+"word": "night",
+"start": 0.36,
+"end": 0.65
+},
+{
+"word": "in",
+"start": 0.65,
+"end": 0.77
+},
+{
+"word": "1940",
+"start": 0.77,
+"end": 1.8
+},
+{
+"word": "German",
+"start": 1.91,
+"end": 2.3
+},
+{
+"word": "bombers",
+"start": 2.3,
+"end": 2.76
+},
+{
+"word": "destroyed",
+"start": 2.76,
+"end": 3.22
+},
+{
+"word": "a",
+"start": 3.22,
+"end": 3.25
+},
+{
+"word": "British",
+"start": 3.25,
+"end": 3.7
+},
+{
+"word": "town",
+"start": 3.7,
+"end": 4.12
+},
+{
+"word": "that",
+"start": 4.12,
+"end": 4.33
+},
+{
+"word": "didn't",
+"start": 4.33,
+"end": 4.62
+},
+{
+"word": "exist",
+"start": 4.62,
+"end": 5.3
+},
+{
+"word": "During",
+"start": 5.64,
+"end": 5.94
+},
+{
+"word": "the",
+"start": 5.94,
+"end": 6.03
+},
+{
+"word": "Blitz",
+"start": 6.03,
+"end": 6.56
+},
+{
+"word": "every",
+"start": 6.68,
+"end": 7.05
+},
+{
+"word": "British",
+"start": 7.05,
+"end": 7.35
+},
+{
+"word": "city",
+"start": 7.35,
+"end": 7.66
+},
+{
+"word": "went",
+"start": 7.66,
+"end": 8.0
+},
+{
+"word": "dark",
+"start": 8.0,
+"end": 8.51
+},
+{
+"word": "so",
+"start": 8.56,
+"end": 8.7
+},
+{
+"word": "the",
+"start": 8.7,
+"end": 8.78
+},
+{
+"word": "bombers",
+"start": 8.78,
+"end": 9.31
+},
+{
+"word": "aimed",
+"start": 9.31,
+"end": 9.54
+},
+{
+"word": "at",
+"start": 9.54,
+"end": 9.71
+},
+{
+"word": "anything",
+"start": 9.71,
+"end": 10.18
+},
+{
+"word": "that",
+"start": 10.18,
+"end": 10.3
+},
+{
+"word": "glowed",
+"start": 10.3,
+"end": 10.86
+},
+{
+"word": "So",
+"start": 11.15,
+"end": 11.31
+},
+{
+"word": "Colonel",
+"start": 11.31,
+"end": 11.67
+},
+{
+"word": "John",
+"start": 11.67,
+"end": 12.02
+},
+{
+"word": "Turner",
+"start": 12.02,
+"end": 12.43
+},
+{
+"word": "moved",
+"start": 12.43,
+"end": 12.77
+},
+{
+"word": "into",
+"start": 12.77,
+"end": 13.04
+},
+{
+"word": "a",
+"start": 13.04,
+"end": 13.07
+},
+{
+"word": "film",
+"start": 13.07,
+"end": 13.41
+},
+{
+"word": "studio",
+"start": 13.41,
+"end": 13.99
+},
+{
+"word": "and",
+"start": 13.99,
+"end": 14.13
+},
+{
+"word": "had",
+"start": 14.13,
+"end": 14.32
+},
+{
+"word": "its",
+"start": 14.32,
+"end": 14.47
+},
+{
+"word": "set",
+"start": 14.47,
+"end": 14.77
+},
+{
+"word": "builders",
+"start": 14.77,
+"end": 15.16
+},
+{
+"word": "make",
+"start": 15.16,
+"end": 15.36
+},
+{
+"word": "fake",
+"start": 15.36,
+"end": 15.71
+},
+{
+"word": "factories",
+"start": 15.71,
+"end": 16.34
+},
+{
+"word": "and",
+"start": 16.34,
+"end": 16.46
+},
+{
+"word": "plywood",
+"start": 16.46,
+"end": 16.88
+},
+{
+"word": "planes",
+"start": 16.88,
+"end": 17.5
+},
+{
+"word": "In",
+"start": 17.78,
+"end": 17.88
+},
+{
+"word": "empty",
+"start": 17.88,
+"end": 18.24
+},
+{
+"word": "fields",
+"start": 18.24,
+"end": 18.67
+},
+{
+"word": "outside",
+"start": 18.67,
+"end": 19.06
+},
+{
+"word": "each",
+"start": 19.06,
+"end": 19.31
+},
+{
+"word": "city",
+"start": 19.31,
+"end": 19.74
+},
+{
+"word": "his",
+"start": 19.74,
+"end": 20.01
+},
+{
+"word": "crews",
+"start": 20.01,
+"end": 20.37
+},
+{
+"word": "laid",
+"start": 20.37,
+"end": 20.62
+},
+{
+"word": "lights",
+"start": 20.62,
+"end": 21.05
+},
+{
+"word": "that",
+"start": 21.05,
+"end": 21.21
+},
+{
+"word": "looked",
+"start": 21.21,
+"end": 21.45
+},
+{
+"word": "like",
+"start": 21.45,
+"end": 21.61
+},
+{
+"word": "a",
+"start": 21.61,
+"end": 21.66
+},
+{
+"word": "town",
+"start": 21.66,
+"end": 22.1
+},
+{
+"word": "that",
+"start": 22.1,
+"end": 22.24
+},
+{
+"word": "forgot",
+"start": 22.24,
+"end": 22.67
+},
+{
+"word": "the",
+"start": 22.67,
+"end": 22.74
+},
+{
+"word": "blackout",
+"start": 22.74,
+"end": 23.32
+},
+{
+"word": "When",
+"start": 23.64,
+"end": 23.77
+},
+{
+"word": "a",
+"start": 23.77,
+"end": 23.8
+},
+{
+"word": "raid",
+"start": 23.8,
+"end": 24.13
+},
+{
+"word": "began",
+"start": 24.13,
+"end": 24.65
+},
+{
+"word": "the",
+"start": 24.65,
+"end": 24.82
+},
+{
+"word": "real",
+"start": 24.82,
+"end": 25.21
+},
+{
+"word": "city",
+"start": 25.21,
+"end": 25.49
+},
+{
+"word": "went",
+"start": 25.49,
+"end": 25.81
+},
+{
+"word": "dark",
+"start": 25.81,
+"end": 26.23
+},
+{
+"word": "and",
+"start": 26.23,
+"end": 26.43
+},
+{
+"word": "the",
+"start": 26.43,
+"end": 26.49
+},
+{
+"word": "fake",
+"start": 26.49,
+"end": 26.88
+},
+{
+"word": "one",
+"start": 26.88,
+"end": 27.12
+},
+{
+"word": "started",
+"start": 27.12,
+"end": 27.5
+},
+{
+"word": "to",
+"start": 27.5,
+"end": 27.58
+},
+{
+"word": "burn",
+"start": 27.58,
+"end": 28.14
+},
+{
+"word": "Pipes",
+"start": 28.44,
+"end": 28.81
+},
+{
+"word": "dripped",
+"start": 28.81,
+"end": 29.11
+},
+{
+"word": "water",
+"start": 29.11,
+"end": 29.55
+},
+{
+"word": "onto",
+"start": 29.55,
+"end": 29.76
+},
+{
+"word": "burning",
+"start": 29.76,
+"end": 30.17
+},
+{
+"word": "oil",
+"start": 30.17,
+"end": 30.59
+},
+{
+"word": "so",
+"start": 30.62,
+"end": 30.78
+},
+{
+"word": "it",
+"start": 30.78,
+"end": 30.84
+},
+{
+"word": "flared",
+"start": 30.84,
+"end": 31.36
+},
+{
+"word": "in",
+"start": 31.36,
+"end": 31.53
+},
+{
+"word": "bursts",
+"start": 31.53,
+"end": 32.11
+},
+{
+"word": "like",
+"start": 32.11,
+"end": 32.28
+},
+{
+"word": "a",
+"start": 32.28,
+"end": 32.32
+},
+{
+"word": "city",
+"start": 32.32,
+"end": 32.68
+},
+{
+"word": "already",
+"start": 32.68,
+"end": 33.15
+},
+{
+"word": "hit",
+"start": 33.15,
+"end": 33.43
+},
+{
+"word": "The",
+"start": 33.75,
+"end": 33.83
+},
+{
+"word": "bombers",
+"start": 33.83,
+"end": 34.27
+},
+{
+"word": "saw",
+"start": 34.27,
+"end": 34.55
+},
+{
+"word": "the",
+"start": 34.55,
+"end": 34.64
+},
+{
+"word": "fire",
+"start": 34.64,
+"end": 35.14
+},
+{
+"word": "and",
+"start": 35.14,
+"end": 35.27
+},
+{
+"word": "dropped",
+"start": 35.27,
+"end": 35.59
+},
+{
+"word": "everything",
+"start": 35.67,
+"end": 36.2
+},
+{
+"word": "onto",
+"start": 36.2,
+"end": 36.46
+},
+{
+"word": "an",
+"start": 36.46,
+"end": 36.53
+},
+{
+"word": "empty",
+"start": 36.53,
+"end": 36.84
+},
+{
+"word": "field",
+"start": 36.84,
+"end": 37.32
+},
+{
+"word": "Luckily",
+"start": 37.63,
+"end": 38.19
+},
+{
+"word": "nobody",
+"start": 38.33,
+"end": 38.73
+},
+{
+"word": "lived",
+"start": 38.73,
+"end": 39.11
+},
+{
+"word": "in",
+"start": 39.11,
+"end": 39.2
+},
+{
+"word": "the",
+"start": 39.2,
+"end": 39.26
+},
+{
+"word": "fake",
+"start": 39.26,
+"end": 39.58
+},
+{
+"word": "town",
+"start": 39.58,
+"end": 40.09
+},
+{
+"word": "Unluckily",
+"start": 40.43,
+"end": 41.14
+},
+{
+"word": "the",
+"start": 41.14,
+"end": 41.29
+},
+{
+"word": "men",
+"start": 41.29,
+"end": 41.5
+},
+{
+"word": "who",
+"start": 41.5,
+"end": 41.71
+},
+{
+"word": "ran",
+"start": 41.71,
+"end": 42.0
+},
+{
+"word": "it",
+"start": 42.0,
+"end": 42.16
+},
+{
+"word": "sat",
+"start": 42.16,
+"end": 42.43
+},
+{
+"word": "in",
+"start": 42.43,
+"end": 42.51
+},
+{
+"word": "a",
+"start": 42.51,
+"end": 42.55
+},
+{
+"word": "bunker",
+"start": 42.55,
+"end": 43.01
+},
+{
+"word": "right",
+"start": 43.01,
+"end": 43.28
+},
+{
+"word": "next",
+"start": 43.28,
+"end": 43.57
+},
+{
+"word": "door",
+"start": 43.57,
+"end": 43.98
+},
+{
+"word": "From",
+"start": 44.3,
+"end": 44.48
+},
+{
+"word": "four",
+"start": 44.48,
+"end": 44.79
+},
+{
+"word": "miles",
+"start": 44.79,
+"end": 45.19
+},
+{
+"word": "up",
+"start": 45.19,
+"end": 45.43
+},
+{
+"word": "a",
+"start": 45.43,
+"end": 45.62
+},
+{
+"word": "city",
+"start": 45.62,
+"end": 46.01
+},
+{
+"word": "at",
+"start": 46.01,
+"end": 46.11
+},
+{
+"word": "night",
+"start": 46.11,
+"end": 46.51
+},
+{
+"word": "is",
+"start": 46.51,
+"end": 46.69
+},
+{
+"word": "just",
+"start": 46.69,
+"end": 46.94
+},
+{
+"word": "a",
+"start": 46.94,
+"end": 46.98
+},
+{
+"word": "pattern",
+"start": 46.98,
+"end": 47.41
+},
+{
+"word": "of",
+"start": 47.41,
+"end": 47.52
+},
+{
+"word": "light",
+"start": 47.52,
+"end": 47.85
+},
+{
+"word": "Copy",
+"start": 48.17,
+"end": 48.49
+},
+{
+"word": "the",
+"start": 48.49,
+"end": 48.57
+},
+{
+"word": "pattern",
+"start": 48.57,
+"end": 49.06
+},
+{
+"word": "copy",
+"start": 49.28,
+"end": 49.62
+},
+{
+"word": "the",
+"start": 49.62,
+"end": 49.69
+},
+{
+"word": "city",
+"start": 49.69,
+"end": 50.1
+},
+{
+"word": "By",
+"start": 50.4,
+"end": 50.54
+},
+{
+"word": "the",
+"start": 50.54,
+"end": 50.69
+},
+{
+"word": "end",
+"start": 50.69,
+"end": 50.85
+},
+{
+"word": "of",
+"start": 50.85,
+"end": 50.95
+},
+{
+"word": "the",
+"start": 50.95,
+"end": 51.01
+},
+{
+"word": "war",
+"start": 51.01,
+"end": 51.5
+},
+{
+"word": "over",
+"start": 51.5,
+"end": 51.77
+},
+{
+"word": "two",
+"start": 51.77,
+"end": 52.16
+},
+{
+"word": "hundred",
+"start": 52.16,
+"end": 52.68
+},
+{
+"word": "fire",
+"start": 52.68,
+"end": 53.06
+},
+{
+"word": "towns",
+"start": 53.06,
+"end": 53.41
+},
+{
+"word": "had",
+"start": 53.41,
+"end": 53.53
+},
+{
+"word": "soaked",
+"start": 53.53,
+"end": 53.87
+},
+{
+"word": "up",
+"start": 53.87,
+"end": 53.98
+},
+{
+"word": "nearly",
+"start": 53.98,
+"end": 54.34
+},
+{
+"word": "a",
+"start": 54.34,
+"end": 54.42
+},
+{
+"word": "thousand",
+"start": 54.42,
+"end": 55.1
+},
+{
+"word": "tons",
+"start": 55.1,
+"end": 55.55
+},
+{
+"word": "of",
+"start": 55.55,
+"end": 55.65
+},
+{
+"word": "bombs",
+"start": 55.65,
+"end": 56.3
+},
+{
+"word": "The",
+"start": 56.56,
+"end": 56.67
+},
+{
+"word": "best",
+"start": 56.67,
+"end": 57.05
+},
+{
+"word": "town",
+"start": 57.05,
+"end": 57.33
+},
+{
+"word": "Turner",
+"start": 57.33,
+"end": 57.74
+},
+{
+"word": "ever",
+"start": 57.74,
+"end": 58.03
+},
+{
+"word": "built",
+"start": 58.03,
+"end": 58.59
+},
+{
+"word": "was",
+"start": 58.59,
+"end": 58.73
+},
+{
+"word": "the",
+"start": 58.73,
+"end": 58.8
+},
+{
+"word": "one",
+"start": 58.8,
+"end": 59.07
+},
+{
+"word": "that",
+"start": 59.07,
+"end": 59.2
+},
+{
+"word": "got",
+"start": 59.2,
+"end": 59.37
+},
+{
+"word": "destroyed",
+"start": 59.37,
+"end": 60.15
+},
+{
+"word": "every",
+"start": 60.15,
+"end": 60.48
+},
+{
+"word": "night",
+"start": 60.48,
+"end": 60.88
+}
+]
