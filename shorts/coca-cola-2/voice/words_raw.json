@@ -1,0 +1,792 @@
+[
+{
+"word": "He",
+"start": 0.0,
+"end": 0.16
+},
+{
+"word": "sold",
+"start": 0.16,
+"end": 0.46
+},
+{
+"word": "the",
+"start": 0.46,
+"end": 0.54
+},
+{
+"word": "bottling",
+"start": 0.54,
+"end": 1.01
+},
+{
+"word": "rights",
+"start": 1.01,
+"end": 1.31
+},
+{
+"word": "to",
+"start": 1.31,
+"end": 1.41
+},
+{
+"word": "Coca-Cola",
+"start": 1.41,
+"end": 2.11
+},
+{
+"word": "for",
+"start": 2.11,
+"end": 2.35
+},
+{
+"word": "one",
+"start": 2.35,
+"end": 2.84
+},
+{
+"word": "dollar",
+"start": 2.84,
+"end": 3.43
+},
+{
+"word": "It",
+"start": 3.62,
+"end": 3.73
+},
+{
+"word": "looked",
+"start": 3.73,
+"end": 3.95
+},
+{
+"word": "like",
+"start": 3.95,
+"end": 4.1
+},
+{
+"word": "he",
+"start": 4.1,
+"end": 4.18
+},
+{
+"word": "was",
+"start": 4.18,
+"end": 4.36
+},
+{
+"word": "giving",
+"start": 4.36,
+"end": 4.66
+},
+{
+"word": "away",
+"start": 4.66,
+"end": 4.89
+},
+{
+"word": "the",
+"start": 4.89,
+"end": 4.99
+},
+{
+"word": "company",
+"start": 4.99,
+"end": 5.61
+},
+{
+"word": "In",
+"start": 6.13,
+"end": 6.25
+},
+{
+"word": "1888",
+"start": 6.25,
+"end": 7.33
+},
+{
+"word": "John",
+"start": 7.33,
+"end": 7.68
+},
+{
+"word": "Pemberton",
+"start": 7.68,
+"end": 8.38
+},
+{
+"word": "the",
+"start": 8.38,
+"end": 8.48
+},
+{
+"word": "man",
+"start": 8.48,
+"end": 8.72
+},
+{
+"word": "who",
+"start": 8.72,
+"end": 8.85
+},
+{
+"word": "invented",
+"start": 8.85,
+"end": 9.31
+},
+{
+"word": "Coke",
+"start": 9.31,
+"end": 9.73
+},
+{
+"word": "was",
+"start": 9.73,
+"end": 9.91
+},
+{
+"word": "sick",
+"start": 9.91,
+"end": 10.35
+},
+{
+"word": "and",
+"start": 10.35,
+"end": 10.55
+},
+{
+"word": "nearly",
+"start": 10.55,
+"end": 10.92
+},
+{
+"word": "bankrupt",
+"start": 10.92,
+"end": 11.66
+},
+{
+"word": "so",
+"start": 11.83,
+"end": 12.17
+},
+{
+"word": "he",
+"start": 12.17,
+"end": 12.34
+},
+{
+"word": "sold",
+"start": 12.34,
+"end": 12.65
+},
+{
+"word": "off",
+"start": 12.65,
+"end": 12.82
+},
+{
+"word": "his",
+"start": 12.82,
+"end": 12.97
+},
+{
+"word": "formula",
+"start": 12.97,
+"end": 13.47
+},
+{
+"word": "in",
+"start": 13.47,
+"end": 13.62
+},
+{
+"word": "pieces",
+"start": 13.62,
+"end": 14.26
+},
+{
+"word": "A",
+"start": 14.52,
+"end": 14.58
+},
+{
+"word": "druggist",
+"start": 14.58,
+"end": 15.13
+},
+{
+"word": "named",
+"start": 15.13,
+"end": 15.45
+},
+{
+"word": "Asa",
+"start": 15.53,
+"end": 15.71
+},
+{
+"word": "Candler",
+"start": 15.71,
+"end": 16.19
+},
+{
+"word": "bought",
+"start": 16.19,
+"end": 16.48
+},
+{
+"word": "them",
+"start": 16.48,
+"end": 16.66
+},
+{
+"word": "up",
+"start": 16.66,
+"end": 16.95
+},
+{
+"word": "By",
+"start": 17.13,
+"end": 17.25
+},
+{
+"word": "1891",
+"start": 17.25,
+"end": 18.25
+},
+{
+"word": "he",
+"start": 18.25,
+"end": 18.62
+},
+{
+"word": "owned",
+"start": 18.62,
+"end": 19.02
+},
+{
+"word": "all",
+"start": 19.02,
+"end": 19.3
+},
+{
+"word": "of",
+"start": 19.3,
+"end": 19.4
+},
+{
+"word": "it",
+"start": 19.4,
+"end": 19.62
+},
+{
+"word": "for",
+"start": 19.62,
+"end": 19.82
+},
+{
+"word": "two",
+"start": 19.82,
+"end": 20.14
+},
+{
+"word": "thousand",
+"start": 20.14,
+"end": 20.66
+},
+{
+"word": "three",
+"start": 20.66,
+"end": 20.94
+},
+{
+"word": "hundred",
+"start": 20.94,
+"end": 21.28
+},
+{
+"word": "dollars",
+"start": 21.28,
+"end": 21.72
+},
+{
+"word": "total",
+"start": 21.72,
+"end": 22.18
+},
+{
+"word": "Then",
+"start": 22.47,
+"end": 22.86
+},
+{
+"word": "two",
+"start": 22.86,
+"end": 23.12
+},
+{
+"word": "men",
+"start": 23.12,
+"end": 23.32
+},
+{
+"word": "from",
+"start": 23.32,
+"end": 23.47
+},
+{
+"word": "Chattanooga",
+"start": 23.47,
+"end": 24.1
+},
+{
+"word": "asked",
+"start": 24.1,
+"end": 24.5
+},
+{
+"word": "for",
+"start": 24.5,
+"end": 24.61
+},
+{
+"word": "the",
+"start": 24.61,
+"end": 24.69
+},
+{
+"word": "right",
+"start": 24.69,
+"end": 24.97
+},
+{
+"word": "to",
+"start": 24.97,
+"end": 25.05
+},
+{
+"word": "bottle",
+"start": 25.05,
+"end": 25.45
+},
+{
+"word": "Coke",
+"start": 25.45,
+"end": 25.75
+},
+{
+"word": "across",
+"start": 25.75,
+"end": 26.12
+},
+{
+"word": "almost",
+"start": 26.12,
+"end": 26.5
+},
+{
+"word": "the",
+"start": 26.5,
+"end": 26.64
+},
+{
+"word": "entire",
+"start": 26.64,
+"end": 27.17
+},
+{
+"word": "country",
+"start": 27.17,
+"end": 27.7
+},
+{
+"word": "Candler",
+"start": 27.95,
+"end": 28.31
+},
+{
+"word": "said",
+"start": 28.31,
+"end": 28.54
+},
+{
+"word": "yes",
+"start": 28.54,
+"end": 29.07
+},
+{
+"word": "The",
+"start": 29.24,
+"end": 29.33
+},
+{
+"word": "price",
+"start": 29.33,
+"end": 29.9
+},
+{
+"word": "One",
+"start": 30.22,
+"end": 30.54
+},
+{
+"word": "dollar",
+"start": 30.54,
+"end": 31.05
+},
+{
+"word": "Anyone",
+"start": 31.28,
+"end": 31.77
+},
+{
+"word": "would",
+"start": 31.77,
+"end": 31.92
+},
+{
+"word": "call",
+"start": 31.92,
+"end": 32.21
+},
+{
+"word": "that",
+"start": 32.21,
+"end": 32.49
+},
+{
+"word": "a",
+"start": 32.49,
+"end": 32.53
+},
+{
+"word": "mistake",
+"start": 32.53,
+"end": 33.11
+},
+{
+"word": "Bottling",
+"start": 33.43,
+"end": 33.97
+},
+{
+"word": "looked",
+"start": 33.97,
+"end": 34.2
+},
+{
+"word": "like",
+"start": 34.2,
+"end": 34.33
+},
+{
+"word": "a",
+"start": 34.33,
+"end": 34.38
+},
+{
+"word": "small",
+"start": 34.38,
+"end": 34.74
+},
+{
+"word": "side",
+"start": 34.74,
+"end": 35.1
+},
+{
+"word": "business",
+"start": 35.1,
+"end": 35.62
+},
+{
+"word": "and",
+"start": 35.62,
+"end": 35.8
+},
+{
+"word": "Candler",
+"start": 35.8,
+"end": 36.17
+},
+{
+"word": "was",
+"start": 36.17,
+"end": 36.35
+},
+{
+"word": "busy",
+"start": 36.35,
+"end": 36.66
+},
+{
+"word": "selling",
+"start": 36.66,
+"end": 36.98
+},
+{
+"word": "Coke",
+"start": 36.98,
+"end": 37.26
+},
+{
+"word": "at",
+"start": 37.26,
+"end": 37.36
+},
+{
+"word": "soda",
+"start": 37.36,
+"end": 37.65
+},
+{
+"word": "fountains",
+"start": 37.65,
+"end": 38.21
+},
+{
+"word": "But",
+"start": 38.35,
+"end": 38.66
+},
+{
+"word": "there",
+"start": 38.66,
+"end": 38.82
+},
+{
+"word": "was",
+"start": 38.82,
+"end": 38.98
+},
+{
+"word": "a",
+"start": 38.98,
+"end": 39.03
+},
+{
+"word": "catch",
+"start": 39.03,
+"end": 39.57
+},
+{
+"word": "hidden",
+"start": 39.57,
+"end": 39.87
+},
+{
+"word": "in",
+"start": 39.87,
+"end": 39.98
+},
+{
+"word": "the",
+"start": 39.98,
+"end": 40.04
+},
+{
+"word": "deal",
+"start": 40.04,
+"end": 40.5
+},
+{
+"word": "Every",
+"start": 40.71,
+"end": 41.09
+},
+{
+"word": "single",
+"start": 41.09,
+"end": 41.5
+},
+{
+"word": "bottle",
+"start": 41.5,
+"end": 41.93
+},
+{
+"word": "needed",
+"start": 41.93,
+"end": 42.35
+},
+{
+"word": "his",
+"start": 42.35,
+"end": 42.52
+},
+{
+"word": "secret",
+"start": 42.52,
+"end": 42.98
+},
+{
+"word": "syrup",
+"start": 42.98,
+"end": 43.5
+},
+{
+"word": "As",
+"start": 43.71,
+"end": 43.86
+},
+{
+"word": "bottling",
+"start": 43.86,
+"end": 44.29
+},
+{
+"word": "spread",
+"start": 44.29,
+"end": 44.63
+},
+{
+"word": "to",
+"start": 44.63,
+"end": 44.79
+},
+{
+"word": "every",
+"start": 44.79,
+"end": 45.17
+},
+{
+"word": "town",
+"start": 45.17,
+"end": 45.67
+},
+{
+"word": "every",
+"start": 45.78,
+"end": 46.12
+},
+{
+"word": "bottler",
+"start": 46.12,
+"end": 46.6
+},
+{
+"word": "had",
+"start": 46.6,
+"end": 46.96
+},
+{
+"word": "to",
+"start": 46.96,
+"end": 47.05
+},
+{
+"word": "keep",
+"start": 47.05,
+"end": 47.27
+},
+{
+"word": "buying",
+"start": 47.27,
+"end": 47.66
+},
+{
+"word": "from",
+"start": 47.66,
+"end": 47.9
+},
+{
+"word": "him",
+"start": 47.9,
+"end": 48.02
+},
+{
+"word": "He",
+"start": 48.28,
+"end": 48.42
+},
+{
+"word": "gave",
+"start": 48.42,
+"end": 48.8
+},
+{
+"word": "away",
+"start": 48.8,
+"end": 49.24
+},
+{
+"word": "the",
+"start": 49.24,
+"end": 49.36
+},
+{
+"word": "bottles",
+"start": 49.36,
+"end": 49.99
+},
+{
+"word": "He",
+"start": 50.17,
+"end": 50.38
+},
+{
+"word": "kept",
+"start": 50.38,
+"end": 50.66
+},
+{
+"word": "the",
+"start": 50.66,
+"end": 50.75
+},
+{
+"word": "one",
+"start": 50.75,
+"end": 51.18
+},
+{
+"word": "thing",
+"start": 51.18,
+"end": 51.58
+},
+{
+"word": "nobody",
+"start": 51.58,
+"end": 52.17
+},
+{
+"word": "else",
+"start": 52.17,
+"end": 52.42
+},
+{
+"word": "could",
+"start": 52.42,
+"end": 52.59
+},
+{
+"word": "make",
+"start": 52.59,
+"end": 53.0
+},
+{
+"word": "Follow",
+"start": 53.36,
+"end": 53.71
+},
+{
+"word": "for",
+"start": 53.71,
+"end": 53.82
+},
+{
+"word": "the",
+"start": 53.82,
+"end": 53.92
+},
+{
+"word": "next",
+"start": 53.92,
+"end": 54.14
+},
+{
+"word": "story",
+"start": 54.14,
+"end": 54.65
+}
+]

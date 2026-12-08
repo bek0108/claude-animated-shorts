@@ -1,0 +1,31 @@
+"""Forced alignment of a narration wav to the script with pocketsphinx (bundled en-us model).
+usage: python3 scripts/align.py in.wav out_words.json   -> [{"word","start","end"}] in script tokens"""
+import json, os, re, subprocess, sys
+from pocketsphinx import Decoder
+wav, out = sys.argv[1], sys.argv[2]
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+txt = open(os.path.join(ROOT, "SCRIPT.md"), encoding="utf-8").read().split("## Script", 1)[1].split("\n", 1)[1]
+toks = re.findall(r"[A-Za-z0-9'\-]+", " ".join(l.strip() for l in txt.strip().splitlines()))
+SPELL = {"1872": ["eighteen", "seventy", "two"], "1919": ["nineteen", "nineteen"], "1940": ["nineteen", "forty"], "1945": ["nineteen", "forty", "five"], "1886": ["eighteen", "eighty", "six"], "1891": ["eighteen", "ninety", "one"], "1888": ["eighteen", "eighty", "eight"]}
+sub, owner = [], []
+for i, t in enumerate(toks):
+    parts = SPELL.get(t, [p for p in t.lower().split("-") if p])
+    for p in parts: sub.append(p); owner.append(i)
+raw = subprocess.run(["ffmpeg", "-v", "error", "-i", wav, "-ac", "1", "-ar", "16000", "-f", "s16le", "-"], capture_output=True, check=True).stdout
+d = Decoder(samprate=16000, bestpath=False)
+EXTRA = {"unluckily": "AH N L AH K AH L IY", "tsutomu": "T S UW T OW M UW", "yamaguchi": "Y AA M AH G UW CH IY", "eardrums": "IH R D R AH M Z", "oh": "OW", "fizzy": "F IH Z IY", "pemberton": "P EH M B ER T AH N", "candler": "K AE N D L ER", "coca": "K OW K AH", "cola": "K OW L AH", "asa": "EY S AH", "druggist": "D R AH G IH S T", "bankrupt": "B AE NG K R AH P T", "chattanooga": "CH AE T AH N UW G AH", "bottler": "B AA T L ER"}
+for w in sorted(set(sub)):
+    if d.lookup_word(w) is None:
+        if w not in EXTRA: raise SystemExit(f"no pronunciation for {w}: add it to EXTRA")
+        d.add_word(w, EXTRA[w], True)
+d.set_align_text(" ".join(sub))
+d.start_utt(); d.process_raw(raw, full_utt=True); d.end_utt()
+segs = [(s.word, s.start_frame / 100.0, (s.end_frame + 1) / 100.0) for s in d.seg() if s.word not in ("<s>", "</s>", "<sil>", "[NOISE]")]
+segs = [(re.sub(r"\(\d+\)$", "", w), a, b) for w, a, b in segs]
+assert len(segs) == len(sub), (len(segs), len(sub), segs[:5])
+res = []
+for i, t in enumerate(toks):
+    ss = [segs[k] for k in range(len(sub)) if owner[k] == i]
+    res.append({"word": t, "start": round(ss[0][1], 3), "end": round(ss[-1][2], 3)})
+json.dump(res, open(out, "w"), indent=0)
+print(len(res), "words; first", res[:3], "last", res[-2:])
