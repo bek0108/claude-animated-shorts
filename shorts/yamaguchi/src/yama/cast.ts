@@ -64,6 +64,11 @@ const lying = (out: Stage, cam: CamInfo, who: Who, p: V3, t: number, fo: FrontOp
   const pl = person(cam, who, p[0], p[1], p[2], front, { mode: "stand", blink: lidAt(t, who.i), ...fo }, {}, scale);
   pl.roll = roll; out.places.push(pl);
 };
+/** someone lying back on the floor (a sitting card tipped back by `roll`, feet at p); roll 0 = sitting up */
+const reclining = (out: Stage, cam: CamInfo, who: Who, p: V3, t: number, fo: FrontOpts, roll: number) => {
+  const pl = person(cam, who, p[0], p[1] + 0.16 * Math.sin(Math.min(1, Math.abs(roll) / 1.35) * Math.PI / 2), p[2], front, { mode: "sit", blink: lidAt(t, who.i), ...fo }, {});
+  pl.roll = roll; out.places.push(pl);
+};
 /** a short pulse 0..1..0 around time c (half-width w) */
 const pulse = (t: number, c: number, w: number) => Math.max(0, 1 - Math.abs(t - c) / w);
 
@@ -297,13 +302,13 @@ const shot6 = (cam: CamInfo, t: number, out: Stage) => {
   const f = t * FPS;
   if (f < CUT6B) {
     const up = wt(6, "burned") - 0.1, stand = up + 0.75, ear = wt(6, "eardrums") - 0.2;
-    if (t < up) lying(out, cam, YW(6, t, true), [YX6 + 0.3, 0.28, 0.05], t, { expr: "dazed", blink: q(0.3 + 0.3 * Math.sin(t * 3), 4) }, 1.45 + 0.03 * Math.sin(t * 2));
-    else if (t < stand) out.places.push(person(cam, YW(6, t, true), YX6, 0, 0.9, front, { mode: "sit", expr: "pained", blink: lidAt(t, 1), tilt: q(8 * (1 - (t - up) / 0.75), 2), headTilt: q(-8, 2) }, {}));
-    else walker(out, cam, YW(6, t, true), [[stand, YX6, 0.9], [ear, YX6, 0.9], [T1(6) + 0.5, YX6 + 1.1, 1.25]], t, 0, () => ({
+    const Z6 = 0.45;
+    if (t < stand) { const k = smooth((t - up) / 0.5); reclining(out, cam, YW(6, t, true), [YX6, 0, Z6], t, { expr: k < 0.5 ? "dazed" : "pained", blink: t < up ? q(0.3 + 0.3 * Math.sin(t * 3), 4) : lidAt(t, 1), headTilt: q(-8 * k, 2) }, q(1.35 * (1 - k) + 0.02 * Math.sin(t * 2), 40)); }
+    else walker(out, cam, YW(6, t, true), [[stand, YX6, Z6], [ear, YX6, Z6], [T1(6) + 0.5, YX6 + 1.1, 1.0]], t, 0, () => ({
       expr: "pained", stride: 0.45,
       fo: { gesture: t > ear ? "ear" : undefined, tilt: q(6 * Math.sin(t * 3.1), 2), headTilt: q(-6, 2) },
     }));
-    blob(out, YX6, 0.01, 0.9);
+    blob(out, YX6, 0.01, Z6);
     // dazed figures stumbling through the smoke behind him
     for (let i = 0; i < 3; i++) {
       const z = -2.2 - i * 0.9, x0 = YX6 - 6 - i * 3.5;
@@ -445,11 +450,11 @@ const shot11 = (cam: CamInfo, t: number, out: Stage) => {
     }
   } else {
     // the dust settles; he pushes himself up to sit, blinks, coughs, looks at his hands: alive
-    const up = CUT11B / FPS + 0.3, p: V3 = [YAM_O[0] - 0.2, 0, YAM_O[2] + 1.0];
-    if (t < up) lying(out, cam, YW(11, t, true), [p[0], 0.28, p[2]], t, { expr: "dazed", blink: 1 }, 1.45 - 0.3 * clamp01((t - up + 0.3) / 0.3));
+    const up = CUT11B / FPS + 0.3, p: V3 = [YAM_O[0] + 0.15, 0, YAM_O[2] + 1.0];
+    if (t < up + 0.45) { const k = smooth((t - up) / 0.45); reclining(out, cam, YW(11, t, true), p, t, { expr: "dazed", blink: k < 0.3 ? 1 : lidAt(t, 1) }, q(1.35 * (1 - k), 40)); }
     else out.places.push(person(cam, YW(11, t, true), p[0], 0, p[2], front, {
       mode: "sit", expr: t > wt(11, "survived") - LEAD ? "relief_open" : "dazed", blink: lidAt(t, 1, [wt(11, "survived")]),
-      tilt: q((t < up + 0.5 ? 12 * (1 - (t - up) / 0.5) : 0) + 4 * Math.sin(t * 7) * pulse(t, wt(11, "he") + 0.1, 0.4), 2),
+      tilt: q(4 * Math.sin(t * 7) * pulse(t, wt(11, "he") + 0.1, 0.4), 2),
       headTilt: q(4 * Math.sin(t * 1.6), 2), look: q(Math.sin(t * 2.2), 4),
     }, {}));
     blob(out, p[0], 0.01, p[2]);
