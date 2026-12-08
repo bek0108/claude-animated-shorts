@@ -477,7 +477,7 @@ const shot12 = (cam: CamInfo, t: number, out: Stage) => {
     const who = W(120 + i, kid(i), `kid${i}`), x0 = [-2.4, -0.2, 0.5, 1.2, 1.9][i], z = [1.0, 1.6, -1.0, -1.2, -0.9][i];
     if (i < 2) {
       if (t < OLD_T + 0.3) actor(out, cam, who, toP(x0, 0, z), t, { expr: "laugh", gesture: "boom", gk: q(0.08 * Math.abs(Math.sin(t * 12 + i)), 10), look: 0 }, 0.8);
-      else walker(out, cam, who, [[OLD_T + 0.3, x0, z], [T1(12) + 0.5, x0 + 4.8, z]], t, 0, () => ({ expr: "laugh", run: true, stride: 0.7 }), toP, 0.8);
+      else walker(out, cam, who, [[OLD_T + 0.3, x0, z], [T1(12) + 0.5, x0 + (i === 0 ? 2.3 : 4.8), z]], t, 0, () => ({ expr: "laugh", run: i === 1, stride: i === 0 ? 0.45 : 0.7 }), toP, 0.8);
     } else {
       const up = t > rel;
       actor(out, cam, who, toP(x0, 0.05 * Math.abs(Math.sin(t * 5 + i)), z), t, { expr: up ? "laugh" : "smile", gesture: "up", gk: q((t * 2 + i * 0.3) % 1, 8), look: q(Math.sin(t + i), 4) }, 0.8);
