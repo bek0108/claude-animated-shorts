@@ -7,7 +7,7 @@ for ((a=0; a<TOTAL; a+=N)); do
   b=$((a+N-1)); [ $b -ge $TOTAL ] && b=$((TOTAL-1))
   f=$(printf "out/chunks/c_%04d_%04d.mp4" $a $b)
   if [ ! -s "$f" ]; then
-    node scripts/render.mjs "$f.tmp.mp4" 1 "" "$a-$b" 1 3 >> out/chunks/render.log 2>&1 && mv "$f.tmp.mp4" "$f" || { echo "CHUNK_FAILED $a-$b"; exit 1; }
+    node scripts/render.mjs "$f.tmp.mp4" 1 "" "$a-$b" 1 ${CONC:-1} >> out/chunks/render.log 2>&1 && mv "$f.tmp.mp4" "$f" || { echo "CHUNK_FAILED $a-$b"; exit 1; }
     echo "chunk $a-$b done $(date +%T)"
   fi
   echo "file '$(basename "$f")'" >> out/chunks/list.txt
