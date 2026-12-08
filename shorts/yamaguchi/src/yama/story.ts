@@ -255,8 +255,9 @@ const S11b = (f: number) => dolly(add(YAM_O, [-1.0, 1.15, 3.9]), add(YAM_O, [-0.
 // shot 12: the park, decades later; then up into the sky with the paper cranes
 const S12a = (f: number): Shot => { const x = Math.max(-0.6, along(P12, T(f)).x * 0.6); return dolly(add(PARK, [x + 0.2, 1.45, 6.8]), add(PARK, [x, 1.15, 0]), pushK(f, f12, 0.0012), { fov: 54, roll: 0.02 }); };
 const S12b = (f: number): Shot => {
-  const u = (f - CUT12B) / (TOTAL - CUT12B), x = Math.max(-0.6, along(P12, T(f)).x * 0.6), g = glide(Math.min(1, u * 1.2));
-  return { pos: add(PARK, [x + 0.2, 1.45 + 0.5 * g, 6.8 + 0.6 * g]), look: add(PARK, [x + 0.3 * g, 1.15 + 1.5 * g, -0.6 * g]), fov: 54, roll: 0.02 * (1 - u) };
+  // continues exactly from S12a (same push), then rises and tilts up after the cranes
+  const u = (f - CUT12B) / (TOTAL - CUT12B), g = glide(Math.min(1, u * 1.2)), b = S12a(f);
+  return { pos: add(b.pos, [0, 0.5 * g, 0.6 * g]), look: add(b.look, [0.3 * g, 1.5 * g, -0.6 * g]), fov: b.fov ?? 54, roll: 0.02 * (1 - u) };
 };
 
 const CAMS: Record<number, Key[]> = {
