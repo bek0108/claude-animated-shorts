@@ -161,7 +161,7 @@ const leafDraw = (k: number, col: string) => (p: Pen) => {
   p.poly([[64, 20], [64 + 30 * s, 64], [64, 108], [64 - 30 * s, 64]], col, 4); p.stroke([[64, 24], [64, 104]], 2);
 };
 const dotDraw = (k: number) => (p: Pen) => { p.ell(32, 32, 26 * k, 26 * k, "#e8302a", 5 * k); p.ell(28, 27, 7 * k, 6 * k, "rgba(255,255,255,0.6)", 0); };
-const mapGlow = (p: Pen) => { p.g.fillStyle = "rgba(220,50,40,0.35)"; p.g.fillRect(0, 0, 256, 160); };
+const mapGlow = (p: Pen) => { const g = p.g; g.strokeStyle = "#e0302a"; g.lineWidth = 12; g.lineJoin = "round"; g.strokeRect(8, 8, 240, 144); g.strokeStyle = "#ffd43b"; g.lineWidth = 4; g.strokeRect(8, 8, 240, 144); };
 
 // ---------------- shots ----------------
 const pembSick = (t: number, coughAt: number[]) => { let c = 0; for (const tc of coughAt) c = Math.max(c, pulse(t, tc, 0.35)); return c; };
@@ -300,7 +300,7 @@ const shot8 = (cam: CamInfo, t: number, out: Stage) => {
   lawyers(out, cam, t, "deal");
   // the map glows on "the entire country"
   const kg = smooth((t - wt(8, "across")) / 0.6);
-  if (kg > 0) out.fx.push({ key: "mapGlow", cw: 256, ch: 160, draw: mapGlow, x: MAP[0], y: MAP[1], z: MAP[2] + 0.1, w: 2.1 * kg, h: 1.3 * kg });
+  if (kg > 0) { const pz = 1 + 0.04 * Math.sin(t * 9); out.fx.push({ key: "mapGlow", cw: 256, ch: 160, draw: mapGlow, x: MAP[0], y: MAP[1], z: MAP[2] + 0.1, w: 2.35 * kg * pz, h: 1.5 * kg * pz }); }
   // the silver dollar: tossed up, spinning, lands in the lawyer's hand; "$1" pops above it
   if (t > COIN_T0) {
     const u = clamp01((t - COIN_T0) / (COIN_T1 - COIN_T0)), x0 = p[0] + 0.45, x1 = CDESK[0] + 0.75, w = Math.cos(t * 16);
