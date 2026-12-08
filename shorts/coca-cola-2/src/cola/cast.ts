@@ -327,7 +327,7 @@ const shot8 = (cam: CamInfo, t: number, out: Stage) => {
 const shot9 = (cam: CamInfo, t: number, out: Stage) => {
   const R: [number, number, Outfit, FrontOpts][] = [
     [-1.8, -0.6, gent(1), { gesture: "temple", gk: q((t * 2.6) % 1, 12), expr: "laugh" }],
-    [-0.8, 0.2, lady(0), { gesture: "cover", expr: "nervous", blink: 1 }],
+    [-0.8, 0.2, lady(0), { gesture: "shrug", expr: "laugh", headTilt: q(10 * Math.sin(t * 9), 2) }],
     [0.3, -0.9, gent(3), { gesture: "shrug", expr: "dazed", headTilt: q(12 * Math.sin(t * 10), 2) }],
     [1.3, 0.3, lady(2), { gesture: "point", gk: q(Math.abs(Math.sin(t * 6)), 8), expr: "laugh", tilt: q(5 * Math.sin(t * 7), 2) }],
     [2.3, -0.5, gent(4), { gesture: "up", gk: q((t * 2.4) % 1, 8), expr: "shock" }],
