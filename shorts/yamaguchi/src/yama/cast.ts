@@ -351,10 +351,10 @@ const shot7 = (cam: CamInfo, t: number, out: Stage) => {
     const [hx, , hz] = HOSP, c: V3 = [hx, 0, hz - 0.6];
     // he sits on the stool; the doctor walks round him winding the bandage; the nurse holds the rolls ready
     out.places.push(person(cam, YW(7, t, true), c[0], 0.08, c[2], front, { mode: "sit", expr: t > WRAP_T + 0.3 ? "relief" : "pained", blink: lidAt(t, 1), headTilt: q(3 * Math.sin(t * 1.5), 2), tilt: q(2 * Math.sin(t * 1.8), 2) }, {}));
-    const t0 = CUT7B / FPS, ang = -0.6 + Math.max(0, t - t0 - 0.15) * 2.6, R = 0.78;
+    const t0 = CUT7B / FPS, ang = Math.PI - 1.35 + Math.max(0, t - t0 - 0.1) * 1.45, R = 0.72; // round the back of him, never between him and us
     const dx = c[0] + R * Math.sin(ang), dz = c[2] + R * Math.cos(ang), vdx = Math.cos(ang), vdz = -Math.sin(ang);
     const v = viewOf(cam, dx, dz, vdx, vdz), ph = q(((t - t0) * 1.4) % 1, 60);
-    out.places.push(person(cam, W(90, DOCTOR, "doctor"), dx, 0, dz, v, { mode: "stroll", phase: ph, expr: "stern", blink: lidAt(t, 90), gesture: "cover" }, { mode: "march", phase: ph, expr: "stern", stride: 0.35 * v.fs, stomp: 0.4 }));
+    out.places.push(person(cam, W(90, DOCTOR, "doctor"), dx, 0, dz, v, { mode: "stroll", phase: ph, expr: "stern", blink: lidAt(t, 90), gesture: "boom", gk: q(0.08 + 0.08 * Math.sin(t * 9), 10) }, { mode: "march", phase: ph, expr: "stern", stride: 0.35 * v.fs, stomp: 0.4 }));
     blob(out, dx, 0.01, dz);
     // the bandage running from the doctor's hands to the man's head while he winds
     if (t < T1(7) - 0.1) {
