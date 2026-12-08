@@ -102,12 +102,14 @@ export const layersAt = (f: number): { id: number; alpha: number }[] => {
 export const MAN_AT = MAN;
 export type TankState = { mode: "intact" | "burst" | "gone"; s: number; swell: number; shake: number; paintX: number };
 const PAINT0 = wt(4, "paint"), PAINT1 = wt(4, "so") - 0.1;
+/** the painter -> licking-kid cut (shot 4's second key): painter, ladder and unfinished paint end exactly here */
+export const CUT4 = (Math.round(wt(4, "so") * 30) - 2) / 30;
 export const paintEdge = (t: number) => lin([[La(4), -2.2], [PAINT1, 2.4]], t);
 export const POPS = (() => { const a = wt(6, "rivets"), b = Lb(6) - 0.05, n = 7, out: number[] = []; for (let i = 0; i < n; i++) out.push(a + ((b - a) * (i + (i % 2) * 0.35)) / n); return out; })();
 export const SWELL0 = wt(5, "and"), SWELL1 = Lb(5);
 export const tankState = (id: number, t: number): TankState => {
   const s = SHOTS[id - 1].tau(t) - TB;
-  const paintX = id < 4 ? -99 : id === 4 && t < PAINT1 + 0.05 ? paintEdge(t) : 99;
+  const paintX = id < 4 ? -99 : id === 4 && t < CUT4 ? paintEdge(t) : 99;
   if (id >= 12) return { mode: "gone", s: 0, swell: 0, shake: 0, paintX };
   if (id === 1 || id >= 8 || (id === 7 && s >= 0)) return { mode: "burst", s, swell: 1, shake: 0, paintX };
   const swell = id < 5 ? 0 : id === 5 ? smooth((t - SWELL0) / (SWELL1 - SWELL0)) : 1;

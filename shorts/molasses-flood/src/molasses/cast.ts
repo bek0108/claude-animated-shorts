@@ -6,7 +6,7 @@ import { CamInfo, Stage, Who, person, blob, hh, q, lidAt, viewOf, LEAD, findSun,
 import { fxDrip, fxThermo, fxRivet, fxBlueprint, fxPancakes, fxSyrup, fxBreath, fxGoo } from "./fx";
 import {
   FPS, SHOTS, TB, V3, La, Lb, wt, smooth, clamp01, lin, Rf, rOf, molassesH, KIDS, LADDER_Z, THERMO, BENCH, ENGINEER, TABLE, STALL, CUSTOMER,
-  STAMP_T, STEP_T, POPS, TC, TR, MAN_AT, paintEdge, SWELL0, SWELL1, crest,
+  STAMP_T, STEP_T, POPS, CUT4, TC, TR, MAN_AT, paintEdge, SWELL0, SWELL1, crest,
 } from "./story";
 
 /** brown splash crowns riding the leading edge of the wave (only where the lens can see them) */
@@ -17,7 +17,7 @@ const gooFx = (cam: CamInfo, t: number, s: number, out: Stage) => {
   for (let i = 0; i < n; i++) {
     const a = (i / n) * Math.PI * 2, x = TC[0] + (R - 2.2) * Math.sin(a), z = TC[2] + (R - 2.2) * Math.cos(a);
     const dx = x - cam.pos.x, dz = z - cam.pos.z, d = Math.hypot(dx, dz);
-    if (d > 90 || z < -41 || hh(i, 6) < 0.3) continue;
+    if (d > 90 || d < 7 || z < -41 || hh(i, 6) < 0.3) continue;
     const y = molassesH(R - 2.6, s), sz = 1.6 + 0.55 * c, u = q((t * 0.9 + hh(i, 4)) % 1, 24), sd = Math.floor(hh(i, 5) * 4);
     out.fx.push({ key: `goo${u}_${sd}`, cw: 800, ch: 800, draw: (p) => fxGoo(p, u, sd), x, y: y + 0.3 * 1.5 * sz, z, w: sz * 1.5, h: sz * 1.5 });
   }
@@ -251,7 +251,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
     case 1: runners(cam, t, s, out); gooFx(cam, t, s, out); break;
     case 2: strollers(cam, t, out); break;
     case 3: kidsAtTank(cam, t, out); break;
-    case 4: if (t < wt(4, "so") - 0.1) painter(cam, t, out); else lickKid(cam, t, out); break;
+    case 4: if (t < CUT4) painter(cam, t, out); else lickKid(cam, t, out); break;
     case 5: if (t < SWELL0 - 0.1) thermo(cam, t, out); else swellFx(t, out); break;
     case 6: lunch(cam, t, out); break;
     case 7: gooFx(cam, t, s, out); break;
