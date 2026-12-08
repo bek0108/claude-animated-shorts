@@ -1,0 +1,887 @@
+[
+{
+"word": "In",
+"start": 0.0,
+"end": 0.177
+},
+{
+"word": "1872",
+"start": 0.177,
+"end": 1.48
+},
+{
+"word": "sailors",
+"start": 1.508,
+"end": 2.039
+},
+{
+"word": "boarded",
+"start": 2.039,
+"end": 2.383
+},
+{
+"word": "a",
+"start": 2.383,
+"end": 2.42
+},
+{
+"word": "ship",
+"start": 2.42,
+"end": 2.858
+},
+{
+"word": "drifting",
+"start": 2.858,
+"end": 3.305
+},
+{
+"word": "in",
+"start": 3.305,
+"end": 3.379
+},
+{
+"word": "the",
+"start": 3.379,
+"end": 3.482
+},
+{
+"word": "Atlantic",
+"start": 3.482,
+"end": 4.068
+},
+{
+"word": "Dinner",
+"start": 4.18,
+"end": 4.552
+},
+{
+"word": "was",
+"start": 4.552,
+"end": 4.729
+},
+{
+"word": "still",
+"start": 4.729,
+"end": 5.027
+},
+{
+"word": "on",
+"start": 5.027,
+"end": 5.157
+},
+{
+"word": "the",
+"start": 5.157,
+"end": 5.232
+},
+{
+"word": "table",
+"start": 5.232,
+"end": 5.66
+},
+{
+"word": "And",
+"start": 5.772,
+"end": 5.939
+},
+{
+"word": "there",
+"start": 5.939,
+"end": 6.032
+},
+{
+"word": "was",
+"start": 6.032,
+"end": 6.237
+},
+{
+"word": "nobody",
+"start": 6.237,
+"end": 6.842
+},
+{
+"word": "aboard",
+"start": 6.842,
+"end": 7.401
+},
+{
+"word": "She",
+"start": 7.699,
+"end": 7.847
+},
+{
+"word": "was",
+"start": 7.847,
+"end": 8.015
+},
+{
+"word": "the",
+"start": 8.015,
+"end": 8.099
+},
+{
+"word": "Mary",
+"start": 8.099,
+"end": 8.462
+},
+{
+"word": "Celeste",
+"start": 8.462,
+"end": 9.16
+},
+{
+"word": "A",
+"start": 9.272,
+"end": 9.318
+},
+{
+"word": "month",
+"start": 9.318,
+"end": 9.588
+},
+{
+"word": "earlier",
+"start": 9.588,
+"end": 10.082
+},
+{
+"word": "ten",
+"start": 10.082,
+"end": 10.463
+},
+{
+"word": "people",
+"start": 10.463,
+"end": 10.808
+},
+{
+"word": "had",
+"start": 10.808,
+"end": 10.938
+},
+{
+"word": "sailed",
+"start": 10.938,
+"end": 11.264
+},
+{
+"word": "her",
+"start": 11.264,
+"end": 11.404
+},
+{
+"word": "out",
+"start": 11.404,
+"end": 11.525
+},
+{
+"word": "of",
+"start": 11.525,
+"end": 11.59
+},
+{
+"word": "New",
+"start": 11.59,
+"end": 11.757
+},
+{
+"word": "York",
+"start": 11.757,
+"end": 12.158
+},
+{
+"word": "Captain",
+"start": 12.4,
+"end": 12.744
+},
+{
+"word": "Benjamin",
+"start": 12.744,
+"end": 13.182
+},
+{
+"word": "Briggs",
+"start": 13.182,
+"end": 13.712
+},
+{
+"word": "his",
+"start": 13.74,
+"end": 13.908
+},
+{
+"word": "wife",
+"start": 13.908,
+"end": 14.122
+},
+{
+"word": "Sarah",
+"start": 14.122,
+"end": 14.643
+},
+{
+"word": "their",
+"start": 14.82,
+"end": 14.932
+},
+{
+"word": "two-year-old",
+"start": 14.932,
+"end": 15.509
+},
+{
+"word": "daughter",
+"start": 15.509,
+"end": 15.974
+},
+{
+"word": "and",
+"start": 15.974,
+"end": 16.123
+},
+{
+"word": "seven",
+"start": 16.123,
+"end": 16.561
+},
+{
+"word": "crew",
+"start": 16.561,
+"end": 16.952
+},
+{
+"word": "The",
+"start": 17.343,
+"end": 17.426
+},
+{
+"word": "boarding",
+"start": 17.426,
+"end": 17.79
+},
+{
+"word": "party",
+"start": 17.79,
+"end": 18.05
+},
+{
+"word": "searched",
+"start": 18.05,
+"end": 18.441
+},
+{
+"word": "the",
+"start": 18.441,
+"end": 18.525
+},
+{
+"word": "ship",
+"start": 18.525,
+"end": 18.897
+},
+{
+"word": "Six",
+"start": 19.009,
+"end": 19.4
+},
+{
+"word": "months",
+"start": 19.4,
+"end": 19.791
+},
+{
+"word": "of",
+"start": 19.791,
+"end": 19.884
+},
+{
+"word": "food",
+"start": 19.884,
+"end": 20.359
+},
+{
+"word": "Dry",
+"start": 20.47,
+"end": 20.703
+},
+{
+"word": "clothes",
+"start": 20.703,
+"end": 21.28
+},
+{
+"word": "Even",
+"start": 21.392,
+"end": 21.662
+},
+{
+"word": "the",
+"start": 21.662,
+"end": 21.727
+},
+{
+"word": "sailors'",
+"start": 21.727,
+"end": 22.146
+},
+{
+"word": "pipes",
+"start": 22.146,
+"end": 22.723
+},
+{
+"word": "Seventeen",
+"start": 22.937,
+"end": 23.589
+},
+{
+"word": "hundred",
+"start": 23.589,
+"end": 24.157
+},
+{
+"word": "barrels",
+"start": 24.157,
+"end": 24.492
+},
+{
+"word": "of",
+"start": 24.492,
+"end": 24.594
+},
+{
+"word": "alcohol",
+"start": 24.594,
+"end": 25.134
+},
+{
+"word": "still",
+"start": 25.134,
+"end": 25.497
+},
+{
+"word": "in",
+"start": 25.497,
+"end": 25.563
+},
+{
+"word": "the",
+"start": 25.563,
+"end": 25.656
+},
+{
+"word": "hold",
+"start": 25.656,
+"end": 26.093
+},
+{
+"word": "Only",
+"start": 26.354,
+"end": 26.587
+},
+{
+"word": "one",
+"start": 26.587,
+"end": 26.977
+},
+{
+"word": "thing",
+"start": 26.977,
+"end": 27.247
+},
+{
+"word": "was",
+"start": 27.247,
+"end": 27.396
+},
+{
+"word": "missing",
+"start": 27.396,
+"end": 27.871
+},
+{
+"word": "the",
+"start": 28.113,
+"end": 28.178
+},
+{
+"word": "lifeboat",
+"start": 28.178,
+"end": 28.849
+},
+{
+"word": "But",
+"start": 29.24,
+"end": 29.351
+},
+{
+"word": "here's",
+"start": 29.351,
+"end": 29.593
+},
+{
+"word": "the",
+"start": 29.593,
+"end": 29.686
+},
+{
+"word": "twist",
+"start": 29.686,
+"end": 30.236
+},
+{
+"word": "That",
+"start": 30.347,
+"end": 30.534
+},
+{
+"word": "dinner",
+"start": 30.534,
+"end": 30.859
+},
+{
+"word": "on",
+"start": 30.859,
+"end": 30.943
+},
+{
+"word": "the",
+"start": 30.943,
+"end": 31.018
+},
+{
+"word": "table",
+"start": 31.018,
+"end": 31.437
+},
+{
+"word": "It",
+"start": 31.706,
+"end": 31.781
+},
+{
+"word": "never",
+"start": 31.781,
+"end": 32.144
+},
+{
+"word": "existed",
+"start": 32.144,
+"end": 32.824
+},
+{
+"word": "Twelve",
+"start": 33.103,
+"end": 33.447
+},
+{
+"word": "years",
+"start": 33.447,
+"end": 33.699
+},
+{
+"word": "later",
+"start": 33.699,
+"end": 34.136
+},
+{
+"word": "a",
+"start": 34.136,
+"end": 34.201
+},
+{
+"word": "young",
+"start": 34.201,
+"end": 34.508
+},
+{
+"word": "doctor",
+"start": 34.508,
+"end": 34.881
+},
+{
+"word": "wrote",
+"start": 34.881,
+"end": 35.067
+},
+{
+"word": "a",
+"start": 35.067,
+"end": 35.095
+},
+{
+"word": "story",
+"start": 35.095,
+"end": 35.523
+},
+{
+"word": "about",
+"start": 35.523,
+"end": 35.765
+},
+{
+"word": "the",
+"start": 35.765,
+"end": 35.83
+},
+{
+"word": "ship",
+"start": 35.83,
+"end": 36.138
+},
+{
+"word": "and",
+"start": 36.138,
+"end": 36.389
+},
+{
+"word": "made",
+"start": 36.389,
+"end": 36.622
+},
+{
+"word": "up",
+"start": 36.622,
+"end": 36.799
+},
+{
+"word": "the",
+"start": 36.799,
+"end": 36.901
+},
+{
+"word": "meal",
+"start": 36.901,
+"end": 37.32
+},
+{
+"word": "His",
+"start": 37.432,
+"end": 37.646
+},
+{
+"word": "name",
+"start": 37.646,
+"end": 37.944
+},
+{
+"word": "was",
+"start": 37.944,
+"end": 38.167
+},
+{
+"word": "Arthur",
+"start": 38.167,
+"end": 38.539
+},
+{
+"word": "Conan",
+"start": 38.539,
+"end": 38.958
+},
+{
+"word": "Doyle",
+"start": 38.958,
+"end": 39.377
+},
+{
+"word": "People",
+"start": 39.628,
+"end": 39.936
+},
+{
+"word": "loved",
+"start": 39.936,
+"end": 40.168
+},
+{
+"word": "it",
+"start": 40.168,
+"end": 40.271
+},
+{
+"word": "so",
+"start": 40.271,
+"end": 40.559
+},
+{
+"word": "much",
+"start": 40.559,
+"end": 40.941
+},
+{
+"word": "it's",
+"start": 40.941,
+"end": 41.248
+},
+{
+"word": "still",
+"start": 41.248,
+"end": 41.546
+},
+{
+"word": "the",
+"start": 41.546,
+"end": 41.63
+},
+{
+"word": "version",
+"start": 41.63,
+"end": 41.965
+},
+{
+"word": "we",
+"start": 41.965,
+"end": 42.067
+},
+{
+"word": "tell",
+"start": 42.067,
+"end": 42.458
+},
+{
+"word": "The",
+"start": 42.849,
+"end": 42.915
+},
+{
+"word": "real",
+"start": 42.915,
+"end": 43.278
+},
+{
+"word": "clue",
+"start": 43.278,
+"end": 43.585
+},
+{
+"word": "was",
+"start": 43.585,
+"end": 43.752
+},
+{
+"word": "below",
+"start": 43.752,
+"end": 44.106
+},
+{
+"word": "deck",
+"start": 44.106,
+"end": 44.525
+},
+{
+"word": "water",
+"start": 44.73,
+"end": 45.13
+},
+{
+"word": "sloshing",
+"start": 45.13,
+"end": 45.67
+},
+{
+"word": "in",
+"start": 45.67,
+"end": 45.744
+},
+{
+"word": "the",
+"start": 45.744,
+"end": 45.828
+},
+{
+"word": "hold",
+"start": 45.828,
+"end": 46.256
+},
+{
+"word": "and",
+"start": 46.256,
+"end": 46.359
+},
+{
+"word": "a",
+"start": 46.359,
+"end": 46.396
+},
+{
+"word": "pump",
+"start": 46.396,
+"end": 46.768
+},
+{
+"word": "taken",
+"start": 46.768,
+"end": 47.057
+},
+{
+"word": "apart",
+"start": 47.057,
+"end": 47.532
+},
+{
+"word": "Briggs",
+"start": 47.811,
+"end": 48.193
+},
+{
+"word": "probably",
+"start": 48.193,
+"end": 48.677
+},
+{
+"word": "thought",
+"start": 48.677,
+"end": 48.891
+},
+{
+"word": "his",
+"start": 48.891,
+"end": 48.993
+},
+{
+"word": "ship",
+"start": 48.993,
+"end": 49.245
+},
+{
+"word": "was",
+"start": 49.245,
+"end": 49.347
+},
+{
+"word": "sinking",
+"start": 49.347,
+"end": 49.887
+},
+{
+"word": "so",
+"start": 49.887,
+"end": 50.045
+},
+{
+"word": "he",
+"start": 50.045,
+"end": 50.138
+},
+{
+"word": "put",
+"start": 50.138,
+"end": 50.399
+},
+{
+"word": "everyone",
+"start": 50.399,
+"end": 50.883
+},
+{
+"word": "into",
+"start": 50.883,
+"end": 51.06
+},
+{
+"word": "that",
+"start": 51.06,
+"end": 51.246
+},
+{
+"word": "tiny",
+"start": 51.246,
+"end": 51.563
+},
+{
+"word": "lifeboat",
+"start": 51.563,
+"end": 52.158
+},
+{
+"word": "But",
+"start": 52.438,
+"end": 52.577
+},
+{
+"word": "the",
+"start": 52.577,
+"end": 52.642
+},
+{
+"word": "Mary",
+"start": 52.642,
+"end": 52.95
+},
+{
+"word": "Celeste",
+"start": 52.95,
+"end": 53.499
+},
+{
+"word": "never",
+"start": 53.499,
+"end": 53.936
+},
+{
+"word": "sank",
+"start": 53.936,
+"end": 54.411
+},
+{
+"word": "She",
+"start": 54.523,
+"end": 54.681
+},
+{
+"word": "sailed",
+"start": 54.681,
+"end": 55.054
+},
+{
+"word": "on",
+"start": 55.054,
+"end": 55.212
+},
+{
+"word": "alone",
+"start": 55.212,
+"end": 55.649
+},
+{
+"word": "for",
+"start": 55.649,
+"end": 55.789
+},
+{
+"word": "days",
+"start": 55.789,
+"end": 56.459
+},
+{
+"word": "The",
+"start": 56.567,
+"end": 56.636
+},
+{
+"word": "lifeboat",
+"start": 56.636,
+"end": 57.181
+},
+{
+"word": "was",
+"start": 57.181,
+"end": 57.388
+},
+{
+"word": "never",
+"start": 57.388,
+"end": 57.751
+},
+{
+"word": "seen",
+"start": 57.751,
+"end": 57.985
+},
+{
+"word": "again",
+"start": 57.985,
+"end": 58.4
+}
+]
