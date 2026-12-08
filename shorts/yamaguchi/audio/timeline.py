@@ -38,7 +38,7 @@ def hh(i, s=0):
 
 
 # mirrored from story.ts
-CUT1B = F(wt(1, "telling"), 4) / FPS
+CUT1B = F(wt(1, "wrapped"), 4) / FPS
 CUT2B = F(wt(2, "then"), 3) / FPS
 CUT5B = F(wt(5, "and"), 3) / FPS
 CUT6B = F(wt(6, "he"), 3) / FPS

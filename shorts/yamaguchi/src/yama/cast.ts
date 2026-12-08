@@ -171,7 +171,7 @@ const shot1 = (cam: CamInfo, t: number, out: Stage) => {
   const f = t * FPS, wOne = wt(1, "one"), wDes = wt(1, "destroyed"), wCity = wt(1, "city");
   if (f < CUT1B) {
     // he paces two steps toward the boss, then turns to him and starts explaining
-    const ta = T0(1) + 0.9, tb = ta + 1.2;
+    const ta = T0(1) + 0.8, tb = ta + 1.1;
     if (t < ta) { const o = YW(1, t); out.places.push(person(cam, o, YAM_O[0] + 0.55, 0, YAM_O[2], front, { mode: "stand", expr: "nervous", gesture: "boom", gk: q(clamp01(0.3 + 0.7 * pulse(t, T0(1) + 0.55, 0.35)), 12), look: -1, blink: lidAt(t, 1), tilt: q(2.5 * Math.sin(t * 1.9), 2) }, {})); }
     else if (t < tb) walker(out, cam, YW(1, t), [[ta, YAM_O[0] + 0.55, YAM_O[2]], [tb, YAM_O[0], YAM_O[2]]], t, 0, () => ({ expr: "nervous", stride: 0.6 }));
     else yamaTalk(out, cam, 1, t, [], () => "nervous");
