@@ -118,7 +118,7 @@ export const safeDoor = (id: number, t: number) => (id === 10 ? 1 - smooth((t - 
 export const JUG_IN_T = LOCK_T + 0.55;               // the jug appears on the safe's shelf as his hand leaves it
 export const crateX = (id: number, t: number) => (id === 10 ? -1.15 * smooth((t - PUSH_T) / 0.7) : 0);
 /** the chalkboard: how much of "COCA-COLA 5c" is written (shot 2 writes it; later shots show it whole) */
-export const WRITE_T0 = wt(2, "called") - 0.15, WRITE_T1 = wt(2, "coca-cola", 0, true) + 0.35;
+export const WRITE_T0 = wt(2, "called") - 0.25, WRITE_T1 = wt(2, "coca-cola", 0, true) - 0.1; // fully written before the cut
 export const boardReveal = (id: number, t: number) => (id === 1 ? 0 : id === 2 ? clamp01((t - WRITE_T0) / (WRITE_T1 - WRITE_T0)) : 1);
 /** the globe's spin (radians) and the bottles' run along the line (m) */
 export const globeRot = (t: number) => 19.2 - 0.42 * t; // Americas facing us as the globe shot opens, turning east
@@ -180,7 +180,7 @@ const kPrice = F(PRICE_T1, 2), kDeal = F(wt(7, "terrible"), 2), kOne = F(wt(8, "
 const S1a = (f: number) => dolly(add(KETTLE, [-1.1, 1.5, 3.6]), add(KETTLE, [-0.45, 1.1, 0]), pushK(f, f1, 0.0028), { fov: 50, roll: 0.02 });
 const S1b = (f: number) => dolly(add(GLASS, [-0.35, 0.5, 2.9]), add(GLASS, [-0.15, 0.28, -0.4]), pushK(f, CUT1B, 0.0025, 0.008, 20), { fov: 50, roll: -0.02 });
 // shot 2: the chalkboard; then the desk, the empty cash box
-const S2a = (f: number) => dolly(add(BOARD, [0.9, 1.5, 3.6]), add(BOARD, [0.45, 1.25, 0]), pushK(f, f2, 0.0025), { fov: 50, roll: 0.02 });
+const S2a = (f: number) => dolly(add(BOARD, [0.75, 1.5, 3.8]), add(BOARD, [0.6, 1.25, 0]), pushK(f, f2, 0.0022), { fov: 54, roll: 0.02 });
 const S2b = (f: number) => dolly(add(LEDGER, [0.5, 1.5, 3.3]), add(LEDGER, [0.1, 1.0, 0]), pushK(f, CUT2B, 0.0025), { fov: 50, roll: -0.02 });
 // shot 3: the counter: he hands out the slices
 const S3a = (f: number) => dolly(add(PHARM, [0.0, 1.65, 5.0]), add(PHARM, [0.0, 1.35, -1.0]), pushK(f, f3, 0.0015), { fov: 58, roll: 0.02 });

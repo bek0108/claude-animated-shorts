@@ -190,7 +190,7 @@ const shot1 = (cam: CamInfo, t: number, out: Stage) => {
 const shot2 = (cam: CamInfo, t: number, out: Stage) => {
   const f = t * FPS;
   if (f < CUT2B) {
-    const p = add(BOARD, [0.75, 0, 0.35]), writing = t > WRITE_T0 - 0.1 && t < WRITE_T1;
+    const p = add(BOARD, [1.22, 0, 0.4]), writing = t > WRITE_T0 - 0.1 && t < WRITE_T1;
     if (writing) {
       const pose = q(0.55 + 0.4 * Math.sin(t * 14), 10);
       out.places.push(person(cam, W(1, PEMB, "pemb"), p[0], 0, p[2], { side: true, mirror: true }, {}, { mode: "push", pose, expr: "stern", blink: lidAt(t, 1) }));
@@ -207,10 +207,10 @@ const shot2 = (cam: CamInfo, t: number, out: Stage) => {
     for (let i = 0; i < 8; i++) {
       const t0 = CUT2B / FPS + 0.2 + i * 0.28, u = (t - t0) / 0.7;
       if (u <= 0 || u >= 1) continue;
-      const w = Math.cos(u * 12 + i), x = lx + 0.4 + 0.9 * u, y = 0.95 + 0.6 * Math.sin(Math.PI * u) - 0.2 * u, z = lz - 0.05 + 0.3 * u;
-      out.fx.push({ key: `coin${q(w, 6)}`, cw: 128, ch: 128, draw: coinDraw(q(w, 6), false), x, y, z, w: 0.07, h: 0.07 });
+      const w = Math.cos(u * 12 + i), x = lx + 0.4 - (0.2 + 0.5 * hh(i, 7)) * u, y = 1.0 + 0.9 * Math.sin(Math.PI * u) - 0.3 * u, z = lz + 0.1 + 0.3 * u;
+      out.fx.push({ key: `coin${q(w, 6)}`, cw: 128, ch: 128, draw: coinDraw(q(w, 6), false), x, y, z, w: 0.11, h: 0.11 });
     }
-    if (broke) for (let i = 0; i < 3; i++) { const u = (t - BROKE_T - i * 0.15) / 1.4; if (u > 0 && u < 1) { const k = q((t * 6 + i * 0.3) % 1, 6); out.fx.push({ key: `moth${k}`, cw: 128, ch: 128, draw: mothDraw(k), x: lx + 0.4 + 0.3 * Math.sin(u * 7 + i), y: 1.0 + 0.9 * u, z: lz - 0.05, w: 0.09, h: 0.09 }); } }
+    if (broke) for (let i = 0; i < 3; i++) { const u = (t - BROKE_T - i * 0.15) / 1.4; if (u > 0 && u < 1) { const k = q((t * 6 + i * 0.3) % 1, 6); out.fx.push({ key: `moth${k}`, cw: 128, ch: 128, draw: mothDraw(k), x: lx + 0.4 + 0.3 * Math.sin(u * 7 + i), y: 1.0 + 0.9 * u, z: lz - 0.05, w: 0.14, h: 0.14 }); } }
   }
 };
 /** shot 3: at the counter he breaks the business into pieces: slices fly off to three buyers */

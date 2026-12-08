@@ -43,7 +43,7 @@ CUT2B = F(wt(2, "but"), 3) / FPS
 CUT9B = F(wt(9, "put"), 3) / FPS
 POUR_T = wt(1, "fizzy") - 0.25
 BROKE_T = wt(2, "bankrupt") - 0.1
-WRITE_T0, WRITE_T1 = wt(2, "called") - 0.15, wt(2, "coca-cola", end=True) + 0.35
+WRITE_T0, WRITE_T1 = wt(2, "called") - 0.25, wt(2, "coca-cola", end=True) - 0.1
 SLICE_T = [wt(3, "started") + 0.25 + k * 0.32 for k in range(5)]
 _g0, _g1 = wt(4, "bought") - 0.1, wt(4, "one", 1, end=True)
 GATHER_T = [_g0 + k * ((_g1 - wt(4, "bought") + 0.1) / 5.5) for k in range(6)]
