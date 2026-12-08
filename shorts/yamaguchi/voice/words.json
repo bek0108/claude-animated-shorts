@@ -1,0 +1,977 @@
+[
+{
+"word": "August",
+"start": 0.0,
+"end": 0.371
+},
+{
+"word": "ninth",
+"start": 0.371,
+"end": 0.795
+},
+{
+"word": "1945",
+"start": 0.795,
+"end": 1.926
+},
+{
+"word": "A",
+"start": 2.03,
+"end": 2.082
+},
+{
+"word": "man",
+"start": 2.082,
+"end": 2.358
+},
+{
+"word": "wrapped",
+"start": 2.358,
+"end": 2.643
+},
+{
+"word": "in",
+"start": 2.643,
+"end": 2.756
+},
+{
+"word": "bandages",
+"start": 2.756,
+"end": 3.274
+},
+{
+"word": "is",
+"start": 3.274,
+"end": 3.403
+},
+{
+"word": "telling",
+"start": 3.403,
+"end": 3.68
+},
+{
+"word": "his",
+"start": 3.68,
+"end": 3.827
+},
+{
+"word": "boss",
+"start": 3.827,
+"end": 4.129
+},
+{
+"word": "that",
+"start": 4.129,
+"end": 4.25
+},
+{
+"word": "one",
+"start": 4.25,
+"end": 4.621
+},
+{
+"word": "bomb",
+"start": 4.621,
+"end": 4.993
+},
+{
+"word": "just",
+"start": 4.993,
+"end": 5.191
+},
+{
+"word": "destroyed",
+"start": 5.191,
+"end": 5.597
+},
+{
+"word": "an",
+"start": 5.597,
+"end": 5.718
+},
+{
+"word": "entire",
+"start": 5.718,
+"end": 6.271
+},
+{
+"word": "city",
+"start": 6.271,
+"end": 6.729
+},
+{
+"word": "His",
+"start": 7.049,
+"end": 7.187
+},
+{
+"word": "boss",
+"start": 7.187,
+"end": 7.472
+},
+{
+"word": "says",
+"start": 7.472,
+"end": 7.653
+},
+{
+"word": "he's",
+"start": 7.653,
+"end": 7.792
+},
+{
+"word": "crazy",
+"start": 7.792,
+"end": 8.336
+},
+{
+"word": "Then",
+"start": 8.439,
+"end": 8.845
+},
+{
+"word": "the",
+"start": 8.845,
+"end": 8.932
+},
+{
+"word": "window",
+"start": 8.932,
+"end": 9.303
+},
+{
+"word": "behind",
+"start": 9.303,
+"end": 9.683
+},
+{
+"word": "him",
+"start": 9.683,
+"end": 9.847
+},
+{
+"word": "turns",
+"start": 9.847,
+"end": 10.141
+},
+{
+"word": "white",
+"start": 10.141,
+"end": 10.608
+},
+{
+"word": "Three",
+"start": 10.97,
+"end": 11.195
+},
+{
+"word": "days",
+"start": 11.195,
+"end": 11.402
+},
+{
+"word": "earlier",
+"start": 11.402,
+"end": 11.843
+},
+{
+"word": "Tsutomu",
+"start": 11.843,
+"end": 12.249
+},
+{
+"word": "Yamaguchi",
+"start": 12.249,
+"end": 12.767
+},
+{
+"word": "was",
+"start": 12.767,
+"end": 12.94
+},
+{
+"word": "an",
+"start": 12.94,
+"end": 13.061
+},
+{
+"word": "engineer",
+"start": 13.061,
+"end": 13.588
+},
+{
+"word": "on",
+"start": 13.588,
+"end": 13.691
+},
+{
+"word": "a",
+"start": 13.691,
+"end": 13.735
+},
+{
+"word": "business",
+"start": 13.735,
+"end": 14.115
+},
+{
+"word": "trip",
+"start": 14.115,
+"end": 14.331
+},
+{
+"word": "to",
+"start": 14.331,
+"end": 14.417
+},
+{
+"word": "Hiroshima",
+"start": 14.417,
+"end": 14.961
+},
+{
+"word": "It",
+"start": 15.298,
+"end": 15.358
+},
+{
+"word": "was",
+"start": 15.358,
+"end": 15.523
+},
+{
+"word": "his",
+"start": 15.523,
+"end": 15.635
+},
+{
+"word": "last",
+"start": 15.635,
+"end": 16.015
+},
+{
+"word": "day",
+"start": 16.015,
+"end": 16.343
+},
+{
+"word": "He",
+"start": 16.447,
+"end": 16.507
+},
+{
+"word": "was",
+"start": 16.507,
+"end": 16.637
+},
+{
+"word": "heading",
+"start": 16.637,
+"end": 16.862
+},
+{
+"word": "home",
+"start": 16.862,
+"end": 17.19
+},
+{
+"word": "when",
+"start": 17.19,
+"end": 17.285
+},
+{
+"word": "he",
+"start": 17.285,
+"end": 17.38
+},
+{
+"word": "realized",
+"start": 17.38,
+"end": 17.838
+},
+{
+"word": "he'd",
+"start": 17.838,
+"end": 17.959
+},
+{
+"word": "forgotten",
+"start": 17.959,
+"end": 18.287
+},
+{
+"word": "his",
+"start": 18.287,
+"end": 18.416
+},
+{
+"word": "work",
+"start": 18.416,
+"end": 18.667
+},
+{
+"word": "stamp",
+"start": 18.667,
+"end": 19.107
+},
+{
+"word": "so",
+"start": 19.107,
+"end": 19.392
+},
+{
+"word": "he",
+"start": 19.392,
+"end": 19.487
+},
+{
+"word": "turned",
+"start": 19.487,
+"end": 19.712
+},
+{
+"word": "back",
+"start": 19.712,
+"end": 20.101
+},
+{
+"word": "At",
+"start": 20.403,
+"end": 20.576
+},
+{
+"word": "eight-fifteen",
+"start": 20.576,
+"end": 21.31
+},
+{
+"word": "a",
+"start": 21.31,
+"end": 21.388
+},
+{
+"word": "lone",
+"start": 21.388,
+"end": 21.828
+},
+{
+"word": "plane",
+"start": 21.828,
+"end": 22.191
+},
+{
+"word": "flew",
+"start": 22.191,
+"end": 22.485
+},
+{
+"word": "over",
+"start": 22.485,
+"end": 22.666
+},
+{
+"word": "the",
+"start": 22.666,
+"end": 22.761
+},
+{
+"word": "city",
+"start": 22.761,
+"end": 23.219
+},
+{
+"word": "and",
+"start": 23.219,
+"end": 23.357
+},
+{
+"word": "the",
+"start": 23.357,
+"end": 23.409
+},
+{
+"word": "sky",
+"start": 23.409,
+"end": 23.85
+},
+{
+"word": "exploded",
+"start": 23.85,
+"end": 24.722
+},
+{
+"word": "The",
+"start": 25.024,
+"end": 25.094
+},
+{
+"word": "first",
+"start": 25.094,
+"end": 25.439
+},
+{
+"word": "atomic",
+"start": 25.439,
+"end": 25.793
+},
+{
+"word": "bomb",
+"start": 25.793,
+"end": 26.078
+},
+{
+"word": "burned",
+"start": 26.078,
+"end": 26.407
+},
+{
+"word": "his",
+"start": 26.407,
+"end": 26.553
+},
+{
+"word": "skin",
+"start": 26.553,
+"end": 26.925
+},
+{
+"word": "and",
+"start": 26.925,
+"end": 27.054
+},
+{
+"word": "broke",
+"start": 27.054,
+"end": 27.374
+},
+{
+"word": "his",
+"start": 27.374,
+"end": 27.504
+},
+{
+"word": "eardrums",
+"start": 27.504,
+"end": 28.1
+},
+{
+"word": "He",
+"start": 28.203,
+"end": 28.29
+},
+{
+"word": "spent",
+"start": 28.29,
+"end": 28.514
+},
+{
+"word": "the",
+"start": 28.514,
+"end": 28.575
+},
+{
+"word": "night",
+"start": 28.575,
+"end": 28.843
+},
+{
+"word": "in",
+"start": 28.843,
+"end": 28.929
+},
+{
+"word": "a",
+"start": 28.929,
+"end": 28.963
+},
+{
+"word": "shelter",
+"start": 28.963,
+"end": 29.447
+},
+{
+"word": "The",
+"start": 29.75,
+"end": 29.81
+},
+{
+"word": "next",
+"start": 29.81,
+"end": 30.052
+},
+{
+"word": "day",
+"start": 30.052,
+"end": 30.276
+},
+{
+"word": "he",
+"start": 30.276,
+"end": 30.423
+},
+{
+"word": "caught",
+"start": 30.423,
+"end": 30.613
+},
+{
+"word": "a",
+"start": 30.613,
+"end": 30.665
+},
+{
+"word": "train",
+"start": 30.665,
+"end": 30.916
+},
+{
+"word": "home",
+"start": 30.916,
+"end": 31.166
+},
+{
+"word": "to",
+"start": 31.166,
+"end": 31.244
+},
+{
+"word": "Nagasaki",
+"start": 31.244,
+"end": 31.831
+},
+{
+"word": "where",
+"start": 31.831,
+"end": 32.021
+},
+{
+"word": "doctors",
+"start": 32.021,
+"end": 32.427
+},
+{
+"word": "wrapped",
+"start": 32.427,
+"end": 32.738
+},
+{
+"word": "him",
+"start": 32.738,
+"end": 32.816
+},
+{
+"word": "in",
+"start": 32.816,
+"end": 32.92
+},
+{
+"word": "bandages",
+"start": 32.92,
+"end": 33.516
+},
+{
+"word": "And",
+"start": 33.783,
+"end": 33.896
+},
+{
+"word": "the",
+"start": 33.896,
+"end": 33.956
+},
+{
+"word": "very",
+"start": 33.956,
+"end": 34.267
+},
+{
+"word": "next",
+"start": 34.267,
+"end": 34.483
+},
+{
+"word": "morning",
+"start": 34.483,
+"end": 34.915
+},
+{
+"word": "he",
+"start": 35.079,
+"end": 35.183
+},
+{
+"word": "went",
+"start": 35.183,
+"end": 35.416
+},
+{
+"word": "back",
+"start": 35.416,
+"end": 35.641
+},
+{
+"word": "to",
+"start": 35.641,
+"end": 35.727
+},
+{
+"word": "work",
+"start": 35.727,
+"end": 36.159
+},
+{
+"word": "His",
+"start": 36.479,
+"end": 36.608
+},
+{
+"word": "boss",
+"start": 36.608,
+"end": 36.936
+},
+{
+"word": "didn't",
+"start": 36.936,
+"end": 37.135
+},
+{
+"word": "believe",
+"start": 37.135,
+"end": 37.463
+},
+{
+"word": "him",
+"start": 37.463,
+"end": 37.671
+},
+{
+"word": "How",
+"start": 37.774,
+"end": 37.887
+},
+{
+"word": "could",
+"start": 37.887,
+"end": 38.025
+},
+{
+"word": "one",
+"start": 38.025,
+"end": 38.405
+},
+{
+"word": "bomb",
+"start": 38.405,
+"end": 38.742
+},
+{
+"word": "wipe",
+"start": 38.742,
+"end": 38.923
+},
+{
+"word": "out",
+"start": 38.923,
+"end": 39.053
+},
+{
+"word": "a",
+"start": 39.053,
+"end": 39.087
+},
+{
+"word": "whole",
+"start": 39.087,
+"end": 39.372
+},
+{
+"word": "city",
+"start": 39.372,
+"end": 39.847
+},
+{
+"word": "At",
+"start": 40.21,
+"end": 40.279
+},
+{
+"word": "eleven-oh-two",
+"start": 40.279,
+"end": 41.117
+},
+{
+"word": "a",
+"start": 41.143,
+"end": 41.195
+},
+{
+"word": "second",
+"start": 41.195,
+"end": 41.627
+},
+{
+"word": "atomic",
+"start": 41.627,
+"end": 41.981
+},
+{
+"word": "bomb",
+"start": 41.981,
+"end": 42.197
+},
+{
+"word": "exploded",
+"start": 42.197,
+"end": 42.776
+},
+{
+"word": "over",
+"start": 42.776,
+"end": 42.957
+},
+{
+"word": "Nagasaki",
+"start": 42.957,
+"end": 43.562
+},
+{
+"word": "Once",
+"start": 43.665,
+"end": 43.855
+},
+{
+"word": "again",
+"start": 43.855,
+"end": 44.261
+},
+{
+"word": "about",
+"start": 44.261,
+"end": 44.521
+},
+{
+"word": "three",
+"start": 44.521,
+"end": 44.806
+},
+{
+"word": "kilometers",
+"start": 44.806,
+"end": 45.307
+},
+{
+"word": "away",
+"start": 45.307,
+"end": 45.678
+},
+{
+"word": "The",
+"start": 45.972,
+"end": 46.041
+},
+{
+"word": "blast",
+"start": 46.041,
+"end": 46.395
+},
+{
+"word": "shattered",
+"start": 46.395,
+"end": 46.853
+},
+{
+"word": "the",
+"start": 46.853,
+"end": 46.905
+},
+{
+"word": "window",
+"start": 46.905,
+"end": 47.302
+},
+{
+"word": "and",
+"start": 47.302,
+"end": 47.432
+},
+{
+"word": "tore",
+"start": 47.432,
+"end": 47.734
+},
+{
+"word": "off",
+"start": 47.734,
+"end": 47.898
+},
+{
+"word": "his",
+"start": 47.898,
+"end": 48.045
+},
+{
+"word": "bandages",
+"start": 48.045,
+"end": 48.615
+},
+{
+"word": "And",
+"start": 48.719,
+"end": 48.831
+},
+{
+"word": "somehow",
+"start": 48.831,
+"end": 49.444
+},
+{
+"word": "he",
+"start": 49.6,
+"end": 49.695
+},
+{
+"word": "survived",
+"start": 49.695,
+"end": 50.213
+},
+{
+"word": "again",
+"start": 50.213,
+"end": 50.731
+},
+{
+"word": "He's",
+"start": 51.094,
+"end": 51.232
+},
+{
+"word": "the",
+"start": 51.232,
+"end": 51.396
+},
+{
+"word": "only",
+"start": 51.396,
+"end": 51.682
+},
+{
+"word": "person",
+"start": 51.682,
+"end": 52.053
+},
+{
+"word": "officially",
+"start": 52.053,
+"end": 52.571
+},
+{
+"word": "recognized",
+"start": 52.571,
+"end": 53.107
+},
+{
+"word": "as",
+"start": 53.107,
+"end": 53.219
+},
+{
+"word": "surviving",
+"start": 53.219,
+"end": 53.72
+},
+{
+"word": "both",
+"start": 53.72,
+"end": 54.022
+},
+{
+"word": "bombs",
+"start": 54.022,
+"end": 54.506
+},
+{
+"word": "He",
+"start": 54.608,
+"end": 54.708
+},
+{
+"word": "lived",
+"start": 54.708,
+"end": 54.933
+},
+{
+"word": "to",
+"start": 54.933,
+"end": 55.025
+},
+{
+"word": "ninety-three",
+"start": 55.025,
+"end": 55.825
+},
+{
+"word": "and",
+"start": 55.825,
+"end": 55.966
+},
+{
+"word": "spent",
+"start": 55.966,
+"end": 56.183
+},
+{
+"word": "his",
+"start": 56.183,
+"end": 56.308
+},
+{
+"word": "last",
+"start": 56.308,
+"end": 56.658
+},
+{
+"word": "years",
+"start": 56.658,
+"end": 56.983
+},
+{
+"word": "asking",
+"start": 56.983,
+"end": 57.342
+},
+{
+"word": "the",
+"start": 57.342,
+"end": 57.392
+},
+{
+"word": "world",
+"start": 57.392,
+"end": 57.708
+},
+{
+"word": "to",
+"start": 57.708,
+"end": 57.792
+},
+{
+"word": "never",
+"start": 57.792,
+"end": 58.2
+},
+{
+"word": "use",
+"start": 58.2,
+"end": 58.45
+},
+{
+"word": "them",
+"start": 58.45,
+"end": 58.583
+},
+{
+"word": "again",
+"start": 58.583,
+"end": 59.0
+}
+]

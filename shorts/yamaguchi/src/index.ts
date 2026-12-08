@@ -1,0 +1,5 @@
+import React from "react";
+import { Composition, registerRoot } from "remotion";
+import { YamaShort, YAMA_FRAMES } from "./yama/Yama";
+const Root: React.FC = () => React.createElement(Composition, { id: "YamaShort", component: YamaShort, durationInFrames: YAMA_FRAMES, fps: 30, width: 1080, height: 1920 });
+registerRoot(Root);
