@@ -251,7 +251,7 @@ const S10a = (f: number) => dolly(add(CLOCK, [0.12, -0.08, 1.35]), add(CLOCK, [0
 const S10b = (f: number) => dolly(add(NAGA, [30, 34, 70]), add(BLAST_N, [10, -24, 0]), pushK(f, CUT10B, 0.0004), { fov: 50, roll: 0.01 });
 // shot 11: the blast in the office (shake); then the dust settling round him
 const S11a = (f: number): Shot => { const s = dolly(add(OFFICE, [-0.6, 1.5, 3.9]), add(OFFICE, [-0.1, 1.35, -1.7]), pushK(f, f11, 0.002), { fov: 50 }); const k = shake(f, kShat, 0.06, 34); return { ...s, pos: add(s.pos, [k, 0.6 * k, 0]), roll: 0.6 * k }; };
-const S11b = (f: number) => dolly(add(YAM_O, [-1.0, 1.15, 3.9]), add(YAM_O, [-0.25, 0.55, 0.9]), pushK(f, CUT11B, 0.0025), { fov: 46, roll: 0.02 });
+const S11b = (f: number) => dolly(add(YAM_O, [-1.05, 1.2, 4.1]), add(YAM_O, [-0.3, 0.68, 0.9]), pushK(f, CUT11B, 0.0012), { fov: 54, roll: 0.02 });
 // shot 12: the park, decades later; then up into the sky with the paper cranes
 const S12a = (f: number): Shot => { const x = Math.max(-0.6, along(P12, T(f)).x * 0.6); return dolly(add(PARK, [x + 0.2, 1.45, 6.8]), add(PARK, [x, 1.15, 0]), pushK(f, f12, 0.0012), { fov: 54, roll: 0.02 }); };
 const S12b = (f: number): Shot => {

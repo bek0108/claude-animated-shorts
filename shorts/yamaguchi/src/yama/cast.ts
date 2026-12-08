@@ -450,7 +450,7 @@ const shot11 = (cam: CamInfo, t: number, out: Stage) => {
     }
   } else {
     // the dust settles; he pushes himself up to sit, blinks, coughs, looks at his hands: alive
-    const up = CUT11B / FPS + 0.3, p: V3 = [YAM_O[0] + 0.15, 0, YAM_O[2] + 1.0];
+    const up = CUT11B / FPS + 0.3, p: V3 = [YAM_O[0] + 0.05, 0, YAM_O[2] + 1.0];
     if (t < up + 0.45) { const k = smooth((t - up) / 0.45); reclining(out, cam, YW(11, t, true), p, t, { expr: "dazed", blink: k < 0.3 ? 1 : lidAt(t, 1) }, q(1.35 * (1 - k), 40)); }
     else out.places.push(person(cam, YW(11, t, true), p[0], 0, p[2], front, {
       mode: "sit", expr: t > wt(11, "survived") - LEAD ? "relief_open" : "dazed", blink: lidAt(t, 1, [wt(11, "survived")]),
