@@ -242,7 +242,7 @@ export const CAR_X = (t: number) => trainX(t) - 10 - 6.5 - 12;   // centre of th
 const S7a = (f: number): Shot => { const x = CAR_X(T(f)) + 0.8 - 0.35 * (T(f) - T0(7)); return { pos: [x + 1.5, 3.4, 15], look: [x - 0.5, 2.3, 0], fov: 50, roll: 0.02 }; };
 const S7b = (f: number) => dolly(add(HOSP, [0.35, 1.45, 3.4]), add(HOSP, [0, 1.15, -0.5]), pushK(f, CUT7B, 0.003), { fov: 46, roll: -0.02 });
 // shot 8: Nagasaki, the office building; he walks in, bandaged
-const S8a = (f: number): Shot => { const x = along(P8, T(f)).x; return { pos: add(NAGA, [x + 0.8, 1.45, -0.2]), look: add(NAGA, [x + 1.0, 1.35, -6]), fov: 56, roll: 0.02 }; };
+const S8a = (f: number): Shot => { const x = along(P8, T(f)).x; return { pos: add(NAGA, [x + 0.8, 1.45, 1.4]), look: add(NAGA, [x + 1.0, 1.3, -6]), fov: 54, roll: 0.02 }; };
 // shot 9: the office again: two-shot; then the boss laughing it off
 const S9a = (f: number) => dolly(add(OFFICE, [-0.4, 1.45, 4.6]), add(OFFICE, [-0.3, 1.12, -1.6]), pushK(f, f9, 0.0025), { fov: 56, roll: -0.02 });
 const S9b = (f: number) => dolly(add(BOSS_O, [0.7, 0.95, 2.1]), add(BOSS_O, [0.15, 0.8, 0]), pushK(f, CUT9B, 0.003) * pushK(f, kBoom9, 0, 0.01, 14), { fov: 40, roll: 0.03 });
@@ -256,7 +256,7 @@ const S11b = (f: number) => dolly(add(YAM_O, [-1.0, 1.15, 3.9]), add(YAM_O, [-0.
 const S12a = (f: number): Shot => { const x = Math.max(-0.6, along(P12, T(f)).x * 0.6); return dolly(add(PARK, [x + 0.2, 1.45, 6.8]), add(PARK, [x, 1.15, 0]), pushK(f, f12, 0.0012), { fov: 54, roll: 0.02 }); };
 const S12b = (f: number): Shot => {
   const u = (f - CUT12B) / (TOTAL - CUT12B), x = Math.max(-0.6, along(P12, T(f)).x * 0.6), g = glide(Math.min(1, u * 1.2));
-  return { pos: add(PARK, [x + 0.2, 1.45 + 0.5 * g, 6.8 + 0.6 * g]), look: add(PARK, [x + 0.3 * g, 1.15 + 2.3 * g, -0.6 * g]), fov: 54, roll: 0.02 * (1 - u) };
+  return { pos: add(PARK, [x + 0.2, 1.45 + 0.5 * g, 6.8 + 0.6 * g]), look: add(PARK, [x + 0.3 * g, 1.15 + 1.5 * g, -0.6 * g]), fov: 54, roll: 0.02 * (1 - u) };
 };
 
 const CAMS: Record<number, Key[]> = {
@@ -290,7 +290,7 @@ export const DOF: Dof[] = [
   { f: CUT2B, cInf: 12, focus: () => add(YAM_O, [0, 1.3, 0]) },
   { f: f3, cInf: 6 },
   { f: f5, cInf: 0 },
-  { f: f6, cInf: 4 },
+  { f: f6, cInf: 6, focus: () => [YX6 + 0.8, 1.0, 1.1] },
   { f: CUT6B, cInf: 10 },
   { f: f7, cInf: 3 },
   { f: CUT7B, cInf: 10 },

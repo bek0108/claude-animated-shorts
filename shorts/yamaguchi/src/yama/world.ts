@@ -435,6 +435,9 @@ export class World {
     for (const s of [-1, 1]) gb2.add(boxGeo(V(fx - 400, 0.25, fz + s * 0.72 - 0.04), V(fx + 400, 0.4, fz + s * 0.72 + 0.04)), lam("rail", () => ({ color: "#6a6a72" })));
     for (let x = fx - 300; x < fx + 300; x += 0.9) gb2.add(boxGeo(V(x - 0.12, 0.2, fz - 1.1), V(x + 0.12, 0.28, fz + 1.1)), lam("sleeper", () => ({ color: "#4a3a2e" })));
     for (let x = fx - 300; x < fx + 300; x += 30) gb2.add(rod([x, 0, fz - 3.2], [x, 6.5, fz - 3.2], 0.11, 0.09, 6), poleM);
+    // a fence of posts on the near side that the camera races past (the train's speed)
+    for (let x = fx - 300; x < fx + 300; x += 9) { gb2.add(rod([x, 0, fz + 6.5], [x, 1.6, fz + 6.5], 0.09, 0.08, 6), poleM); }
+    for (const y of [0.7, 1.35]) gb2.add(boxGeo(V(fx - 300, y, fz + 6.47), V(fx + 300, y + 0.08, fz + 6.53)), poleM);
     for (let k = 0; k < 9; k++) hill(gb2, k % 2 ? hillM : lam("hillDark", () => ({ color: "#4f7f55" })), fx - 320 + k * 80, fz - 120 - (k % 3) * 30, 50 + hh(k, 11) * 40, 22 + hh(k, 12) * 26, 30, k + 50);
     for (let k = 0; k < 30; k++) { const x = fx - 200 + hh(k, 13) * 400, z = fz - 40 - hh(k, 14) * 40; gb2.add(new THREE.SphereGeometry(2 + hh(k, 15) * 1.5, 10, 8).scale(1, 1.2, 1).translate(x, 2.6, z), hillM); gb2.add(rod([x, 0, z], [x, 2, z], 0.25), poleM); }
     for (let k = 0; k < 4; k++) jhouse(gb2, fx - 60 + k * 37, fz - 22 - (k % 2) * 6, 0, 6, 5, 3, 200 + k);

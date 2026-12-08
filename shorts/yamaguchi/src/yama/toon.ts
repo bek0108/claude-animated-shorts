@@ -609,7 +609,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
         else { E = [tcx + 1.2 * T.a + 16 * u, S[1] + 0.05 * HH]; Hd = [300 + H.a * 1.02 + 3 * u * Math.cos(two * gk), hc - 0.1 * HH + 3 * u * Math.sin(two * gk)]; }
       } else if (gesture === "cover") {
         // forearms crossed up in front of the face (the flash)
-        E = [tcx + side * (1.05 * T.a + 8 * u), S[1] + 0.12 * HH]; Hd = [300 - side * 0.35 * H.a, hc + 0.05 * HH];
+        E = [tcx + side * (1.05 * T.a + 8 * u), S[1] + 0.05 * HH]; Hd = [300 - side * 0.42 * H.a, hc - 0.06 * HH];
       } else if (gesture === "ear") {
         // right hand cupped over the ear (broken eardrums), left arm hanging
         if (side < 0) { const h = hang(-1, 0); E = h[1]; Hd = h[2]; }
@@ -628,6 +628,8 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
         if (side < 0) { E = [tcx - (1.1 * T.a + 6 * u), S[1] + 0.4 * HH]; Hd = [tcx - 0.55 * T.a, torsoBot - 0.12 * HH]; }
         else { E = [tcx + 1.1 * T.a + 8 * u, S[1] + 0.38 * HH]; Hd = [tcx + 0.35 * T.a + 8 * u * gk, torsoBot - 0.16 * HH + 3 * u * Math.abs(gk)]; }
       }
+      // a briefcase stays in the right hand through one-handed gestures (pocket patting, pointing with the left...)
+      if (prop === "briefcase" && side > 0 && gesture === "pocket") { const h = hang(1, 0); arms.push({ pts: [S, h[1], h[2]], front: true }); continue; }
       arms.push({ pts: [S, E, Hd], front: gesture === "row" || gesture === "write" || gesture === "cover" || gesture === "cross" || (gesture === "boom" && gk < 0.5) || (gesture === "point" && side > 0) || ((gesture === "temple" || gesture === "ear") && side > 0) });
     }
   } else if (mode === "sit" && prop === "sandwich") {
@@ -824,6 +826,8 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   if (o.bandage) wrapHead(p, hp, 300, hc, H, u, facing, false, ow, thick);
   faceFront(p, 300, hc, W, expr, facing, look, lid, brim, skin, o.moustache, o.build === "stout");
   if (o.glasses) for (const s2 of [-1, 1]) { const gx = 300 + 7 * u * facing + s2 * 13 * u; p.ell(gx, hc, 9.5 * u, 8.5 * u, null, 2 * u); if (s2 < 0) p.stroke([[gx + 9.5 * u, hc - 1 * u], [gx + 16.5 * u, hc - 1 * u]], 1.8 * u); }
+  // hands that reach the face (shielding it, at the temple, over the ear) go over the head
+  if (gesture === "cover" || gesture === "temple" || gesture === "ear") { p.rot = A ? [rad(A), 300, hipY] : null; for (const a of arms) if (a.front) drawArm(a); }
   p.rot = null;
 };
 

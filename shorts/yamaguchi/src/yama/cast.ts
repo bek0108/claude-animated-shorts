@@ -114,6 +114,11 @@ const thoughtStamp = (p: Pen) => {
   p.arc(410, 260, 26, 26, 200, 450, 10, "#4a3a6a"); p.stroke([[410, 286], [410, 306]], 10, "#4a3a6a"); p.dot(410, 330, 7, "#4a3a6a");
 };
 /** a shard of window glass, spinning (k picks the shape) */
+/** the dropped briefcase */
+const caseDraw = (p: Pen) => {
+  p.poly([[16, 36], [144, 36], [144, 112], [16, 112]], "#7a4a2a", 6); p.stroke([[16, 60], [144, 60]], 4);
+  p.stroke([[64, 36], [64, 18], [96, 18], [96, 36]], 6);
+};
 const shardDraw = (k: number) => (p: Pen) => {
   const pts: [number, number][] = [[[20, 30], [110, 10], [70, 120]], [[10, 60], [100, 20], [120, 90], [40, 110]], [[30, 10], [120, 50], [20, 120]]][k % 3] as [number, number][];
   p.poly(pts, "rgba(215,238,250,0.85)", 4); p.stroke([pts[0], pts[1]], 3, "#ffffff");
@@ -229,10 +234,9 @@ const shot4 = (cam: CamInfo, t: number, out: Stage) => {
   const a = along(P4, t);
   if (t < STOP_T || t >= TURN_T) walker(out, cam, YW(4, t), P4, t, 0, () => ({ expr: t < STOP_T ? "smile" : "nervous", stride: t >= TURN_T ? 0.85 : 0.72, so: { carry: "briefcase" }, fo: { prop: "briefcase" } }));
   else {
-    const slap = t > wt(4, "stamp") - LEAD && t < wt(4, "stamp") + 0.35;
-    actor(out, cam, YW(4, t), [a.x, 0, a.z], t, slap
-      ? { gesture: "temple", gk: 0.25, expr: "shock", look: 0, blink: 1 }
-      : { gesture: "pocket", gk: q((t * 3.2) % 1, 8), expr: t > STAMP_T ? "nervous" : "neutral", look: q(Math.sin(t * 4), 4), headTilt: q(-6, 2) });
+    const jolt = pulse(t, wt(4, "stamp") + 0.1, 0.3);
+    actor(out, cam, YW(4, t), [a.x, 0, a.z], t, { gesture: "pocket", gk: q((t * 3.2) % 1, 8), prop: "briefcase", expr: jolt > 0.1 ? "shock" : t > STAMP_T ? "nervous" : "neutral",
+      look: q(Math.sin(t * 4), 4), headTilt: q(-6 + 8 * jolt, 2), tilt: q(-4 * jolt, 2) });
     blob(out, a.x, 0.01, a.z);
   }
   const k = smooth((t - STAMP_T) / 0.3) * (1 - smooth((t - TURN_T - 0.2) / 0.3));
@@ -261,7 +265,7 @@ const shot5 = (cam: CamInfo, t: number, out: Stage) => {
     actor(out, cam, W(40, townsfolk(3), "mother"), [mx, 0, -1.6], t, { expr: "neutral", look: 1, headTilt: q(-8, 2) });
     actor(out, cam, W(41, kid(1), "kid1"), [mx + 0.7, 0.05 * Math.abs(Math.sin(t * 6)), -1.3], t, { expr: "laugh", gesture: "point", gk: q(Math.abs(Math.sin(t * 5)), 8), look: 1 });
   } else {
-    const x0 = P5[1][1], tb = EXPLODE_H + 0.75, blown = t > tb;
+    const x0 = P5[1][1], tb = EXPLODE_H + 0.75, blown = t > tb, T = { BLOWN: tb };
     if (t < EXPLODE_H - 0.12) actor(out, cam, YW(5, t), [x0, 0, 0.9], t, { expr: "whistle", prop: "briefcase", look: -1 });
     else if (!blown) actor(out, cam, YW(5, t), [x0, 0, 0.9], t, { expr: "shock", gesture: "cover", blink: 1, tilt: q(-6, 2) });
     else {
@@ -269,6 +273,11 @@ const shot5 = (cam: CamInfo, t: number, out: Stage) => {
       out.places.push(person(cam, YW(5, t), p[0], p[1], p[2], front, { mode: "fall", expr: "shock", blink: 1 }, {}));
     }
     blob(out, x0, 0.01, 0.9);
+    const td = EXPLODE_H - 0.12;
+    if (t >= td) {
+      const u = clamp01((t - td) / 0.25), b = Math.max(0, t - T.BLOWN);
+      out.fx.push({ key: "caseFx", cw: 160, ch: 128, draw: caseDraw, x: x0 + 0.35 + 3.2 * b, y: 0.62 - 0.5 * u + 0.4 * Math.sin(Math.min(1, b * 2) * Math.PI), z: 1.0, w: 0.36, h: 0.29, rot: (u * 0.6 + b * 8) });
+    }
     // the wave of dust racing up the street at him
     const wx = x0 - 40 + 55 * Math.max(0, t - EXPLODE_H - 0.1);
     if (t > EXPLODE_H + 0.1) for (let i = 0; i < 14; i++) {
@@ -476,10 +485,10 @@ const shot12 = (cam: CamInfo, t: number, out: Stage) => {
     let x: number, y: number, z: number, held = false, u = 0;
     if (i < 3) { // held by the three children, let go one after another
       const tr = rel + i * 0.18; u = Math.max(0, t - tr); held = t < tr;
-      x = held ? kx : kx + (hh(i, 4) - 0.5) * 3 * u + Math.sin(u * 2 + i) * 0.5; y = held ? 1.2 + 0.05 * Math.sin(t * 6 + i) : 1.25 + 1.9 * u + 0.35 * u * u; z = held ? kz : kz + (hh(i, 5) - 0.6) * 1.5 * u;
+      x = held ? kx : kx + (hh(i, 4) - 0.5) * 3 * u + Math.sin(u * 2 + i) * 0.5; y = held ? 1.2 + 0.05 * Math.sin(t * 6 + i) : 1.25 + 1.5 * u + 0.25 * u * u; z = held ? kz : kz + (1.2 + hh(i, 5)) * u;
     } else { // a flock already in the air, drifting in from the right edge, high over the park
       u = t - T0(12);
-      x = 7 + hh(i, 6) * 6 - (0.45 + 0.2 * hh(i, 7)) * u; y = 3.4 + hh(i, 8) * 2.4 + 0.3 * Math.sin(u * 1.3 + i) + (t > rel ? 0.6 * (t - rel) : 0); z = -2.5 - hh(i, 9) * 3;
+      x = 5.5 + hh(i, 6) * 6 - (0.55 + 0.2 * hh(i, 7)) * u; y = 2.8 + hh(i, 8) * 2.0 + 0.3 * Math.sin(u * 1.3 + i) + (t > rel ? 0.5 * (t - rel) : 0); z = -0.8 - hh(i, 9) * 2.4;
     }
     out.fx.push({ key: `crane${k}_${col}`, cw: 240, ch: 180, draw: craneDraw(k, col), x: PARK[0] + x, y, z: PARK[2] + z, w: 0.5, h: 0.38, rot: held ? 0 : 0.2 * Math.sin(u * 3 + i) });
   }
