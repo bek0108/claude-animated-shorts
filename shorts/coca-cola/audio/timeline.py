@@ -45,8 +45,8 @@ POUR_T = wt(1, "fizzy") - 0.25
 BROKE_T = wt(2, "bankrupt") - 0.1
 WRITE_T0, WRITE_T1 = wt(2, "called") - 0.25, wt(2, "coca-cola", end=True) - 0.1
 SLICE_T = [wt(3, "started") + 0.25 + k * 0.32 for k in range(5)]
-_g0, _g1 = wt(4, "bought") - 0.1, wt(4, "one", 1, end=True)
-GATHER_T = [_g0 + k * ((_g1 - wt(4, "bought") + 0.1) / 5.5) for k in range(6)]
+_g0, _g1 = wt(4, "named"), wt(4, "one", 1, end=True)
+GATHER_T = [_g0 + k * ((_g1 - _g0) / 5.4) for k in range(6)]
 PRICE_T0, PRICE_T1 = wt(5, "two") - 0.1, wt(5, "dollars", end=True)
 COIN_T0, COIN_T1 = wt(8, "for") - 0.05, wt(8, "dollar", end=True) + 0.1
 DOTS_T0 = wt(9, "corner") - 0.2

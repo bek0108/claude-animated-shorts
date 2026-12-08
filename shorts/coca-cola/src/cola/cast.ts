@@ -238,7 +238,7 @@ const shot4 = (cam: CamInfo, t: number, out: Stage) => {
   const held = GATHER_T.filter((tg) => t > tg + 0.3).length;
   out.fx.push({ key: `pie${held}`, cw: 320, ch: 380, draw: pieDraw(held), x: a.x + 0.55, y: 1.95, z: a.z + 0.2, w: 0.55, h: 0.65 });
   GATHER_T.forEach((tg, k) => {
-    const sx = along(P4, tg).x, sz = -0.9, o = k % 2 ? gent(k + 1) : lady(k);
+    const sx = along(P4, tg).x, sz = k % 2 ? -1.35 : -0.85, o = k % 2 ? gent(k + 1) : lady(k);
     const gave = t > tg + 0.3;
     actor(out, cam, W(40 + k, o, `seller${k}`), [sx + 0.2, 0, sz], t, { expr: gave ? "smile" : "neutral", prop: gave ? undefined : "paper", look: t > tg - 0.8 && t < tg + 0.6 ? 1 : 0, gesture: gave && t < tg + 0.9 ? "point" : undefined, gk: 0.5 });
     const u = (t - tg + 0.1) / 0.4;

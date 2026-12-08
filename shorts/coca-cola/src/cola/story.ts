@@ -104,7 +104,7 @@ export const POUR_T = wt(1, "fizzy") - 0.25;        // the soda hits the syrup: 
 export const BROKE_T = wt(2, "bankrupt") - 0.1;     // the last coin; moths fly out
 /** pieces of the business: how many of 6 slices Pemberton still holds (shot 3) / Candler has gathered (shots 4-5) */
 export const SLICE_T = [0, 1, 2, 3, 4].map((k) => wt(3, "started") + 0.25 + k * 0.32);
-export const GATHER_T = [0, 1, 2, 3, 4, 5].map((k) => wt(4, "bought") - 0.1 + k * ((wt(4, "one", 1, true) - wt(4, "bought") + 0.1) / 5.5));
+export const GATHER_T = [0, 1, 2, 3, 4, 5].map((k) => wt(4, "named") + k * ((wt(4, "one", 1, true) - wt(4, "named")) / 5.4));
 /** the price counter (shot 5): $0 -> $2,300 between "two" and "dollars" */
 export const PRICE_T0 = wt(5, "two") - 0.1, PRICE_T1 = wt(5, "dollars", 0, true);
 export const priceAt = (t: number) => Math.round(2300 * smooth((t - PRICE_T0) / (PRICE_T1 - PRICE_T0)) / 10) * 10;
