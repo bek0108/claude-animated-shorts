@@ -1,4 +1,4 @@
-"""Original score + synthesized sound effects for "Why the Eiffel Tower Grows Every Summer". Writes
+"""Original score + synthesized sound effects for "Why Costco's Hot Dog Still Costs $1.50". Writes
 audio/stem_music.wav and audio/stem_sfx.wav (48 kHz stereo, exact video length). All synthesis is our own
 (dsp / instruments / sfx_gen). The score is an original musette waltz in C (pluck + glock + horn, oom-pah-pah tuba);
 the bridge callback borrows the march feel of the bridge short."""
@@ -12,7 +12,7 @@ import timeline as T
 
 N = ns(T.DUR)
 HERE = os.path.dirname(os.path.abspath(__file__))
-R = rng(1889)
+R = rng(1985)
 m2f = I.m2f
 NOTE = {"C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11}
 
@@ -101,60 +101,49 @@ def music():
     m = Track()
     S = T.SHOT
     UP = ["C5", "D5", "E5", "F5", "G5", "A5", "B5", "C6"]
-    # 1: the hook: a light musette waltz; a glock run up on "taller"; a cold little minor plink on "winter"
-    waltz(m, 0.0, S[1][1] - 0.05, beat=0.4, vel=0.5, start_bar=0)
-    gliss(m, T.GROW1_T + 0.1, UP, 0.045, "glock", 0.55, 0.5)
-    m.add(I.triangle(0.6, R, 1.4), T.GROW1_T + 0.5, 0.4)
-    # 3: 7,000 tons: the waltz, heavy (tuba up), a timpani + cymbal on "seven thousand"
-    waltz(m, S[3][0] + 0.02, S[3][1] - 0.05, beat=0.4, vel=0.62, start_bar=4, heavy=1.4, horn=0.45)
-    m.add(I.timpani(m2f(nm("C2")), 0.9, R, 1.6), T.wt(2, "seven"), 0.75)
-    m.add(I.cymbal(0.5, R, 1.8), T.wt(2, "tons"), 0.35)
-    # 4: the girder heats: the beat thins to a ticking pluck that climbs; a horn sting + cymbal on "grows"
-    a4, b4 = S[4]
-    arp(m, a4 + 0.05, T.HOT_T, ["C4", "G4", "C5", "G4"], 0.4, "pluck", 0.45, 0.45)
-    arp(m, T.HOT_T, T.GROWS_T - 0.05, ["C4", "E4", "G4", "C5", "D4", "F4", "A4", "D5", "E4", "G4", "B4", "E5"], 0.2, "pluck", 0.5, 0.45, 0.1)
-    m.add(I.pad([m2f(nm(q)) for q in ["C3", "G3", "E4"]], T.GROWS_T - T.HOT_T + 0.3, 0.35, R, 1.2, 0.4, 1200), T.HOT_T, 0.5)
-    stab(m, T.GROWS_T, ["C3", "G3", "C4", "E4", "G4"], 0.95, 0.55, "horn", 1.0)
-    m.add(I.cymbal(0.55, R, 1.8), T.GROWS_T, 0.35)
-    gliss(m, T.GROWS_T + 0.9, ["G5", "E5", "C5", "G4", "E4", "C4"], 0.07, "glock", 0.45, 0.4)  # into the iron
-    # 5: the atoms: a jiggling pluck that speeds up on "faster"; a stretchy horn on "apart"
+    # 1 / 13: the hook: a bright, bouncy store march (light); 13 restarts it so the end runs into the start
+    for a, b in [S[1], S[13]]: march(m, a + 0.0, b - 0.02, beat=0.38, vel=0.5)
+    m.add(I.triangle(0.6, R, 1.4), T.wt(1, "1985"), 0.4)
+    # 2: everything got more expensive: three rising runs, one per tag; a tuba plods under them
+    a2, b2 = S[2]
+    for k, t0 in enumerate(T.TAG_T0): gliss(m, t0 + 0.05, UP[k:k + 6], 0.1, "glock", 0.5, 0.42)
+    for k in range(int((b2 - a2) / 0.38)): m.add(I.brass(m2f(nm(["C2", "G1"][k % 2])), 0.3, 0.6, R, "tuba"), a2 + k * 0.38, 0.75)
+    # 3: kept up with inflation: the march again; a sting on "four sixty-five"
+    march(m, S[3][0] + 0.02, S[3][1] - 0.05, beat=0.38, vel=0.55)
+    stab(m, T.GHOST_T1, ["C3", "G3", "C4", "E4", "G4"], 0.9, 0.5, "horn", 0.95)
+    # 4: so why not raise it? the band stops; three questioning plinks
+    a4 = S[4][0]
+    for k, q in enumerate(["G4", "B4", "D5"]): m.add(I.pluck(m2f(nm(q)), 0.6, R, 0.6), T.ASK_T + 0.1 + k * 0.22, 0.55)
+    # 5: the office: a tense pizzicato ostinato in A minor
     a5, b5 = S[5]
-    arp(m, a5 + 0.05, T.FAST_T, ["C4", "E4", "G4", "E4"], 0.26, "pluck", 0.5, 0.5, -0.1)
-    arp(m, T.FAST_T, b5 - 0.05, ["C5", "E5", "G5", "C6", "G5", "E5"], 0.1, "glock", 0.45, 0.35, 0.15)
-    m.add(I.brass(m2f(nm("G2")), 0.8, 0.7, R, "tuba", fall=7), T.APART_T, 0.6)
-    # 6: one beam (small, sly), then the tilt up the tower: a long rising glock run, a stab on "adds up"
+    arp(m, a5 + 0.05, b5, ["A3", "C4", "E4", "C4", "A3", "C4", "F4", "C4"], 0.22, "pluck", 0.5, 0.5, -0.1)
+    m.add(I.pad([m2f(nm(q)) for q in ["A2", "E3", "C4"]], b5 - a5, 0.3, R, 0.8, 0.5, 900), a5, 0.45)
+    # 6: the build to the blow-up, then the stab + timpani on "kill"
     a6, b6 = S[6]
-    waltz(m, a6 + 0.02, T.CUT6B, beat=0.4, vel=0.45, start_bar=0, heavy=0.8, horn=0.0)
+    arp(m, a6 + 0.05, T.KILL_T - 0.05, ["A3", "C4", "E4", "A4", "B3", "D4", "F4", "B4"], 0.16, "pluck", 0.55, 0.5, 0.1)
+    m.add(I.timpani(m2f(nm("A1")), 1.0, R, 1.8), T.KILL_T, 0.85)
+    stab(m, T.KILL_T, ["A2", "E3", "A3", "C4", "Eb4"], 1.0, 0.7, "stab", 1.1)
+    m.add(I.cymbal(0.7, R, 2.0), T.KILL_T, 0.45)
+    # 7: not there to make money: a comic deflating tuba on the receipt
+    for k, q in enumerate(["G3", "F#3", "F3", "E3"]): m.add(I.brass(m2f(nm(q)), 0.28 if k < 3 else 0.9, 0.6, R, "horn", fall=-4 if k == 3 else 0), T.TAPE_T + 0.8 + k * 0.28, 0.6)
+    # 8-9: membership money: the march, brighter; a register ding on the swipe; glock sparkle as money pours
+    march(m, S[8][0] + 0.02, S[9][1] - 0.05, beat=0.36, vel=0.6)
+    arp(m, T.POUR_T, S[8][1], ["C6", "E6", "G6", "E6"], 0.12, "glock", 0.4, 0.3, 0.2)
+    for lt in T.LINK_T: m.add(I.glock(m2f(nm("G5")), 0.6, R, 1.0), lt + 0.1, 0.45)
+    # 10: the new plant: the march at work-pace; a cymbal on "built"
+    march(m, S[10][0] + 0.02, S[10][1] - 0.05, beat=0.34, vel=0.6)
+    m.add(I.cymbal(0.6, R, 2.0), T.BUILT_T, 0.4)
+    # 11: the mountain: a long rising run and a fanfare on 245 million
+    a11, b11 = S[11]
     run = ["C4", "E4", "G4", "C5", "E5", "G5", "C6", "E6"]
-    for k in range(16): m.add(I.glock(m2f(nm(run[k % 8])) * (2 if k >= 8 else 1), 0.45, R, 0.9), T.STACK_T + k * (T.ADDS_T - T.STACK_T) / 16, 0.4, 0.1)
-    m.add(I.pad([m2f(nm(q)) for q in ["C3", "E3", "G3", "C4"]], b6 - T.CUT6B, 0.4, R, 0.8, 0.6, 1400), T.CUT6B, 0.5)
-    stab(m, T.wt(5, "up", end=True) - 0.25, ["C3", "G3", "C4", "E4", "G4"], 0.9, 0.5, "horn", 0.9)
-    # 7: the top climbs: a rising note per step, a fanfare on "fifteen"
-    a7, b7 = S[7]
-    m.add(I.pad([m2f(nm(q)) for q in ["F2", "C3", "A3"]], b7 - a7, 0.38, R, 0.5, 0.6, 1200), a7, 0.55)
-    for k, ts in enumerate(T.STEP_T): m.add(I.glock(m2f(nm(["C5", "D5", "E5", "F5", "G5"][k])), 0.65, R, 1.0), ts + 0.05, 0.55, 0.1)
-    stab(m, T.STEP_T[-1] + 0.25, ["C3", "G3", "C4", "E4", "G4", "C5"], 1.0, 0.7, "horn", 1.05)
-    m.add(I.cymbal(0.5, R, 1.8), T.STEP_T[-1] + 0.25, 0.3)
-    # 8: "and it gets weirder": a wonky vibes cluster and a sliding tuba
-    a8, b8 = S[8]
-    for k, q in enumerate(["C4", "F#4", "B4"]): m.add(I.vibes(m2f(nm(q)), 0.5, R, 2.2), a8 + 0.15 + k * 0.08, 0.45)
-    m.add(I.brass(m2f(nm("C3")), 0.9, 0.6, R, "tuba", fall=-5), T.wt(7, "weirder"), 0.55)
-    # 9: the time-lapse: a fast music-box arpeggio over moving chords (sunrise -> noon -> sunset)
-    a9, b9 = S[9]
-    for k, (ch, d) in enumerate([(["C5", "E5", "G5", "C6"], 0.25), (["F4", "A4", "C5", "F5"], 0.25), (["G4", "B4", "D5", "G5"], 0.25), (["C5", "E5", "G5", "C6"], 0.25)]):
-        t0 = a9 + k * (b9 - a9) * d
-        arp(m, t0, t0 + (b9 - a9) * d, ch, 0.12, "box", 0.5, 0.45, -0.1 + 0.07 * k)
-        m.add(I.pad([m2f(nm(q)) / 2 for q in ch[:3]], (b9 - a9) * d + 0.3, 0.32, R, 0.4, 0.5, 1100), t0, 0.5)
-    # 10: Eiffel: the waltz returns proud; a fanfare on "safe"
-    a10, b10 = S[10]
-    waltz(m, a10 + 0.02, b10 - 0.05, beat=0.4, vel=0.6, start_bar=4, heavy=1.1, horn=0.5)
-    stab(m, T.SAFE_T + 0.05, ["C3", "G3", "C4", "E4", "G4", "C5"], 1.0, 0.8, "horn", 1.1)
-    m.add(I.cymbal(0.6, R, 2.0), T.SAFE_T + 0.05, 0.4)
-    # 11-12: the bridge: the march (the earlier short's feel)
-    march(m, S[11][0] + 0.02, S[12][1] - 0.05, beat=0.42, vel=0.6)
-    m.add(I.triangle(0.6, R, 1.2), T.GAPS_T + 0.05, 0.4)
-    # 13: the loop: the waltz again from bar 0, so the end runs into the start
-    waltz(m, S[13][0] - 0.0, T.DUR, beat=0.4, vel=0.5, start_bar=0)
+    n = 24
+    for k in range(n): m.add(I.glock(m2f(nm(run[k % 8])) * (2 if k >= 16 else 1), 0.45, R, 0.9), a11 + 0.1 + k * (T.PILE_T1 - a11 - 0.2) / n, 0.4, 0.1)
+    m.add(I.pad([m2f(nm(q)) for q in ["C3", "G3", "E4"]], b11 - a11, 0.4, R, 1.5, 0.6, 1400), a11, 0.55)
+    stab(m, T.PILE_T1 - 0.1, ["C3", "G3", "C4", "E4", "G4", "C5"], 1.0, 0.8, "horn", 1.1)
+    m.add(I.cymbal(0.7, R, 2.2), T.PILE_T1 - 0.1, 0.45)
+    # 12: the loyal members: the march, full and warm; a stab on "loyal"
+    march(m, S[12][0] + 0.02, S[12][1] - 0.05, beat=0.38, vel=0.66)
+    stab(m, T.LOYAL_T + 0.1, ["F3", "C4", "F4", "A4"], 0.85, 0.5, "horn", 0.8)
     return m.b
 
 
@@ -392,68 +381,60 @@ def sfx():
     s = Track()
     r = R
     S = T.SHOT
-    # 1 / 13: the hook: winter wind on the left, summer cicadas on the right, chattering teeth, the tower creaking up
-    for (a, b) in [S[1], S[13]]:
-        s.add(G.breeze(b - a + 0.2, r, 0.9, 0.3, 1400), a, 0.45, -0.55)
-        s.add(cicadas(b - a + 0.2, r, 0.8), a, 0.32, 0.6)
-        for tm in np.arange(a + 0.1, b, 0.09): s.add(tick(r) * 0.7, tm + r.uniform(0, 0.02), 0.18, -0.4)
-    s.add(metal_groan(0.9, r, 40, 75, 0.8), T.GROW1_T, 0.45, 0.4)
-    s.add(G.creak(0.7, r, 90, 170), T.GROW1_T + 0.1, 0.35, 0.4)
-    # 3: the riveters' hammers; the tilt up (a whoosh)
-    a3, b3 = S[3]
-    for tm, k in T.riveter_hits(a3, b3): s.add(G.hammer_hit(r, 0.8), tm, 0.45, -0.3 + 0.6 * k)
-    s.add(G.whoosh(1.4, r, 0.5, 300, 2500) * 0.7, T.wt(2, "seven") - 0.2, 0.4)
-    s.add(G.breeze(b3 - a3, r, 0.5, 0.2, 900), a3, 0.25)
-    # 4: the sun, the sizzle, the creak and stretch on "grows", the scientist's whoa, a whoosh into the iron
-    a4, b4 = S[4]
-    s.add(G.breeze(b4 - a4, r, 0.4, 0.15, 700), a4, 0.2)
-    s.add(cicadas(b4 - a4, r, 0.6), a4, 0.2, 0.3)
-    s.add(fizz(T.GROWS_T - T.HOT_T + 0.4, r), T.HOT_T, 0.35, 0.1)
-    s.add(metal_groan(0.7, r, 50, 90, 0.9), T.GROWS_T - 0.05, 0.5, 0.3)
-    s.add(G.creak(0.5, r, 120, 220), T.GROWS_T, 0.4, 0.3)
-    s.add(G.whoa(r, 140), T.GROWS_T + 0.15, 0.35, 0.2)
-    s.add(G.whoosh(1.3, r, 0.75, 200, 3000) * 0.8, T.GROWS_T + 0.8, 0.45)
-    # 5: the atoms: soft boings while they jiggle, quicker when hot; a long stretch creak on "apart"
-    a5, b5 = S[5]
-    tm = a5 + 0.1
-    while tm < b5:
-        hot = tm > T.FAST_T
-        s.add(G.clink(r, r.uniform(500, 900) if not hot else r.uniform(900, 1600), 0.12, 0.6) * 0.5, tm, 0.25, r.uniform(-0.6, 0.6))
-        tm += 0.22 if not hot else 0.08
-    s.add(G.creak(0.9, r, 60, 140), T.APART_T, 0.45, 0.0)
-    # 6: one beam (a tiny tink), then the tilt up: a long whoosh, pops for the arrows
-    a6, b6 = S[6]
-    s.add(G.clink(r, 4200, 0.3, 1.2) * 0.6, T.wt(5, "tiny") - 0.05, 0.35, 0.3)
-    s.add(G.whoosh(2.4, r, 0.6, 250, 2200) * 0.7, T.STACK_T - 0.2, 0.4)
-    for k in range(9): s.add(poof(r) * 0.6, T.STACK_T + 0.1 + k * (T.ADDS_T - T.STACK_T + 0.3) / 9, 0.3, 0.4)
-    s.add(G.breeze(b6 - T.CUT6B, r, 0.5, 0.2, 900), T.CUT6B, 0.25)
-    # 7: the top: wind; a ratchet click-clack + groan per step; a bright ding on the last
-    a7, b7 = S[7]
-    s.add(G.breeze(b7 - a7, r, 1.0, 0.35, 1200), a7, 0.4, -0.2)
-    for ts in T.STEP_T:
-        for k in range(4): s.add(click(r), ts + 0.04 * k, 0.4, 0.2)
-        s.add(metal_groan(0.35, r, 55, 80, 0.6), ts, 0.3, -0.2)
-    s.add(G.clink(r, 3600, 0.9, 1.4), T.STEP_T[-1] + 0.25, 0.4, 0.2)
-    # 8: wind, a slow wobble creak
-    a8, b8 = S[8]
-    s.add(G.breeze(b8 - a8, r, 1.0, 0.35, 1200), a8, 0.4, -0.2)
-    s.add(G.creak(1.2, r, 60, 90), a8 + 0.3, 0.35, 0.3)
-    # 9: the time-lapse: a long airy sweep, racing wind, creaks as the top leans one way then the other
-    a9, b9 = S[9]
-    s.add(G.whoosh(b9 - a9, r, 0.5, 200, 1800, 1.0) * 0.6, a9, 0.35)
-    s.add(G.breeze(b9 - a9, r, 1.2, 0.5, 1500), a9, 0.3)
-    for tc in [a9 + 1.2, (a9 + b9) / 2 + 0.8, b9 - 1.3]: s.add(G.creak(0.8, r, 50, 80), tc, 0.35, r.uniform(-0.4, 0.4))
-    # 10: the Champ de Mars: a little crowd, a far creak as it flexes, a cheer on "safe"
+    # 1 / 13: the food court: crowd murmur, register beeps, a soda poured; the calendar pages riffling
+    for a, b in [S[1], S[13], S[4], S[7]]:
+        s.add(G.babble(b - a + 0.3, r, 170, 1.0) * 0.35, a, 0.3, -0.2)
+        for tm in np.arange(a + 0.6, b, 1.7): s.add(G.clink(r, 2600, 0.12, 1.0) * 0.5, tm, 0.18, 0.4)
+    s.add(fizz(1.2, r), 1.1, 0.25, 0.3)
+    for tm in np.arange(T.CAL_T0, T.CAL_T1, 0.09): s.add(rustle(0.12, r), tm, 0.22, 0.35)
+    # 2: the tags: a whoosh up + ratchet clicks as each price counts; ice crackling over the hot dog's tag
+    for t0 in T.TAG_T0:
+        s.add(G.whoosh(1.0, r, 0.4, 600, 3500) * 0.5, t0, 0.35, 0.1)
+        for k in range(10): s.add(click(r), t0 + 0.1 + k * 0.11, 0.3, 0.1)
+    s.add(shatter(r, 0.35), T.TAG_T0[2] + 0.7, 0.25, 0.5)
+    # 3: the ghost tag floats up, a ding on "four sixty-five"
+    s.add(G.whoosh(1.2, r, 0.5, 900, 4000) * 0.5, T.GHOST_T, 0.35, 0.3)
+    s.add(G.clink(r, 3600, 0.9, 1.4), T.GHOST_T1, 0.4, 0.3)
+    # 4: the ladder creaks; the "?" pops
+    s.add(G.creak(0.5, r, 140, 220), S[4][0] + 0.2, 0.3, -0.3)
+    s.add(poof(r), T.ASK_T + 0.1, 0.35)
+    # 5: the CEO's footsteps in, the chart's paper, a pen scratching
+    for k in range(6): s.add(G.stroll_step(r, 0.3), S[5][0] + 0.1 + 0.42 * k, 0.35, 0.4)
+    s.add(rustle(0.5, r), T.ASKED_T, 0.35, 0.3)
+    # 6: the chair scrapes back, the desk slam on "kill", steam, the chart drops
+    s.add(scrape(0.5, r), T.SAID_T, 0.45, -0.2)
+    s.add(G.push_thump(r), T.KILL_T, 0.7, -0.1)
+    s.add(boom(r, 0.35, muffled=True), T.KILL_T, 0.5)
+    s.add(G.breeze(1.2, r, 1.2, 0.5, 3000) * 0.6, T.KILL_T + 0.1, 0.35, -0.2)
+    s.add(rustle(0.6, r), T.KILL_T + 0.3, 0.35, 0.4)
+    # 7: the receipt printer
+    for k in range(12): s.add(click(r), T.TAPE_T + k * 0.1, 0.35, -0.3)
+    s.add(G.clink(r, 3200, 0.5, 1.2) * 0.6, T.TAPE_T + 1.3, 0.35, -0.3)
+    # 8: the card swipe beep; money pouring into the vault
+    s.add(G.whoosh(0.4, r, 0.2, 1500, 5000) * 0.6, T.SWIPE_T, 0.4); s.add(G.clink(r, 2900, 0.25, 1.0), T.SWIPE_T + 0.4, 0.4)
+    for tm in np.arange(T.POUR_T, S[9][1], 0.06): s.add(coin_clink(r), tm + r.uniform(0, 0.03), 0.18, r.uniform(0.0, 0.7))
+    for tm in np.arange(T.POUR_T, S[9][1], 0.5): s.add(rustle(0.4, r), tm, 0.2, 0.4)
+    # 9: the camera truck (whoosh), a pop as each link lights
+    s.add(G.whoosh(S[9][1] - S[9][0], r, 0.5, 300, 2000) * 0.4, S[9][0], 0.3)
+    for lt in T.LINK_T: s.add(poof(r) * 0.7, lt + 0.1, 0.3)
+    # 10: outside: the truck idling, hammers, the walls going up; inside: machine hum, clanks, the conveyor
     a10, b10 = S[10]
-    s.add(G.babble(b10 - a10 + 0.3, r, 180, 1.0) * 0.25, a10, 0.3, -0.2)
-    s.add(G.creak(1.0, r, 50, 70), T.FLEX_T, 0.3, 0.3)
-    s.add(G.hurrah(r, 220, 1.0) * 0.5, T.SAFE_T + 0.1, 0.35, 0.1)
-    # 11: the flash whoosh into the bridge; the river; the soldiers' boots; 12: boots + the steel comb sliding
-    a11, b12 = S[11][0], S[12][1]
-    s.add(G.whoosh(0.5, r, 0.2, 1500, 6000) * 0.7, a11 - 0.1, 0.45)
-    s.add(G.water_bed(b12 - a11, r, 0.5), a11, 0.3)
-    for k, tm in enumerate(np.arange(a11 + 0.1, b12, 0.42)): s.add(G.boot(r, 0.8), tm, 0.35 if tm < S[12][0] else 0.5, -0.2 if k % 2 else 0.2)
-    for tm in np.arange(S[12][0] + 0.2, b12, 0.75): s.add(scrape(0.35, r) * 0.6, tm, 0.3, 0.1); s.add(clank(r), tm + 0.33, 0.3, 0.1)
+    s.add(G.rattle(T.CUT10B - a10, r, 14, heavy=True) * 0.35, a10, 0.35, -0.4)
+    for tm in np.arange(a10 + 0.3, T.CUT10B, 0.55): s.add(G.hammer_hit(r, 0.6), tm, 0.3, 0.3)
+    s.add(metal_groan(1.2, r, 40, 70, 0.8), T.BUILT_T, 0.45)
+    s.add(drone(b10 - T.CUT10B, r, 0.8), T.CUT10B, 0.35)
+    for tm in np.arange(T.CUT10B + 0.1, b10, 0.36): s.add(clank(r), tm, 0.3, -0.2)
+    # 11: hot dogs thudding onto the pile, the counter ticking, a "whoa" at the top
+    a11, b11 = S[11]
+    for tm in np.arange(a11 + 0.1, b11, 0.07): s.add(poof(r) * 0.4, tm + r.uniform(0, 0.04), 0.22, r.uniform(-0.5, 0.5))
+    for tm in np.arange(a11 + 0.1, T.PILE_T1, 0.12): s.add(tick(r), tm, 0.2, 0.2)
+    s.add(G.whoa(r, 150), T.PILE_T1 - 0.2, 0.35, 0.3)
+    # 12: outdoors, the door chime, the members' cheer on "loyal"
+    a12, b12 = S[12]
+    s.add(G.breeze(b12 - a12, r, 0.6, 0.2, 900), a12, 0.3)
+    s.add(G.babble(b12 - a12, r, 190, 1.0) * 0.4, a12, 0.3, 0.2)
+    s.add(G.hurrah(r, 230, 1.0) * 0.6, T.LOYAL_T + 0.1, 0.4, 0.2)
+    for k, q in enumerate([2637, 2093]): s.add(G.clink(r, q, 0.8, 1.2) * 0.5, a12 + 0.4 + k * 0.25, 0.3, -0.4)
     return s.b
 
 

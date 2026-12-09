@@ -27,11 +27,8 @@ def Lb(i): return LINES[i - 1][-1][2]
 def F(t, lead=0): return round(t * FPS) - lead
 
 
-CUTS = [0] + [F(La(i), 3) for i in range(2, 13)] + [TOTAL]
-# shot -> (start s, end s); 1 = the hook split (1 and 2 together), 3..12 one per line, 13 = the hook again (loop)
-SHOT = {1: (0, CUTS[1] / FPS)}
-for i in range(2, 12): SHOT[i + 1] = (CUTS[i - 1] / FPS, CUTS[i] / FPS)
-SHOT[13] = (CUTS[11] / FPS, DUR)
+CUTS = [0] + [F(La(i), 3) for i in range(2, 14)] + [TOTAL]
+SHOT = {i + 1: (CUTS[i] / FPS, CUTS[i + 1] / FPS) for i in range(13)}
 
 
 def hh(i, s=0):
@@ -39,28 +36,17 @@ def hh(i, s=0):
     return v - math.floor(v)
 
 
-GROW1_T = wt(1, "taller") - 0.1
-HOT_T, GROWS_T = wt(3, "hot") - 0.1, wt(3, "grows") - 0.08
-HEAT_T, FAST_T, APART_T = wt(4, "heat") - 0.1, wt(4, "faster") - 0.1, wt(4, "push") - 0.05
-CUT6B = F(wt(5, "but"), 3) / FPS
-STACK_T, ADDS_T = wt(5, "stack") - 0.1, wt(5, "adds") - 0.1
-STEP_T = [wt(6, w) - 0.12 for w in ["hot", "tower", "up", "about", "fifteen"]]
-SUN_T0, SUN_T1 = wt(8, "the") - 0.3, wt(8, "day") + 0.4
-FLEX_T, SAFE_T = wt(9, "flex") - 0.1, wt(9, "safe") - 0.12
-GAPS_T = wt(10, "gaps") - 0.1
-
-
-def riveter_hits(t0, t1):
-    """times the two riveters' hammers land (cast.ts: ph = (t*2.6 + k*0.45) % 1, hit at 0.55)"""
-    out = []
-    for k in range(2):
-        n = math.ceil(t0 * 2.6 - 0.55 + k * 0.45)
-        while True:
-            t = (n + 0.55 - k * 0.45) / 2.6
-            if t >= t1: break
-            if t >= t0: out.append((t, k))
-            n += 1
-    return sorted(out)
+CAL_T0, CAL_T1 = wt(1, "1985") + 0.35, wt(1, "change") + 0.1
+TAG_T0 = [wt(2, "everything") + 0.1, wt(2, "else") + 0.05, wt(2, "got") + 0.05]
+GHOST_T, GHOST_T1 = wt(3, "kept") - 0.1, wt(3, "four") + 0.1
+ASK_T = wt(4, "raise") - 0.15
+ASKED_T, KILL_T, SAID_T = wt(5, "asked") - 0.1, wt(6, "kill") - 0.12, wt(6, "said") - 0.2
+TAPE_T = wt(7, "make") - 0.1
+SWIPE_T, POUR_T = wt(8, "membership") - 0.25, wt(8, "fees") - 0.2
+LINK_T = [wt(9, w) - 0.05 for w in ["hot", "people", "loving", "membership"]]
+COSTS_T, BUILT_T, CUT10B = wt(10, "costs") - 0.05, wt(10, "built") - 0.15, F(wt(10, "factories"), 3) / FPS
+PILE_T0, PILE_T1 = SHOT[11][0] + 0.1, wt(11, "combos", end=True)
+LOYAL_T = wt(12, "loyal") - 0.1
 
 
 def speech_spans(merge=0.3):
