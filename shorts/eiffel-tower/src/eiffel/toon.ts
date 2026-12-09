@@ -629,7 +629,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
       } else if (gesture === "thumb") {
         // thumbs-up: right fist raised in front of the chest, thumb up (gk bobs it), left arm hanging
         if (side < 0) { const h = hang(-1, 0); E = h[1]; Hd = h[2]; }
-        else { E = [tcx + 1.25 * T.a + 18 * u, S[1] + 0.12 * HH]; Hd = [tcx + 1.1 * T.a + 16 * u, S[1] - 0.4 * HH - 4 * u * gk]; }
+        else { E = [tcx + 1.3 * T.a + 22 * u, S[1] + 0.1 * HH]; Hd = [tcx + 1.55 * T.a + 30 * u, S[1] - 0.3 * HH - 4 * u * gk]; }
       } else if (gesture === "point") {
         if (side < 0) { const h = hang(-1, 0); E = h[1]; Hd = h[2]; }
         else { E = [tcx + 1.2 * T.a + 22 * u, S[1] - 0.02 * HH]; Hd = [tcx + 1.3 * T.a + 50 * u, S[1] - 0.08 * HH - 4 * u * gk]; }
@@ -728,7 +728,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   for (const a of arms) if (a.front) {
     drawArm(a);
     const [hx, hy] = a.pts[2];
-    if (gesture === "thumb" && hx > tcx) { p.dot(hx, hy, 7.5 * u); p.band([[hx - 1 * u, hy - 4 * u], [hx - 1.5 * u, hy - 15 * u]], armCol, 3.4 * u, 1.3 * u, "round"); }
+    if (gesture === "thumb" && hx > tcx) { p.band([[hx - 4 * u, hy - 5 * u], [hx - 6 * u, hy - 21 * u]], skin, 6 * u, 2.2 * u, "round"); p.ell(hx, hy, 10.5 * u, 9 * u, skin, 2.4 * u); for (let k = 0; k < 3; k++) p.stroke([[hx + 1 * u, hy - 3.5 * u + k * 4 * u], [hx + 9 * u, hy - 3.5 * u + k * 4 * u]], 1.5 * u); }
     if (Array.isArray(prop) && prop[0] === "stick") {
       // a thin wooden stick from the fist, its tip dipped in molasses; prop[1] = angle in degrees from vertical (+ = right)
       const a = rad(prop[1]), L = 0.75 * HH, tip: P2 = [hx + Math.sin(a) * L, hy - Math.cos(a) * L];
