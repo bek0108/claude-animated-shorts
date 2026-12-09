@@ -402,7 +402,7 @@ const shot14 = (cam: CamInfo, t: number, out: Stage) => {
   const z = CDESK[2] + 1.05, got = t > PUSH_T + 0.7;
   actor(out, cam, W(50, LAW1, "law1"), [CDESK[0] - 1.05, 0, z], t, got ? { gesture: "up", gk: q((t * 2.5) % 1, 8), expr: "laugh", look: -1 } : { expr: "shock", look: 1 });
   actor(out, cam, W(51, LAW2, "law2"), [CDESK[0] - 1.4, 0, z - 0.4], t, got ? { expr: "grin", gesture: "shrug", look: 1 } : { expr: "nervous", prop: "paper", look: 1 });
-  const atDesk: V3 = [CDESK[0] + 0.82, 0, CDESK[2] + 0.1], atSafe: V3 = [SAFE[0] - 0.1, 0, SAFE[2] + 1.3];
+  const atDesk: V3 = [CDESK[0] + 0.82, 0, CDESK[2] + 0.1], atSafe: V3 = [SAFE[0] - 0.05, 0, SAFE[2] + 1.65];
   const go = PUSH_T + 0.75, there = LOCK_T + 0.1, who = W(30, CAND_OLD, "candOld");
   if (t < go) {
     const pose = q(smooth((t - PUSH_T) / 0.7), 10);
