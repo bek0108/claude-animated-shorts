@@ -208,7 +208,7 @@ const S12 = (f: number) => dolly(add(PLANT, [-1.0, 2.1, 4.6]), add(PLANT, [-1.2,
 // 13: the globe
 const S13 = (f: number) => dolly(add(GLOBE, [0, 0.4, 9.0]), add(GLOBE, [0, -0.1, 0]), pushK(f, fs(13), 0.0016), { fov: 44, roll: 0.02 });
 // 14: the office: crate across, jug in the safe
-const S14 = (f: number) => dolly(add(OFFICE, [-0.25, 1.65, 5.0]), add(OFFICE, [-0.25, 1.25, -1.4]), pushK(f, fs(14), 0.001), { fov: 62, roll: -0.02 });
+const S14 = (f: number): Shot => { const u = glide(clamp01((T(f) - PUSH_T - 0.55) / (LOCK_T - PUSH_T - 0.4))), x = -0.65 + 1.9 * u; return { pos: add(OFFICE, [x, 1.6, 4.2 - 0.3 * u]), look: add(OFFICE, [x, 1.2, -1.4]), fov: 56, roll: -0.02 }; };
 // 15: on top of the crate tower at sunset
 const S15 = (f: number) => dolly(add(TOWER, [0.2, 9.6, 4.6]), add(TOWER, [0, 9.4, 0]), pushK(f, fs(15), 0.003, 0.008, 16), { fov: 48, roll: 0.02 });
 

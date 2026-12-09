@@ -384,14 +384,14 @@ const shot13 = (_cam: CamInfo, t: number, out: Stage) => {
     const td = DOTS_T0 + i * 0.05;
     if (t < td) return;
     const p = globePos(la, lo, rot);
-    if (p[2] - GLOBE[2] < 0.25) return;
+    if (p[2] - GLOBE[2] < 0.85) return;
     const k = Math.min(1, (t - td) / 0.15) * (1 + 0.3 * pulse(t, td + 0.15, 0.12));
     out.fx.push({ key: `dot${q(Math.min(1.3, k), 10)}`, cw: 64, ch: 64, draw: dotDraw(q(Math.min(1.3, k), 10) / 1.3), x: p[0], y: p[1], z: p[2], w: i === 0 ? 0.3 : 0.22, h: i === 0 ? 0.3 : 0.22 });
     // the money coming back: a coin leaves each dot for Atlanta, again and again
     if (i > 0 && t > MONEY_T0 + i * 0.03) {
       for (let j = 0; j < 2; j++) {
         const u = ((t - MONEY_T0 - i * 0.03) * 0.9 + j * 0.5) % 1, w = Math.cos(t * 12 + i);
-        const x = p[0] + (atl[0] - p[0]) * u, y = p[1] + (atl[1] - p[1]) * u + 0.6 * Math.sin(Math.PI * u), z = Math.max(p[2], atl[2]) + 0.4 * Math.sin(Math.PI * u);
+        const x = p[0] + (atl[0] - p[0]) * u, y = p[1] + (atl[1] - p[1]) * u + 0.3 * Math.sin(Math.PI * u), z = Math.max(p[2], atl[2]) + 0.4 * Math.sin(Math.PI * u);
         out.fx.push({ key: `coin${q(w, 6)}`, cw: 128, ch: 128, draw: coinDraw(q(w, 6), false), x, y, z, w: 0.13, h: 0.13 });
       }
     }
@@ -401,8 +401,8 @@ const shot13 = (_cam: CamInfo, t: number, out: Stage) => {
 const shot14 = (cam: CamInfo, t: number, out: Stage) => {
   const z = CDESK[2] + 1.05, got = t > PUSH_T + 0.7;
   actor(out, cam, W(50, LAW1, "law1"), [CDESK[0] - 1.05, 0, z], t, got ? { gesture: "up", gk: q((t * 2.5) % 1, 8), expr: "laugh", look: -1 } : { expr: "shock", look: 1 });
-  actor(out, cam, W(51, LAW2, "law2"), [CDESK[0] - 1.8, 0, z + 0.15], t, got ? { expr: "grin", gesture: "shrug", look: 1 } : { expr: "nervous", prop: "paper", look: 1 });
-  const atDesk: V3 = [CDESK[0] + 1.25, 0, CDESK[2] + 0.1], atSafe: V3 = [SAFE[0] - 0.9, 0, SAFE[2] + 1.0];
+  actor(out, cam, W(51, LAW2, "law2"), [CDESK[0] - 1.4, 0, z - 0.4], t, got ? { expr: "grin", gesture: "shrug", look: 1 } : { expr: "nervous", prop: "paper", look: 1 });
+  const atDesk: V3 = [CDESK[0] + 0.82, 0, CDESK[2] + 0.1], atSafe: V3 = [SAFE[0] - 0.1, 0, SAFE[2] + 1.3];
   const go = PUSH_T + 0.75, there = LOCK_T + 0.1, who = W(30, CAND_OLD, "candOld");
   if (t < go) {
     const pose = q(smooth((t - PUSH_T) / 0.7), 10);
