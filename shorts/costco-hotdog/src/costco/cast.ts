@@ -142,7 +142,7 @@ const shot1 = (cam: CamInfo, t: number, out: Stage) => {
   actor(out, cam, W(5, SHOPPER(1), "shop1"), [fx - 4.0, 0, fz + 0.45], t, { gesture: "row", gk: q((t * 1.7) % 1, 8), expr: "smile_closed", look: -1 });
   for (const [k, dx] of [[0, -0.55], [1, 0.55]] as const) actor(out, cam, W(6 + k, SHOPPER(2 + k), "shop" + (2 + k)), [fx + 2.7 + dx, 0.08, fz + 1.3 - 0.35], t, { mode: "sit", prop: k ? "hotdog" : "sandwich", expr: (t + k) % 2.4 < 1.2 ? "grin" : "smile", look: k ? -1 : 1 }, 1, false);
   const cartT = ((t + 20) % 9) / 9;
-  walker(out, cam, W(8, SHOPPER(4), "shop4"), [[0, fx - 7, fz + 2.6], [9, fx + 7, fz + 2.6]], cartT * 9, 0, () => ({ expr: "smile", fo: { prop: "briefcase" } }));
+  walker(out, cam, W(8, SHOPPER(4), "shop4"), [[0, fx - 6, fz - 1.3], [9, fx + 6, fz - 1.3]], cartT * 9, 0, () => ({ expr: "smile", fo: { prop: "briefcase" } }));
 };
 
 // ---------------- 2/3: the price tags ----------------
