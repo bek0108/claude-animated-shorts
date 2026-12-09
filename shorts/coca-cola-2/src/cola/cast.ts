@@ -353,10 +353,10 @@ const shot10 = (cam: CamInfo, t: number, out: Stage) => {
 /** 11: the contract on the desk; the magnifying glass slides to the syrup clause, which turns red on "catch" */
 const shot11 = (_cam: CamInfo, t: number, out: Stage) => {
   const k = smooth((t - CATCH_T) / 0.35);
-  out.fx.push({ key: `contract${q(k, 8)}`, cw: 400, ch: 520, draw: contractDraw(q(k, 8)), x: CDESK[0], y: 0.83, z: CDESK[2] + 0.05, w: 0.6, h: 0.78, flat: true });
+  out.fx.push({ key: `contract${q(k, 8)}`, cw: 400, ch: 520, draw: contractDraw(q(k, 8)), x: CDESK[0], y: 0.9, z: CDESK[2] + 0.05, w: 0.6, h: 0.78, flat: true });
   const u = smooth((t - T0(11)) / (CATCH_T - T0(11) + 0.1));
   const mx = CDESK[0] + 0.32 - 0.3 * u, mz = CDESK[2] - 0.32 + 0.38 * u;
-  out.fx.push({ key: "mag", cw: 260, ch: 260, draw: magDraw, x: mx + 0.05, y: 0.9, z: mz + 0.05, w: 0.3 + 0.04 * k, h: 0.3 + 0.04 * k, flat: true, rot: 0.3 });
+  out.fx.push({ key: "mag", cw: 260, ch: 260, draw: magDraw, x: mx + 0.05, y: 0.96, z: mz + 0.05, w: 0.3 + 0.04 * k, h: 0.3 + 0.04 * k, flat: true, rot: 0.3 });
 };
 /** 12: the filler: a drop of the secret syrup into every bottle that passes; workers at the line */
 const shot12 = (cam: CamInfo, t: number, out: Stage) => {
@@ -366,7 +366,7 @@ const shot12 = (cam: CamInfo, t: number, out: Stage) => {
     out.fx.push({ key: "drop", cw: 64, ch: 80, draw: dropDraw, x, y: 1.95 - 0.75 * u, z: bz - 0.55, w: 0.08, h: 0.1 });
   }
   out.fx.push({ key: "tagSyrup", cw: 500, ch: 130, draw: tagDraw("SECRET SYRUP"), x: bx - 1.2, y: 3.15, z: bz - 0.6, w: 1.2, h: 0.31 });
-  actor(out, cam, W(60, worker(0), "wk0"), [bx - 2.3, 0, bz + 0.25], t, { gesture: "row", gk: q(0.5 + 0.5 * Math.sin(t * 4), 10), expr: "whistle", look: 1 });
+  actor(out, cam, W(60, worker(0), "wk0"), [bx - 1.98, 0, bz + 0.25], t, { gesture: "row", gk: q(0.5 + 0.5 * Math.sin(t * 4), 10), expr: "whistle", look: 1 });
   actor(out, cam, W(61, worker(1), "wk1"), [bx + 0.1, 0, bz + 0.3], t, { prop: "bottle", expr: "grin", look: -1, tilt: q(3 * Math.sin(t * 2), 2) });
 };
 /** 13: the globe: bottlers pop up everywhere; then coins stream back from every dot to Atlanta */
