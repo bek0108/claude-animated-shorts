@@ -1,0 +1,682 @@
+[
+{
+"word": "This",
+"start": 0.0,
+"end": 0.274
+},
+{
+"word": "hot",
+"start": 0.274,
+"end": 0.548
+},
+{
+"word": "dog",
+"start": 0.548,
+"end": 0.822
+},
+{
+"word": "has",
+"start": 0.822,
+"end": 0.99
+},
+{
+"word": "cost",
+"start": 0.99,
+"end": 1.349
+},
+{
+"word": "a",
+"start": 1.349,
+"end": 1.422
+},
+{
+"word": "dollar",
+"start": 1.422,
+"end": 1.918
+},
+{
+"word": "fifty",
+"start": 1.918,
+"end": 2.518
+},
+{
+"word": "since",
+"start": 2.518,
+"end": 2.792
+},
+{
+"word": "1985",
+"start": 2.792,
+"end": 4.341
+},
+{
+"word": "and",
+"start": 4.341,
+"end": 4.552
+},
+{
+"word": "Costco",
+"start": 4.552,
+"end": 5.068
+},
+{
+"word": "refuses",
+"start": 5.068,
+"end": 5.911
+},
+{
+"word": "to",
+"start": 5.911,
+"end": 6.006
+},
+{
+"word": "change",
+"start": 6.006,
+"end": 6.406
+},
+{
+"word": "it",
+"start": 6.406,
+"end": 6.575
+},
+{
+"word": "Everything",
+"start": 7.523,
+"end": 8.018
+},
+{
+"word": "else",
+"start": 8.018,
+"end": 8.271
+},
+{
+"word": "got",
+"start": 8.271,
+"end": 8.44
+},
+{
+"word": "more",
+"start": 8.44,
+"end": 8.661
+},
+{
+"word": "expensive",
+"start": 8.661,
+"end": 9.335
+},
+{
+"word": "If",
+"start": 10.284,
+"end": 10.4
+},
+{
+"word": "this",
+"start": 10.4,
+"end": 10.61
+},
+{
+"word": "combo",
+"start": 10.61,
+"end": 11.032
+},
+{
+"word": "had",
+"start": 11.032,
+"end": 11.148
+},
+{
+"word": "kept",
+"start": 11.148,
+"end": 11.464
+},
+{
+"word": "up",
+"start": 11.464,
+"end": 11.622
+},
+{
+"word": "with",
+"start": 11.622,
+"end": 11.759
+},
+{
+"word": "inflation",
+"start": 11.759,
+"end": 12.781
+},
+{
+"word": "it",
+"start": 12.781,
+"end": 12.918
+},
+{
+"word": "would",
+"start": 12.918,
+"end": 13.044
+},
+{
+"word": "cost",
+"start": 13.044,
+"end": 13.392
+},
+{
+"word": "about",
+"start": 13.392,
+"end": 13.677
+},
+{
+"word": "four",
+"start": 13.677,
+"end": 14.045
+},
+{
+"word": "sixty-five",
+"start": 14.045,
+"end": 14.857
+},
+{
+"word": "today",
+"start": 14.857,
+"end": 15.299
+},
+{
+"word": "So",
+"start": 16.247,
+"end": 16.553
+},
+{
+"word": "why",
+"start": 16.553,
+"end": 16.953
+},
+{
+"word": "not",
+"start": 16.953,
+"end": 17.164
+},
+{
+"word": "raise",
+"start": 17.164,
+"end": 17.512
+},
+{
+"word": "it",
+"start": 17.512,
+"end": 17.691
+},
+{
+"word": "Years",
+"start": 18.639,
+"end": 18.987
+},
+{
+"word": "ago",
+"start": 18.987,
+"end": 19.661
+},
+{
+"word": "the",
+"start": 19.661,
+"end": 19.809
+},
+{
+"word": "CEO",
+"start": 19.809,
+"end": 20.473
+},
+{
+"word": "asked",
+"start": 20.473,
+"end": 20.863
+},
+{
+"word": "co-founder",
+"start": 20.863,
+"end": 21.484
+},
+{
+"word": "Jim",
+"start": 21.484,
+"end": 21.779
+},
+{
+"word": "Sinegal",
+"start": 21.779,
+"end": 22.369
+},
+{
+"word": "that",
+"start": 22.369,
+"end": 22.591
+},
+{
+"word": "exact",
+"start": 22.591,
+"end": 23.212
+},
+{
+"word": "question",
+"start": 23.212,
+"end": 23.771
+},
+{
+"word": "Sinegal",
+"start": 24.719,
+"end": 25.204
+},
+{
+"word": "said",
+"start": 25.204,
+"end": 25.53
+},
+{
+"word": "if",
+"start": 25.53,
+"end": 25.688
+},
+{
+"word": "he",
+"start": 25.688,
+"end": 25.825
+},
+{
+"word": "raised",
+"start": 25.825,
+"end": 26.173
+},
+{
+"word": "the",
+"start": 26.173,
+"end": 26.247
+},
+{
+"word": "price",
+"start": 26.247,
+"end": 27.079
+},
+{
+"word": "he'd",
+"start": 27.079,
+"end": 27.648
+},
+{
+"word": "kill",
+"start": 27.648,
+"end": 27.933
+},
+{
+"word": "him",
+"start": 27.933,
+"end": 28.154
+},
+{
+"word": "Because",
+"start": 29.102,
+"end": 29.397
+},
+{
+"word": "the",
+"start": 29.397,
+"end": 29.481
+},
+{
+"word": "hot",
+"start": 29.481,
+"end": 29.798
+},
+{
+"word": "dog",
+"start": 29.798,
+"end": 30.082
+},
+{
+"word": "isn't",
+"start": 30.082,
+"end": 30.525
+},
+{
+"word": "there",
+"start": 30.525,
+"end": 30.777
+},
+{
+"word": "to",
+"start": 30.777,
+"end": 30.841
+},
+{
+"word": "make",
+"start": 30.841,
+"end": 31.051
+},
+{
+"word": "money",
+"start": 31.051,
+"end": 31.568
+},
+{
+"word": "Costco",
+"start": 32.516,
+"end": 32.937
+},
+{
+"word": "makes",
+"start": 32.937,
+"end": 33.19
+},
+{
+"word": "most",
+"start": 33.19,
+"end": 33.559
+},
+{
+"word": "of",
+"start": 33.559,
+"end": 33.665
+},
+{
+"word": "its",
+"start": 33.665,
+"end": 33.812
+},
+{
+"word": "profit",
+"start": 33.812,
+"end": 34.255
+},
+{
+"word": "from",
+"start": 34.255,
+"end": 34.455
+},
+{
+"word": "membership",
+"start": 34.455,
+"end": 34.992
+},
+{
+"word": "fees",
+"start": 34.992,
+"end": 35.487
+},
+{
+"word": "The",
+"start": 36.436,
+"end": 36.52
+},
+{
+"word": "hot",
+"start": 36.52,
+"end": 36.825
+},
+{
+"word": "dog",
+"start": 36.825,
+"end": 37.11
+},
+{
+"word": "keeps",
+"start": 37.11,
+"end": 37.405
+},
+{
+"word": "people",
+"start": 37.405,
+"end": 37.784
+},
+{
+"word": "loving",
+"start": 37.784,
+"end": 38.206
+},
+{
+"word": "the",
+"start": 38.206,
+"end": 38.28
+},
+{
+"word": "membership",
+"start": 38.28,
+"end": 39.038
+},
+{
+"word": "When",
+"start": 39.986,
+"end": 40.134
+},
+{
+"word": "costs",
+"start": 40.134,
+"end": 40.545
+},
+{
+"word": "went",
+"start": 40.545,
+"end": 40.756
+},
+{
+"word": "up",
+"start": 40.756,
+"end": 41.388
+},
+{
+"word": "Costco",
+"start": 41.388,
+"end": 41.862
+},
+{
+"word": "built",
+"start": 41.862,
+"end": 42.136
+},
+{
+"word": "its",
+"start": 42.136,
+"end": 42.283
+},
+{
+"word": "own",
+"start": 42.283,
+"end": 42.652
+},
+{
+"word": "hot",
+"start": 42.652,
+"end": 42.926
+},
+{
+"word": "dog",
+"start": 42.926,
+"end": 43.158
+},
+{
+"word": "factories",
+"start": 43.158,
+"end": 43.727
+},
+{
+"word": "rather",
+"start": 43.727,
+"end": 44.148
+},
+{
+"word": "than",
+"start": 44.148,
+"end": 44.338
+},
+{
+"word": "raise",
+"start": 44.338,
+"end": 44.58
+},
+{
+"word": "the",
+"start": 44.58,
+"end": 44.665
+},
+{
+"word": "price",
+"start": 44.665,
+"end": 45.276
+},
+{
+"word": "Last",
+"start": 46.224,
+"end": 46.593
+},
+{
+"word": "year",
+"start": 46.593,
+"end": 46.846
+},
+{
+"word": "it",
+"start": 46.846,
+"end": 47.004
+},
+{
+"word": "sold",
+"start": 47.004,
+"end": 47.309
+},
+{
+"word": "over",
+"start": 47.309,
+"end": 47.573
+},
+{
+"word": "245",
+"start": 47.573,
+"end": 48.995
+},
+{
+"word": "million",
+"start": 48.995,
+"end": 49.649
+},
+{
+"word": "combos",
+"start": 49.649,
+"end": 50.418
+},
+{
+"word": "Losing",
+"start": 51.366,
+"end": 51.724
+},
+{
+"word": "a",
+"start": 51.724,
+"end": 51.777
+},
+{
+"word": "little",
+"start": 51.777,
+"end": 52.167
+},
+{
+"word": "money",
+"start": 52.167,
+"end": 52.483
+},
+{
+"word": "on",
+"start": 52.483,
+"end": 52.588
+},
+{
+"word": "a",
+"start": 52.588,
+"end": 52.662
+},
+{
+"word": "hot",
+"start": 52.662,
+"end": 52.968
+},
+{
+"word": "dog",
+"start": 52.968,
+"end": 53.284
+},
+{
+"word": "made",
+"start": 53.284,
+"end": 53.547
+},
+{
+"word": "Costco",
+"start": 53.547,
+"end": 53.979
+},
+{
+"word": "one",
+"start": 53.979,
+"end": 54.211
+},
+{
+"word": "of",
+"start": 54.211,
+"end": 54.316
+},
+{
+"word": "the",
+"start": 54.316,
+"end": 54.39
+},
+{
+"word": "most",
+"start": 54.39,
+"end": 54.664
+},
+{
+"word": "loyal",
+"start": 54.664,
+"end": 55.18
+},
+{
+"word": "brands",
+"start": 55.18,
+"end": 55.665
+},
+{
+"word": "on",
+"start": 55.665,
+"end": 55.812
+},
+{
+"word": "Earth",
+"start": 55.812,
+"end": 56.371
+},
+{
+"word": "And",
+"start": 57.312,
+"end": 57.524
+},
+{
+"word": "that's",
+"start": 57.524,
+"end": 57.764
+},
+{
+"word": "why",
+"start": 57.764,
+"end": 57.976
+},
+{
+"word": "this",
+"start": 57.976,
+"end": 58.294
+},
+{
+"word": "hot",
+"start": 58.294,
+"end": 58.534
+},
+{
+"word": "dog",
+"start": 58.534,
+"end": 58.9
+}
+]
