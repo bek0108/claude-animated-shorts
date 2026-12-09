@@ -335,7 +335,7 @@ const shot9 = (cam: CamInfo, t: number, out: Stage) => {
   R.forEach(([x, z, o, fo], i) => actor(out, cam, W(80 + i, o, `street${i}`), [x, 0, z], t, { look: 0, ...fo }));
   actor(out, cam, W(86, kidO(1), "newsboy"), [-0.3, 0.08 * Math.abs(Math.sin(t * 7)), 1.0], t, { prop: "paper", expr: "laugh", look: 0 }, 0.85);
   const kt = smooth((t - wt(9, "mistake") + 0.2) / 0.2);
-  if (kt > 0) out.fx.push({ key: "tagMad", cw: 500, ch: 130, draw: tagDraw("$1?! MAD!"), x: -0.3, y: 2.55, z: 1.0, w: 1.3 * kt, h: 0.34 * kt });
+  if (kt > 0) out.fx.push({ key: "tagMad", cw: 500, ch: 130, draw: tagDraw("$1?! MAD!"), x: 0.35, y: 2.6, z: 1.0, w: 1.2 * kt, h: 0.31 * kt });
 };
 /** 10: a lone little crate of bottles by the door (small business); then the busy fountain: Candler pouring for a crowd */
 const shot10 = (cam: CamInfo, t: number, out: Stage) => {
