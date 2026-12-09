@@ -1,0 +1,652 @@
+[
+{
+"word": "The",
+"start": 0.0,
+"end": 0.239
+},
+{
+"word": "Eiffel",
+"start": 0.239,
+"end": 0.596
+},
+{
+"word": "Tower",
+"start": 0.596,
+"end": 1.03
+},
+{
+"word": "is",
+"start": 1.03,
+"end": 1.236
+},
+{
+"word": "taller",
+"start": 1.236,
+"end": 1.778
+},
+{
+"word": "right",
+"start": 1.778,
+"end": 2.027
+},
+{
+"word": "now",
+"start": 2.027,
+"end": 2.342
+},
+{
+"word": "than",
+"start": 2.342,
+"end": 2.493
+},
+{
+"word": "it",
+"start": 2.493,
+"end": 2.569
+},
+{
+"word": "was",
+"start": 2.569,
+"end": 2.884
+},
+{
+"word": "in",
+"start": 2.884,
+"end": 2.981
+},
+{
+"word": "winter",
+"start": 2.981,
+"end": 3.567
+},
+{
+"word": "It's",
+"start": 4.813,
+"end": 4.976
+},
+{
+"word": "made",
+"start": 4.976,
+"end": 5.236
+},
+{
+"word": "of",
+"start": 5.236,
+"end": 5.334
+},
+{
+"word": "over",
+"start": 5.334,
+"end": 5.637
+},
+{
+"word": "seven",
+"start": 5.637,
+"end": 6.212
+},
+{
+"word": "thousand",
+"start": 6.212,
+"end": 6.906
+},
+{
+"word": "tons",
+"start": 6.906,
+"end": 7.231
+},
+{
+"word": "of",
+"start": 7.231,
+"end": 7.35
+},
+{
+"word": "iron",
+"start": 7.35,
+"end": 7.816
+},
+{
+"word": "And",
+"start": 9.063,
+"end": 9.171
+},
+{
+"word": "when",
+"start": 9.171,
+"end": 9.356
+},
+{
+"word": "iron",
+"start": 9.356,
+"end": 9.703
+},
+{
+"word": "gets",
+"start": 9.703,
+"end": 9.92
+},
+{
+"word": "hot",
+"start": 9.92,
+"end": 10.841
+},
+{
+"word": "it",
+"start": 10.841,
+"end": 11.058
+},
+{
+"word": "does",
+"start": 11.058,
+"end": 11.307
+},
+{
+"word": "something",
+"start": 11.307,
+"end": 11.697
+},
+{
+"word": "strange",
+"start": 11.697,
+"end": 12.478
+},
+{
+"word": "it",
+"start": 12.847,
+"end": 12.955
+},
+{
+"word": "grows",
+"start": 12.955,
+"end": 13.92
+},
+{
+"word": "Heat",
+"start": 15.167,
+"end": 15.492
+},
+{
+"word": "makes",
+"start": 15.492,
+"end": 15.73
+},
+{
+"word": "the",
+"start": 15.73,
+"end": 15.839
+},
+{
+"word": "tiny",
+"start": 15.839,
+"end": 16.316
+},
+{
+"word": "particles",
+"start": 16.316,
+"end": 16.847
+},
+{
+"word": "in",
+"start": 16.847,
+"end": 16.977
+},
+{
+"word": "metal",
+"start": 16.977,
+"end": 17.335
+},
+{
+"word": "move",
+"start": 17.335,
+"end": 17.606
+},
+{
+"word": "faster",
+"start": 17.606,
+"end": 18.224
+},
+{
+"word": "and",
+"start": 18.224,
+"end": 18.365
+},
+{
+"word": "push",
+"start": 18.365,
+"end": 18.592
+},
+{
+"word": "apart",
+"start": 18.592,
+"end": 19.091
+},
+{
+"word": "One",
+"start": 20.338,
+"end": 20.674
+},
+{
+"word": "beam",
+"start": 20.674,
+"end": 20.988
+},
+{
+"word": "only",
+"start": 20.988,
+"end": 21.292
+},
+{
+"word": "grows",
+"start": 21.292,
+"end": 21.606
+},
+{
+"word": "a",
+"start": 21.606,
+"end": 21.671
+},
+{
+"word": "tiny",
+"start": 21.671,
+"end": 22.213
+},
+{
+"word": "bit",
+"start": 22.213,
+"end": 23.091
+},
+{
+"word": "but",
+"start": 23.091,
+"end": 23.265
+},
+{
+"word": "stack",
+"start": 23.265,
+"end": 23.612
+},
+{
+"word": "three",
+"start": 23.612,
+"end": 24.002
+},
+{
+"word": "hundred",
+"start": 24.002,
+"end": 24.327
+},
+{
+"word": "meters",
+"start": 24.327,
+"end": 24.717
+},
+{
+"word": "of",
+"start": 24.717,
+"end": 24.826
+},
+{
+"word": "iron",
+"start": 24.826,
+"end": 25.346
+},
+{
+"word": "and",
+"start": 25.346,
+"end": 25.617
+},
+{
+"word": "it",
+"start": 25.617,
+"end": 25.715
+},
+{
+"word": "adds",
+"start": 25.715,
+"end": 26.018
+},
+{
+"word": "up",
+"start": 26.018,
+"end": 26.387
+},
+{
+"word": "On",
+"start": 27.634,
+"end": 27.775
+},
+{
+"word": "a",
+"start": 27.775,
+"end": 27.84
+},
+{
+"word": "hot",
+"start": 27.84,
+"end": 28.165
+},
+{
+"word": "day",
+"start": 28.165,
+"end": 28.891
+},
+{
+"word": "the",
+"start": 28.891,
+"end": 29.043
+},
+{
+"word": "tower",
+"start": 29.043,
+"end": 29.444
+},
+{
+"word": "can",
+"start": 29.444,
+"end": 29.628
+},
+{
+"word": "be",
+"start": 29.628,
+"end": 29.791
+},
+{
+"word": "up",
+"start": 29.791,
+"end": 29.921
+},
+{
+"word": "to",
+"start": 29.921,
+"end": 30.084
+},
+{
+"word": "about",
+"start": 30.084,
+"end": 30.496
+},
+{
+"word": "fifteen",
+"start": 30.496,
+"end": 31.081
+},
+{
+"word": "centimeters",
+"start": 31.081,
+"end": 31.775
+},
+{
+"word": "taller",
+"start": 31.775,
+"end": 32.295
+},
+{
+"word": "And",
+"start": 33.542,
+"end": 34.117
+},
+{
+"word": "it",
+"start": 34.117,
+"end": 34.193
+},
+{
+"word": "gets",
+"start": 34.193,
+"end": 34.464
+},
+{
+"word": "weirder",
+"start": 34.464,
+"end": 35.136
+},
+{
+"word": "The",
+"start": 36.382,
+"end": 36.491
+},
+{
+"word": "sunny",
+"start": 36.491,
+"end": 36.935
+},
+{
+"word": "side",
+"start": 36.935,
+"end": 37.261
+},
+{
+"word": "heats",
+"start": 37.261,
+"end": 37.542
+},
+{
+"word": "up",
+"start": 37.542,
+"end": 37.683
+},
+{
+"word": "first",
+"start": 37.683,
+"end": 38.323
+},
+{
+"word": "so",
+"start": 38.626,
+"end": 38.811
+},
+{
+"word": "the",
+"start": 38.811,
+"end": 38.919
+},
+{
+"word": "top",
+"start": 38.919,
+"end": 39.309
+},
+{
+"word": "actually",
+"start": 39.309,
+"end": 39.765
+},
+{
+"word": "leans",
+"start": 39.765,
+"end": 40.101
+},
+{
+"word": "slightly",
+"start": 40.101,
+"end": 40.697
+},
+{
+"word": "away",
+"start": 40.697,
+"end": 41.196
+},
+{
+"word": "from",
+"start": 41.196,
+"end": 41.423
+},
+{
+"word": "the",
+"start": 41.423,
+"end": 41.51
+},
+{
+"word": "sun",
+"start": 41.51,
+"end": 41.966
+},
+{
+"word": "during",
+"start": 41.966,
+"end": 42.237
+},
+{
+"word": "the",
+"start": 42.237,
+"end": 42.312
+},
+{
+"word": "day",
+"start": 42.312,
+"end": 42.779
+},
+{
+"word": "Gustave",
+"start": 44.025,
+"end": 44.524
+},
+{
+"word": "Eiffel's",
+"start": 44.524,
+"end": 44.947
+},
+{
+"word": "engineers",
+"start": 44.947,
+"end": 45.554
+},
+{
+"word": "built",
+"start": 45.554,
+"end": 45.901
+},
+{
+"word": "it",
+"start": 45.901,
+"end": 46.02
+},
+{
+"word": "to",
+"start": 46.02,
+"end": 46.107
+},
+{
+"word": "flex",
+"start": 46.107,
+"end": 46.475
+},
+{
+"word": "like",
+"start": 46.475,
+"end": 46.681
+},
+{
+"word": "this",
+"start": 46.681,
+"end": 47.44
+},
+{
+"word": "so",
+"start": 47.44,
+"end": 47.635
+},
+{
+"word": "it's",
+"start": 47.635,
+"end": 47.744
+},
+{
+"word": "completely",
+"start": 47.744,
+"end": 48.394
+},
+{
+"word": "safe",
+"start": 48.394,
+"end": 48.817
+},
+{
+"word": "It's",
+"start": 50.064,
+"end": 50.216
+},
+{
+"word": "the",
+"start": 50.216,
+"end": 50.324
+},
+{
+"word": "same",
+"start": 50.324,
+"end": 50.682
+},
+{
+"word": "reason",
+"start": 50.682,
+"end": 51.029
+},
+{
+"word": "engineers",
+"start": 51.029,
+"end": 51.592
+},
+{
+"word": "leave",
+"start": 51.592,
+"end": 51.82
+},
+{
+"word": "gaps",
+"start": 51.82,
+"end": 52.21
+},
+{
+"word": "in",
+"start": 52.21,
+"end": 52.362
+},
+{
+"word": "bridges",
+"start": 52.362,
+"end": 52.969
+},
+{
+"word": "Metal",
+"start": 54.216,
+"end": 54.704
+},
+{
+"word": "never",
+"start": 54.704,
+"end": 55.3
+},
+{
+"word": "stops",
+"start": 55.3,
+"end": 55.69
+},
+{
+"word": "moving",
+"start": 55.69,
+"end": 56.232
+},
+{
+"word": "That's",
+"start": 57.466,
+"end": 57.763
+},
+{
+"word": "why",
+"start": 57.763,
+"end": 57.941
+},
+{
+"word": "the",
+"start": 57.941,
+"end": 58.079
+},
+{
+"word": "Eiffel",
+"start": 58.079,
+"end": 58.366
+},
+{
+"word": "Tower",
+"start": 58.366,
+"end": 58.9
+}
+]
