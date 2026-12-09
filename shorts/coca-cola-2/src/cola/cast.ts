@@ -232,7 +232,7 @@ const shot3 = (cam: CamInfo, t: number, out: Stage) => {
     out.fx.push({ key: "glowWarm", cw: 256, ch: 256, draw: glowWarm, x: KETTLE[0], y: 0.4, z: KETTLE[2] + 0.6, w: 2.6, h: 2.6, glow: 0.5 + 0.08 * Math.sin(t * 11), additive: true });
   } else if (f < CUT3C) {
     const [lx, , lz] = LEDGER, sit: V3 = [lx, 0.0, lz - 0.62], broke = t > BROKE_T;
-    const fo: FrontOpts = broke ? (t < BROKE_T + 0.45 ? { gesture: "pocket", gk: q((t * 3.5) % 1, 8), expr: "nervous", look: 0 } : { gesture: "cover", expr: "sad", blink: 1, headTilt: q(-8 + 2 * Math.sin(t * 3), 2) })
+    const fo: FrontOpts = broke ? (t < BROKE_T + 0.45 ? { gesture: "pocket", gk: q((t * 3.5) % 1, 8), expr: "nervous", look: 0 } : { gesture: "shrug", expr: "sad", look: 0, headTilt: q(-8 + 2 * Math.sin(t * 3), 2) })
       : { gesture: "write", gk: q(Math.sin(t * 9), 10), expr: "nervous", look: -1, headTilt: q(-6, 2) };
     out.places.push(person(cam, W(1, PEMB, "pemb"), sit[0], sit[1] + 0.42, sit[2], front, { mode: "sit", blink: lidAt(t, 1), ...fo }, {}));
     for (let i = 0; i < 6; i++) {
