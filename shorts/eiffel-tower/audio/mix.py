@@ -10,7 +10,7 @@ import timeline as T
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 N = ns(T.DUR)
-LEAD = 0.6                # the voice starts 0.6 s into the picture (scripts/make_timing.py)
+LEAD = 0.25               # the voice starts 0.25 s into the picture (scripts/make_timing.py)
 VOICE_REF = -16.0         # nominal voice loudness before the master gain
 MUSIC_REL, SFX_REL = -10.5, -13.5   # music / sfx integrated loudness relative to the voice (standard mix)
 DUCK_DB = -4.0

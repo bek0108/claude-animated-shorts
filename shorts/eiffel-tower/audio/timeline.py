@@ -1,9 +1,9 @@
-"""Picture timeline mirrored (read-only) from src/cola/story.ts + timing.ts, so every sound lands on its frame.
+"""Picture timeline mirrored (read-only) from src/eiffel/story.ts + timing.ts, so every sound lands on its frame.
 Re-run the sound whenever timing.ts changes (scripts/make_timing.py after a new voice)."""
 import json, math, os, re
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
-_src = open(os.path.join(ROOT, "src", "cola", "timing.ts")).read()
+_src = open(os.path.join(ROOT, "src", "eiffel", "timing.ts")).read()
 LINES = json.loads(re.search(r"LINES[^=]*= (.*);", _src).group(1))
 TOTAL = int(re.search(r"TOTAL = (\d+)", _src).group(1))
 FPS = 30
@@ -27,9 +27,11 @@ def Lb(i): return LINES[i - 1][-1][2]
 def F(t, lead=0): return round(t * FPS) - lead
 
 
-CUTS = [0] + [F(La(i), 3) for i in range(2, 16)] + [TOTAL]
-SHOT = {i + 1: (CUTS[i] / FPS, CUTS[i + 1] / FPS) for i in range(15)}
-XFADE_SHOTS = {3: 10, 5: 8, 15: 10}
+CUTS = [0] + [F(La(i), 3) for i in range(2, 13)] + [TOTAL]
+# shot -> (start s, end s); 1 = the hook split (1 and 2 together), 3..12 one per line, 13 = the hook again (loop)
+SHOT = {1: (0, CUTS[1] / FPS)}
+for i in range(2, 12): SHOT[i + 1] = (CUTS[i - 1] / FPS, CUTS[i] / FPS)
+SHOT[13] = (CUTS[11] / FPS, DUR)
 
 
 def hh(i, s=0):
@@ -37,19 +39,28 @@ def hh(i, s=0):
     return v - math.floor(v)
 
 
-CUT3B = F(wt(3, "sick"), 3) / FPS
-CUT3C = F(wt(3, "so"), 3) / FPS
-BROKE_T = wt(3, "bankrupt") - 0.1
-SLICE_T = [wt(3, "sold") + 0.1 + k * 0.28 for k in range(5)]
-_g0, _g1 = wt(4, "named"), wt(4, "up", end=True)
-GATHER_T = [_g0 + k * ((_g1 - _g0) / 3.6) for k in range(4)]
-PRICE_T0, PRICE_T1 = wt(5, "two") - 0.1, wt(5, "dollars", end=True)
-DROP_T = wt(1, "one") - 0.35
-COIN_T0, COIN_T1 = wt(8, "one") - 0.55, wt(8, "dollar", end=True) + 0.05
-CATCH_T = wt(11, "catch") - 0.05
-DOTS_T0, MONEY_T0 = wt(13, "spread") - 0.1, wt(13, "every", 1) - 0.1
-PUSH_T, LOCK_T, DOOR_T = wt(14, "gave") - 0.1, wt(14, "kept") - 0.25, wt(14, "make") - 0.2
-JUG_IN_T = LOCK_T + 0.5
+GROW1_T = wt(1, "taller") - 0.1
+HOT_T, GROWS_T = wt(3, "hot") - 0.1, wt(3, "grows") - 0.08
+HEAT_T, FAST_T, APART_T = wt(4, "heat") - 0.1, wt(4, "faster") - 0.1, wt(4, "push") - 0.05
+CUT6B = F(wt(5, "but"), 3) / FPS
+STACK_T, ADDS_T = wt(5, "stack") - 0.1, wt(5, "adds") - 0.1
+STEP_T = [wt(6, w) - 0.12 for w in ["hot", "tower", "up", "about", "fifteen"]]
+SUN_T0, SUN_T1 = wt(8, "the") - 0.3, wt(8, "day") + 0.4
+FLEX_T, SAFE_T = wt(9, "flex") - 0.1, wt(9, "safe") - 0.12
+GAPS_T = wt(10, "gaps") - 0.1
+
+
+def riveter_hits(t0, t1):
+    """times the two riveters' hammers land (cast.ts: ph = (t*2.6 + k*0.45) % 1, hit at 0.55)"""
+    out = []
+    for k in range(2):
+        n = math.ceil(t0 * 2.6 - 0.55 + k * 0.45)
+        while True:
+            t = (n + 0.55 - k * 0.45) / 2.6
+            if t >= t1: break
+            if t >= t0: out.append((t, k))
+            n += 1
+    return sorted(out)
 
 
 def speech_spans(merge=0.3):
