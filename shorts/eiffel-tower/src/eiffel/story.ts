@@ -214,8 +214,8 @@ export const HOOK_GUY_Z = 594.5;
 const SH = (f: number): Shot => ({ pos: [0, 0.9, 600], look: [0, 104, 0], fov: 63.5 - 0.35 * T(f), roll: 0 });
 // 3: the riveters at the foot of the south-east leg, then a tilt up the lattice
 const S3 = (f: number): Shot => {
-  const u = glide((T(f) - wt(2, "seven") + 0.2) / 2.4);
-  return { pos: [43.2 - 1 * u, 1.45 + 4 * u, 69.5 + 8 * u], look: [42.4 - 6 * u, 2.1 + 70 * u, 62.5 - 12 * u], fov: 54 + 8 * u, roll: 0.02 };
+  const u = glide((T(f) - wt(2, "seven") + 0.2) / 2.4), dr = Math.max(0, T(f) - wt(2, "seven") - 1.6);
+  return { pos: [43.2 - 1 * u, 1.45 + 4 * u + 0.8 * dr, 69.5 + 8 * u + 1.2 * dr], look: [42.4 - 6 * u - 1.5 * dr, 2.1 + 70 * u + 9 * dr, 62.5 - 12 * u], fov: 54 + 8 * u, roll: 0.02 + 0.015 * dr };
 };
 // 4: the girder in the sun; on "grows" a push to its end, then a push INTO the iron (crossfade to the atoms)
 const S4 = (f: number): Shot => {
@@ -228,7 +228,7 @@ const S4 = (f: number): Shot => {
 const S5 = (f: number): Shot => { const k = spreadAt(T(f)); return { pos: add(ATOMS, [0, 2.2, 7.2 + 2.4 * k]), look: add(ATOMS, [0, 2.15, 0]), fov: 52, roll: 0.0 }; };
 // 6a: the end of the girder, a magnifier on the tiny growth; 6b: the whole tower, tilting up from the feet to the top
 const S6a = (f: number) => dolly(add(BEAM, [BEAM_L / 2 + 1.2, 1.9, 4.4]), add(BEAM, [BEAM_L / 2 + 0.5, 1.35, 0]), pushK(f, fs(6), 0.003), { fov: 50, roll: -0.02 });
-const S6b = (f: number): Shot => { const u = glide((T(f) - STACK_T) / (ADDS_T - STACK_T + 0.6)); return { pos: [0, 2 + 60 * u, 470], look: [0, 30 + 230 * u, 0], fov: 50, roll: 0.0 }; };
+const S6b = (f: number): Shot => { const u = glide((T(f) - STACK_T) / (ADDS_T - STACK_T + 0.6)), dr = Math.max(0, T(f) - ADDS_T - 0.2); return { pos: [0, 2 + 60 * u + 6 * dr, 470 - 14 * dr], look: [0, 30 + 230 * u + 6 * dr, 0], fov: 50, roll: 0.012 * dr }; };
 // 7: the top of the tower: the tape measure fixed beside it, the deck climbing past the marks
 const S7 = (f: number) => dolly([30, 284, 92], [-3, 290, 0], pushK(f, fs(7), 0.0008), { fov: 40, roll: 0.02 });
 // 8: close on the measurer (the camera rides with the swaying top)
