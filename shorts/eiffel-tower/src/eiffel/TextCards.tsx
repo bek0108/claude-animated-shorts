@@ -49,7 +49,7 @@ export const TextCards: React.FC = () => {
     <AbsoluteFill style={{ top: 190, height: 330, alignItems: "center", justifyContent: "flex-start" }}>
       {c.rows.map((r, i) => {
         if (f < r.from) return null;
-        const age = f - Math.max(r.from, c.a), k = age < 7 ? 0.55 + 0.45 * Math.sin(((age + 1) / 8) * Math.PI * 0.5) * 1.12 : 1;
+        const age = r.from < 0 ? 99 : f - Math.max(r.from, c.a), k = age < 7 ? 0.55 + 0.45 * Math.sin(((age + 1) / 8) * Math.PI * 0.5) * 1.12 : 1;
         const size = r.size ?? 100;
         return (
           <div key={i} style={{ display: "flex", alignItems: "center", justifyContent: "center", transform: `scale(${Math.min(1.06, k)})`, marginTop: i ? -6 : 0 }}>
