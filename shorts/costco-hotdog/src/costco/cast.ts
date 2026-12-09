@@ -165,7 +165,7 @@ const shot3 = (cam: CamInfo, t: number, out: Stage) => {
   const g = smooth((t - GHOST_T) / (GHOST_T1 - GHOST_T));
   tagsAt(out, t, 1, g);
   const [ex, , ez] = EXHIBIT;
-  actor(out, cam, W(1, MEMBER, "member"), [ex + PED_X[3] + 0.9, 0, ez + 0.45], t, t > GHOST_T1 - 0.2 ? { gesture: "point", gk: q(Math.abs(Math.sin(t * 4)), 8), expr: "shock", look: -1 } : { gesture: "temple", gk: q((t * 1.4) % 1, 12), expr: "dazed", look: -1 }, 1);
+  actor(out, cam, W(1, MEMBER, "member"), [ex + PED_X[3] + 0.9, 0, ez + 0.45], t, t > GHOST_T1 - 0.2 ? { gesture: "shrug", expr: "shock", look: -1, headTilt: q(6 * Math.sin(t * 5), 2) } : { gesture: "temple", gk: q((t * 1.4) % 1, 12), expr: "dazed", look: -1 }, 1);
 };
 
 // ---------------- 4: so why not raise it? ----------------
