@@ -280,7 +280,7 @@ const shot10 = (cam: CamInfo, t: number, out: Stage) => {
   actor(out, cam, W(61, KOECHLIN, "koechlin"), [-0.98, 0, z - 0.25], t, safe ? { gesture: "thumb", gk: q(Math.abs(Math.sin(t * 6 + 1)), 8), expr: "laugh", look: 1 } : { prop: "paper", expr: "smile", look: 1 });
   actor(out, cam, W(62, NOUGUIER, "nouguier"), [0.98, 0, z - 0.25], t, safe ? { gesture: "up", gk: q((t * 2.2) % 1, 8), expr: "grin", look: -1 } : { gesture: "shrug", expr: "smile", look: -1 });
   const k = smooth((t - T0(10) - 0.2) / 0.4) * (1 - smooth((t - SAFE_T + 0.4) / 0.3));
-  if (k > 0.01) out.fx.push({ key: "blueprint", cw: 512, ch: 640, draw: blueprintDraw, x: -0.55, y: 1.3, z: z + 0.3, w: 0.78 * k, h: 0.98 * k });
+  if (k > 0.01) out.fx.push({ key: "blueprint", cw: 512, ch: 640, draw: blueprintDraw, x: -0.86, y: 0.98, z: z + 0.05, w: 0.5 * k, h: 0.63 * k });
 };
 
 // ---------------- 11/12: the chain bridge and its expansion gap ----------------
