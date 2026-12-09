@@ -182,7 +182,7 @@ const S5 = (f: number) => dolly(add(OFFICE, [1.05, 1.5, 3.2]), add(OFFICE, [1.05
 const kKill = F(KILL_T, 2);
 const S6 = (f: number) => { const p = 1 - 0.1 * glide((f - kKill) / 6); return dolly(add(OFFICE, [1.08, 1.5, 3.6]), add(OFFICE, [1.08, 1.3, -0.9]), p * pushK(f, fs(6), 0.001), { fov: 52, roll: -0.02 + (f > kKill && f < kKill + 12 ? 0.012 * Math.sin((f - kKill) * 2.6) : 0) }); };
 // 7: the combo on a tray, close
-const S7 = (f: number) => dolly(add(FOOD, [-2.5, 1.45, 2.75]), add(FOOD, [-2.62, 0.98, 1.3]), pushK(f, fs(7), 0.0024), { fov: 54, roll: 0.02 });
+const S7 = (f: number) => dolly(add(FOOD, [-2.5, 1.42, 2.8]), add(FOOD, [-2.64, 0.86, 1.42]), pushK(f, fs(7), 0.0024), { fov: 54, roll: 0.02 });
 // 8: the card and the vault; 9: truck along the whole chain, left to right
 const S8 = (f: number) => dolly(add(CHAIN, [(CHAIN_X[2] + CHAIN_X[3]) / 2 - 0.1, 1.6, 6.9]), add(CHAIN, [(CHAIN_X[2] + CHAIN_X[3]) / 2 - 0.1, 1.45, 0]), pushK(f, fs(8), 0.0012), { fov: 56, roll: 0.02 });
 const S9 = (f: number): Shot => { const u = clamp01((T(f) - T0(9)) / (T1(9) - T0(9))), x = lin([[0, CHAIN_X[0] - 0.2], [0.33, CHAIN_X[1]], [0.66, CHAIN_X[2]], [1, CHAIN_X[3] - 0.4]], u); return { pos: add(CHAIN, [x, 1.6, 4.3]), look: add(CHAIN, [x + 0.15, 1.3, 0]), fov: 54, roll: 0.0 }; };
