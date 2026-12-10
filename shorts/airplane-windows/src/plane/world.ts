@@ -313,7 +313,7 @@ export class World {
       const [hx, , hz] = HANGAR;
       ob.add(quadUp(hx - 40, hx + 40, hz - 30, hz + 45, 13, 12, 0), lam("hangarFloor", () => ({ map: concreteTex() })));
       const wallM = lam("hangarIn", () => ({ map: ribWallTex("hangarIn", "#c4c8cc") }));
-      ob.add(wallZ(hx - 40, hx + 40, 0, 22, hz - 30, 20, 5.5), wallM); ob.add(wallX(hz - 30, hz + 45, 0, 22, hx - 40, 19, 5.5, true), wallM); ob.add(wallX(hz - 30, hz + 45, 0, 22, hx + 40, 19, 5.5), wallM);
+      ob.add(boxGeo(V(hx - 40, 0, hz - 31), V(hx + 40, 24, hz - 30)), wallM); ob.add(boxGeo(V(hx - 41, 0, hz - 31), V(hx - 40, 24, hz + 46)), wallM); ob.add(boxGeo(V(hx + 40, 0, hz - 31), V(hx + 41, 24, hz + 46)), wallM); ob.add(boxGeo(V(hx - 41, 0, hz + 45), V(hx + 41, 24, hz + 46)), wallM);
       // arched roof trusses
       const st = lam("truss", () => ({ color: "#6a7078" }));
       for (let x = hx - 36; x <= hx + 36; x += 8) for (let k = 0; k < 16; k++) {
@@ -338,7 +338,7 @@ export class World {
       ob.add(rod([x0 - 1.2, hgt + 1.05, z1 + 1.55], [x1 + 1.2, hgt + 1.05, z1 + 1.55], 0.035), lam("railY", () => ({ color: "#e8c21b" })));
       for (let k = 0; k < 10; k++) ob.add(boxGeo(V(x1 + 1.3 + k * 0.32, k * 0.66, z1 + 0.2), V(x1 + 1.62 + k * 0.32, k * 0.66 + 0.06, z1 + 1.6)), lam("grating", () => ({ color: "#7a8088" })));
       // the water inside (rises), pipes and the pump with its control desk
-      this.water = new THREE.Mesh(new THREE.PlaneGeometry(len - 0.4, wid - 0.4).rotateX(-Math.PI / 2), new THREE.MeshLambertMaterial({ map: (() => { const t = waterTex(); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(6, 2); return t; })(), color: "#ffffff" }));
+      this.water = new THREE.Mesh(new THREE.PlaneGeometry(len - 0.4, wid - 0.4).rotateX(-Math.PI / 2), new THREE.MeshLambertMaterial({ map: (() => { const t = waterTex(); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(6, 2); return t; })(), color: "#ffffff", transparent: true, opacity: 0.72, depthWrite: false }));
       this.water.position.set(hx, 0.3, hz); R.add(this.water);
       for (const y of [0.6, 1.0]) ob.add(rod([x1, y, z1 - 1], [x1 + 8, y, z1 - 1], 0.2), lam("pipeBlue", () => ({ color: "#2f5f9a" })));
       ob.add(new THREE.CylinderGeometry(1.0, 1.0, 1.6, 20).rotateZ(Math.PI / 2).translate(x1 + 9, 1.0, z1 - 1), lam("pumpGreen", () => ({ color: "#3a6a4a" })));

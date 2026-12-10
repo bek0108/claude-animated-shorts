@@ -164,7 +164,7 @@ const S5 = (f: number): Shot => {
   return { pos: add(STORM, [lx - 3, ly + 2.5 + 3 * b, 52 + 22 * b]), look: add(STORM, [lx, ly, 0]), fov: 50, roll: -0.03 + 0.01 * Math.sin(t * 1.3) };
 };
 // 6: the hangar from the gallery, looking down at the tank; push in as the pumping starts
-const S6 = (f: number) => dolly(add(HANGAR, [8, 12, 31]), add(HANGAR, [-1, 4.2, 0]), pushK(f, fs(6), 0.0016), { fov: 52, roll: 0.01 });
+const S6 = (f: number) => dolly(add(HANGAR, [31, 13, 6]), add(HANGAR, [-3, 2.4, 0.5]), pushK(f, fs(6), 0.0016), { fov: 52, roll: 0.01 });
 // 7: underwater, close on the cut-out's corner
 const S7 = (f: number) => dolly(add(PANEL_W, [0.75, 0.45, 2.7]), add(PANEL_W, [0.6, 0.55, 0]), pushK(f, fs(7), 0.004), { fov: 50, roll: 0.02 });
 // 8: alongside the Comet in the sky (its cabin puffing)
@@ -193,7 +193,7 @@ export const segAt = (id: number, f: number): [number, number] => {
 // ---------------- lens ----------------
 export type Dof = { f: number; dur?: number; cInf: number; focus?: (f: number) => V3 };
 export const DOF: Dof[] = [
-  { f: 0, cInf: 3 }, { f: fs(3), cInf: 0.7 }, { f: fs(4), cInf: 0 }, { f: fs(5), cInf: 0 }, { f: fs(6), cInf: 2 }, { f: fs(7), cInf: 6 },
+  { f: 0, cInf: 3 }, { f: fs(3), cInf: 0.7 }, { f: fs(4), cInf: 0 }, { f: fs(5), cInf: 0 }, { f: fs(6), cInf: 0.6 }, { f: fs(7), cInf: 6 },
   { f: fs(8), cInf: 0 }, { f: fs(9), cInf: 2 }, { f: fs(10), cInf: 2 }, { f: fs(11), cInf: 0 }, { f: fs(12), cInf: 4 }, { f: fs(13), cInf: 4 }, { f: fs(14), cInf: 3 },
 ];
 export const dofAt = (f: number) => { let i = 0; while (i + 1 < DOF.length && f >= DOF[i + 1].f) i++; const d = DOF[i]; return { cInf: d.cInf, focus: d.focus }; };

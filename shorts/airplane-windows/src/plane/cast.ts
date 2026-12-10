@@ -284,7 +284,7 @@ const shot6 = (cam: CamInfo, t: number, out: Stage) => {
   });
   actor(out, cam, W(36, INSPECTOR(4), "insp4desk"), [hx + TANK.len / 2 + 6.5, 0, hz + TANK.wid / 2 + 2.4], t, pumping ? { gesture: "row", gk: q(0.5 + 0.5 * Math.sin(((t - PUMP_T0) / 0.62) * Math.PI * 2), 6), expr: "stern" } : { expr: "neutral", look: 1 });
   // the counter board on its stand at the tank's end; bubbles once it is filled
-  { const bp = ahead(cam, 12, -1.35, -3.6); out.fx.push({ key: `cnt${cyclesAt(t)}`, cw: 600, ch: 300, draw: counterDraw(Math.max(1, cyclesAt(t))), x: bp[0], y: bp[1], z: bp[2], w: 2.7, h: 1.35 }); }
+  { const bp = ahead(cam, 5, -0.5, -1.95); out.fx.push({ key: `cnt${cyclesAt(t)}`, cw: 600, ch: 300, draw: counterDraw(Math.max(1, cyclesAt(t))), x: bp[0], y: bp[1], z: bp[2], w: 1.15, h: 0.575, glow: 1 }); }
   const fill = smooth((t - FILL_T0) / (FILL_T1 - FILL_T0));
   if (fill > 0.05) for (let j = 0; j < 14; j++) {
     const v = ((t * 0.7 + j / 14) % 1), x = hx - TANK.len / 2 + 2 + hh(j, 1) * (TANK.len - 4);
