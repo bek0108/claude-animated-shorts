@@ -266,8 +266,8 @@ const shot5 = (cam: CamInfo, t: number, out: Stage) => {
     const u = clamp01((t - t0) / 0.45), off = clamp01((t - (BREAK_T - 0.3)) / 0.35);
     if (u <= 0 || off >= 1) continue;
     const e = 1 - (1 - u) ** 3, spin = (1 - e) * Math.PI * 4 + off * side * 1.5, sc = (0.15 + 0.85 * e) * (1 + 0.6 * off);
-    const p = ahead(cam, 9, side * 0.55 + side * 4.5 * off * off, (side > 0 ? -0.55 : 0.25) + 0.08 * Math.sin((t - t0) * 2));
-    out.fx.push({ key: `news${side}`, cw: 700, ch: 900, draw: paperFront(h, d), x: p[0], y: p[1], z: p[2], w: 2.4 * sc, h: 3.08 * sc, rot: spin + side * 0.1 });
+    const p = ahead(cam, side > 0 ? 8.4 : 9.4, side * 0.85 + side * 4.5 * off * off, (side > 0 ? -0.75 : 0.45) + 0.08 * Math.sin((t - t0) * 2));
+    out.fx.push({ key: `news${side}`, cw: 700, ch: 900, draw: paperFront(h, d), x: p[0], y: p[1], z: p[2], w: 2.15 * sc, h: 2.76 * sc, rot: spin + side * 0.1 });
   }
 };
 
