@@ -1,0 +1,632 @@
+[
+{
+"word": "The",
+"start": 0.0,
+"end": 0.153
+},
+{
+"word": "most",
+"start": 0.153,
+"end": 0.449
+},
+{
+"word": "famous",
+"start": 0.449,
+"end": 0.919
+},
+{
+"word": "award",
+"start": 0.919,
+"end": 1.266
+},
+{
+"word": "for",
+"start": 1.266,
+"end": 1.44
+},
+{
+"word": "chefs",
+"start": 1.44,
+"end": 1.971
+},
+{
+"word": "was",
+"start": 1.971,
+"end": 2.165
+},
+{
+"word": "invented",
+"start": 2.165,
+"end": 2.717
+},
+{
+"word": "by",
+"start": 2.717,
+"end": 2.9
+},
+{
+"word": "a",
+"start": 2.9,
+"end": 2.972
+},
+{
+"word": "tire",
+"start": 2.972,
+"end": 3.401
+},
+{
+"word": "company",
+"start": 3.401,
+"end": 3.952
+},
+{
+"word": "In",
+"start": 4.923,
+"end": 5.025
+},
+{
+"word": "1900",
+"start": 5.025,
+"end": 6.342
+},
+{
+"word": "the",
+"start": 6.342,
+"end": 6.516
+},
+{
+"word": "Michelin",
+"start": 6.516,
+"end": 7.057
+},
+{
+"word": "brothers",
+"start": 7.057,
+"end": 7.435
+},
+{
+"word": "sold",
+"start": 7.435,
+"end": 7.721
+},
+{
+"word": "tires",
+"start": 7.721,
+"end": 8.191
+},
+{
+"word": "in",
+"start": 8.191,
+"end": 8.303
+},
+{
+"word": "France",
+"start": 8.303,
+"end": 8.987
+},
+{
+"word": "Problem",
+"start": 9.957,
+"end": 10.54
+},
+{
+"word": "there",
+"start": 10.907,
+"end": 11.04
+},
+{
+"word": "were",
+"start": 11.04,
+"end": 11.183
+},
+{
+"word": "fewer",
+"start": 11.183,
+"end": 11.643
+},
+{
+"word": "than",
+"start": 11.643,
+"end": 11.867
+},
+{
+"word": "3000",
+"start": 11.867,
+"end": 12.868
+},
+{
+"word": "cars",
+"start": 12.868,
+"end": 13.297
+},
+{
+"word": "in",
+"start": 13.297,
+"end": 13.399
+},
+{
+"word": "the",
+"start": 13.399,
+"end": 13.481
+},
+{
+"word": "whole",
+"start": 13.481,
+"end": 13.838
+},
+{
+"word": "country",
+"start": 13.838,
+"end": 14.472
+},
+{
+"word": "Not",
+"start": 15.442,
+"end": 15.718
+},
+{
+"word": "many",
+"start": 15.718,
+"end": 15.963
+},
+{
+"word": "people",
+"start": 15.963,
+"end": 16.34
+},
+{
+"word": "needed",
+"start": 16.34,
+"end": 16.606
+},
+{
+"word": "tires",
+"start": 16.606,
+"end": 17.27
+},
+{
+"word": "So",
+"start": 18.24,
+"end": 18.649
+},
+{
+"word": "they",
+"start": 18.649,
+"end": 18.792
+},
+{
+"word": "made",
+"start": 18.792,
+"end": 19.006
+},
+{
+"word": "a",
+"start": 19.006,
+"end": 19.067
+},
+{
+"word": "free",
+"start": 19.067,
+"end": 19.455
+},
+{
+"word": "guidebook",
+"start": 19.455,
+"end": 20.466
+},
+{
+"word": "full",
+"start": 20.466,
+"end": 20.701
+},
+{
+"word": "of",
+"start": 20.701,
+"end": 20.814
+},
+{
+"word": "gas",
+"start": 20.814,
+"end": 21.11
+},
+{
+"word": "stations",
+"start": 21.11,
+"end": 22.09
+},
+{
+"word": "garages",
+"start": 22.09,
+"end": 23.193
+},
+{
+"word": "hotels",
+"start": 23.193,
+"end": 23.847
+},
+{
+"word": "and",
+"start": 23.847,
+"end": 24.092
+},
+{
+"word": "restaurants",
+"start": 24.092,
+"end": 24.827
+},
+{
+"word": "The",
+"start": 25.798,
+"end": 25.879
+},
+{
+"word": "more",
+"start": 25.879,
+"end": 26.114
+},
+{
+"word": "people",
+"start": 26.114,
+"end": 26.4
+},
+{
+"word": "drove",
+"start": 26.4,
+"end": 27.36
+},
+{
+"word": "the",
+"start": 27.36,
+"end": 27.462
+},
+{
+"word": "more",
+"start": 27.462,
+"end": 27.677
+},
+{
+"word": "tires",
+"start": 27.677,
+"end": 28.126
+},
+{
+"word": "they",
+"start": 28.126,
+"end": 28.238
+},
+{
+"word": "wore",
+"start": 28.238,
+"end": 28.514
+},
+{
+"word": "out",
+"start": 28.514,
+"end": 29.188
+},
+{
+"word": "and",
+"start": 29.188,
+"end": 29.474
+},
+{
+"word": "the",
+"start": 29.474,
+"end": 29.535
+},
+{
+"word": "more",
+"start": 29.535,
+"end": 29.729
+},
+{
+"word": "tires",
+"start": 29.729,
+"end": 30.138
+},
+{
+"word": "they",
+"start": 30.138,
+"end": 30.261
+},
+{
+"word": "bought",
+"start": 30.261,
+"end": 30.659
+},
+{
+"word": "They",
+"start": 31.629,
+"end": 31.782
+},
+{
+"word": "gave",
+"start": 31.782,
+"end": 32.027
+},
+{
+"word": "away",
+"start": 32.027,
+"end": 32.334
+},
+{
+"word": "35000",
+"start": 32.334,
+"end": 33.845
+},
+{
+"word": "copies",
+"start": 33.845,
+"end": 34.529
+},
+{
+"word": "Then",
+"start": 35.5,
+"end": 35.939
+},
+{
+"word": "they",
+"start": 35.939,
+"end": 36.041
+},
+{
+"word": "started",
+"start": 36.041,
+"end": 36.439
+},
+{
+"word": "sending",
+"start": 36.439,
+"end": 36.797
+},
+{
+"word": "secret",
+"start": 36.797,
+"end": 37.256
+},
+{
+"word": "inspectors",
+"start": 37.256,
+"end": 37.951
+},
+{
+"word": "to",
+"start": 37.951,
+"end": 38.022
+},
+{
+"word": "restaurants",
+"start": 38.022,
+"end": 38.829
+},
+{
+"word": "In",
+"start": 39.799,
+"end": 39.901
+},
+{
+"word": "1926",
+"start": 39.901,
+"end": 41.413
+},
+{
+"word": "they",
+"start": 41.413,
+"end": 41.627
+},
+{
+"word": "awarded",
+"start": 41.627,
+"end": 42.169
+},
+{
+"word": "the",
+"start": 42.169,
+"end": 42.261
+},
+{
+"word": "first",
+"start": 42.261,
+"end": 42.679
+},
+{
+"word": "stars",
+"start": 42.679,
+"end": 43.425
+},
+{
+"word": "A",
+"start": 44.395,
+"end": 44.467
+},
+{
+"word": "great",
+"start": 44.467,
+"end": 44.947
+},
+{
+"word": "restaurant",
+"start": 44.947,
+"end": 45.498
+},
+{
+"word": "was",
+"start": 45.498,
+"end": 45.631
+},
+{
+"word": "worth",
+"start": 45.631,
+"end": 45.896
+},
+{
+"word": "a",
+"start": 45.896,
+"end": 45.927
+},
+{
+"word": "long",
+"start": 45.927,
+"end": 46.448
+},
+{
+"word": "drive",
+"start": 46.448,
+"end": 46.999
+},
+{
+"word": "and",
+"start": 47.367,
+"end": 47.53
+},
+{
+"word": "a",
+"start": 47.53,
+"end": 47.561
+},
+{
+"word": "long",
+"start": 47.561,
+"end": 47.898
+},
+{
+"word": "drive",
+"start": 47.898,
+"end": 48.358
+},
+{
+"word": "meant",
+"start": 48.358,
+"end": 48.603
+},
+{
+"word": "more",
+"start": 48.603,
+"end": 48.838
+},
+{
+"word": "tires",
+"start": 48.838,
+"end": 49.501
+},
+{
+"word": "So",
+"start": 50.472,
+"end": 50.737
+},
+{
+"word": "every",
+"start": 50.737,
+"end": 51.064
+},
+{
+"word": "time",
+"start": 51.064,
+"end": 51.35
+},
+{
+"word": "a",
+"start": 51.35,
+"end": 51.381
+},
+{
+"word": "chef",
+"start": 51.381,
+"end": 51.758
+},
+{
+"word": "wins",
+"start": 51.758,
+"end": 52.024
+},
+{
+"word": "a",
+"start": 52.024,
+"end": 52.075
+},
+{
+"word": "Michelin",
+"start": 52.075,
+"end": 52.524
+},
+{
+"word": "star",
+"start": 52.524,
+"end": 53.045
+},
+{
+"word": "they're",
+"start": 53.413,
+"end": 53.638
+},
+{
+"word": "winning",
+"start": 53.638,
+"end": 53.985
+},
+{
+"word": "an",
+"start": 53.985,
+"end": 54.046
+},
+{
+"word": "award",
+"start": 54.046,
+"end": 54.547
+},
+{
+"word": "from",
+"start": 54.547,
+"end": 54.73
+},
+{
+"word": "a",
+"start": 54.73,
+"end": 54.792
+},
+{
+"word": "tire",
+"start": 54.792,
+"end": 55.18
+},
+{
+"word": "company",
+"start": 55.18,
+"end": 55.731
+},
+{
+"word": "Because",
+"start": 56.694,
+"end": 57.009
+},
+{
+"word": "the",
+"start": 57.009,
+"end": 57.086
+},
+{
+"word": "most",
+"start": 57.086,
+"end": 57.439
+},
+{
+"word": "famous",
+"start": 57.439,
+"end": 57.802
+},
+{
+"word": "award",
+"start": 57.802,
+"end": 58.117
+},
+{
+"word": "for",
+"start": 58.117,
+"end": 58.279
+},
+{
+"word": "chefs",
+"start": 58.279,
+"end": 58.9
+}
+]
