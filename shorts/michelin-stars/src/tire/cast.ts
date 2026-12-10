@@ -184,12 +184,13 @@ const shot7 = (cam: CamInfo, t: number, out: Stage) => {
 };
 
 // ---------------- 8: the guide's pages ----------------
-const shot8 = (_cam: CamInfo, t: number, out: Stage) => {
-  const [sx, , sz] = SHOP, bx = sx - 0.8, bz = sz - 0.85;
+const shot8 = (cam: CamInfo, t: number, out: Stage) => {
+  // the icons fan out along the camera's own right axis over the open book, so they stay evenly spaced on screen
+  const [sx, , sz] = SHOP, bx = sx - 0.8, bz = sz - 0.85 + 0.1, r = cam.right;
   ICON_T.forEach((ti, k) => {
     const kk = pop(t, ti, 0.3); if (kk <= 0.01) return;
-    const u = clamp01((t - ti) / 1.2), dx = (k - 1.5) * 0.085 + 0.02;
-    out.fx.push({ key: "icon" + k, cw: 256, ch: 256, draw: iconDraw(k), x: bx + dx + 0.05 * Math.sin(t * 3 + k), y: COUNTER_Y + 0.06 + 0.07 * smooth(u) + 0.01 * Math.sin(t * 4 + k), z: bz + 0.12, w: 0.1 * kk, h: 0.1 * kk });
+    const u = clamp01((t - ti) / 1.2), d = (k - 1.5) * 0.082 + 0.018;
+    out.fx.push({ key: "icon" + k, cw: 256, ch: 256, draw: iconDraw(k), x: bx + r.x * d, y: COUNTER_Y + 0.07 + 0.06 * smooth(u) + 0.01 * Math.sin(t * 4 + k), z: bz + r.z * d, w: 0.074 * kk, h: 0.074 * kk });
   });
 };
 
