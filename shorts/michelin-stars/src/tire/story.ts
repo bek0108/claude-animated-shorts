@@ -210,7 +210,7 @@ const CAMS: Record<number, (f: number) => Shot> = {
   // 14: close on the inspector at his table, the spoon at his lips
   14: (f) => push(14, f, add(I, [0.12, 1.3, 1.9]), add(I, [0.08, 1.3, 1.55]), add(I, [0.0, 1.22, -0.3]), add(I, [0.0, 1.24, -0.3]), 38),
   // 15: under the tablecloth: the notebook on his knee
-  15: (f) => push(15, f, add(I, [0.35, 1.05, 1.75]), add(I, [0.3, 1.02, 1.5]), add(I, [0.02, 0.82, 0.2]), add(I, [0.02, 0.82, 0.2]), 38),
+  15: (f) => push(15, f, add(I, [0.3, 0.95, 1.45]), add(I, [0.26, 0.93, 1.25]), add(I, [0.03, 0.6, 0.3]), add(I, [0.03, 0.6, 0.3]), 40),
   // 16: the auberge front, the star bursting over the sign (low angle)
   16: (f) => push(16, f, [INN_X - 2.2, 1.3, INN_FRONT_Z + 11.5], [INN_X - 1.8, 1.35, INN_FRONT_Z + 10.6], [INN_X, 3.2, INN_FRONT_Z], [INN_X, 3.35, INN_FRONT_Z], 44),
   // 17: the road: the queue of cars up to the auberge (high, looking along the line)
