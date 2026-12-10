@@ -170,8 +170,8 @@ const S7 = (f: number) => dolly(add(PANEL_W, [0.75, 0.45, 2.7]), add(PANEL_W, [0
 // 8: alongside the Comet in the sky (its cabin puffing)
 const S8 = (f: number) => { const t = T(f) - T0(8); return { pos: add(SKY, [-COMET_V * t + 14, 2, 60]), look: add(SKY, [-COMET_V * t + 14.5, 0.5, 0]), fov: 50, roll: 0.0 } as Shot; };
 // 9/10: the skin panel, front on
-const S9 = (f: number) => dolly(add(PANEL, [0, 0.1, 4.2]), add(PANEL, [0, 0.0, 0]), pushK(f, fs(9), 0.0014), { fov: 46, roll: 0 });
-const S10 = (f: number) => dolly(add(PANEL, [0, 0.1, 4.2]), add(PANEL, [0, 0.0, 0]), pushK(f, fs(10), 0.0014), { fov: 46, roll: 0 });
+const S9 = (f: number) => dolly(add(PANEL, [0, 0.1, 3.55]), add(PANEL, [0, 0.0, 0]), pushK(f, fs(9), 0.0014), { fov: 46, roll: 0 });
+const S10 = (f: number) => dolly(add(PANEL, [0, 0.1, 3.55]), add(PANEL, [0, 0.0, 0]), pushK(f, fs(10), 0.0014), { fov: 46, roll: 0 });
 // 11: the fleet of modern jets above the clouds
 const S11 = (f: number) => { const t = T(f) - T0(11); return { pos: add(SKY, [-40 * t + 14, 8, 110]), look: add(SKY, [-40 * t + 10, 0, 0]), fov: 50, roll: 0.02 } as Shot; };
 // 12: the modern cabin: the passenger with his drink; a slow push toward the window
