@@ -1,0 +1,747 @@
+[
+{
+"word": "Airplane",
+"start": 0.0,
+"end": 0.481
+},
+{
+"word": "windows",
+"start": 0.481,
+"end": 1.053
+},
+{
+"word": "used",
+"start": 1.053,
+"end": 1.354
+},
+{
+"word": "to",
+"start": 1.354,
+"end": 1.424
+},
+{
+"word": "be",
+"start": 1.424,
+"end": 1.545
+},
+{
+"word": "square",
+"start": 1.545,
+"end": 2.267
+},
+{
+"word": "until",
+"start": 2.548,
+"end": 2.909
+},
+{
+"word": "planes",
+"start": 2.909,
+"end": 3.27
+},
+{
+"word": "started",
+"start": 3.27,
+"end": 3.601
+},
+{
+"word": "breaking",
+"start": 3.601,
+"end": 4.012
+},
+{
+"word": "apart",
+"start": 4.012,
+"end": 4.454
+},
+{
+"word": "in",
+"start": 4.454,
+"end": 4.524
+},
+{
+"word": "the",
+"start": 4.524,
+"end": 4.584
+},
+{
+"word": "sky",
+"start": 4.584,
+"end": 5.206
+},
+{
+"word": "In",
+"start": 5.808,
+"end": 5.928
+},
+{
+"word": "1952",
+"start": 5.928,
+"end": 7.082
+},
+{
+"word": "Britain",
+"start": 7.082,
+"end": 7.513
+},
+{
+"word": "launched",
+"start": 7.513,
+"end": 7.874
+},
+{
+"word": "the",
+"start": 7.874,
+"end": 7.934
+},
+{
+"word": "world's",
+"start": 7.934,
+"end": 8.336
+},
+{
+"word": "first",
+"start": 8.446,
+"end": 8.767
+},
+{
+"word": "jet",
+"start": 8.767,
+"end": 9.088
+},
+{
+"word": "airliner",
+"start": 9.088,
+"end": 10.021
+},
+{
+"word": "the",
+"start": 10.021,
+"end": 10.141
+},
+{
+"word": "de",
+"start": 10.141,
+"end": 10.251
+},
+{
+"word": "Havilland",
+"start": 10.251,
+"end": 10.753
+},
+{
+"word": "Comet",
+"start": 10.753,
+"end": 11.275
+},
+{
+"word": "It",
+"start": 11.876,
+"end": 12.027
+},
+{
+"word": "flew",
+"start": 12.027,
+"end": 12.238
+},
+{
+"word": "twice",
+"start": 12.238,
+"end": 12.689
+},
+{
+"word": "as",
+"start": 12.689,
+"end": 12.819
+},
+{
+"word": "high",
+"start": 12.819,
+"end": 13.15
+},
+{
+"word": "and",
+"start": 13.15,
+"end": 13.351
+},
+{
+"word": "twice",
+"start": 13.351,
+"end": 13.802
+},
+{
+"word": "as",
+"start": 13.802,
+"end": 13.963
+},
+{
+"word": "fast",
+"start": 14.053,
+"end": 14.424
+},
+{
+"word": "as",
+"start": 14.424,
+"end": 14.555
+},
+{
+"word": "propeller",
+"start": 14.555,
+"end": 14.966
+},
+{
+"word": "planes",
+"start": 14.966,
+"end": 15.538
+},
+{
+"word": "Then",
+"start": 16.14,
+"end": 16.531
+},
+{
+"word": "in",
+"start": 16.531,
+"end": 16.671
+},
+{
+"word": "1954",
+"start": 16.671,
+"end": 17.875
+},
+{
+"word": "two",
+"start": 18.156,
+"end": 18.437
+},
+{
+"word": "Comets",
+"start": 18.437,
+"end": 18.878
+},
+{
+"word": "broke",
+"start": 18.878,
+"end": 19.289
+},
+{
+"word": "up",
+"start": 19.289,
+"end": 19.51
+},
+{
+"word": "in",
+"start": 19.51,
+"end": 19.62
+},
+{
+"word": "mid-air",
+"start": 19.62,
+"end": 20.192
+},
+{
+"word": "Investigators",
+"start": 20.794,
+"end": 21.546
+},
+{
+"word": "put",
+"start": 21.546,
+"end": 21.697
+},
+{
+"word": "a",
+"start": 21.697,
+"end": 21.747
+},
+{
+"word": "whole",
+"start": 21.747,
+"end": 22.158
+},
+{
+"word": "Comet",
+"start": 22.158,
+"end": 22.589
+},
+{
+"word": "in",
+"start": 22.589,
+"end": 22.71
+},
+{
+"word": "a",
+"start": 22.71,
+"end": 22.76
+},
+{
+"word": "giant",
+"start": 22.76,
+"end": 23.221
+},
+{
+"word": "water",
+"start": 23.221,
+"end": 23.582
+},
+{
+"word": "tank",
+"start": 23.582,
+"end": 23.893
+},
+{
+"word": "and",
+"start": 23.893,
+"end": 24.034
+},
+{
+"word": "pressurized",
+"start": 24.034,
+"end": 24.696
+},
+{
+"word": "it",
+"start": 24.696,
+"end": 24.836
+},
+{
+"word": "again",
+"start": 24.836,
+"end": 25.328
+},
+{
+"word": "and",
+"start": 25.328,
+"end": 25.468
+},
+{
+"word": "again",
+"start": 25.468,
+"end": 26.251
+},
+{
+"word": "like",
+"start": 26.251,
+"end": 26.431
+},
+{
+"word": "it",
+"start": 26.431,
+"end": 26.501
+},
+{
+"word": "was",
+"start": 26.501,
+"end": 26.662
+},
+{
+"word": "flying",
+"start": 26.662,
+"end": 27.073
+},
+{
+"word": "over",
+"start": 27.073,
+"end": 27.494
+},
+{
+"word": "and",
+"start": 27.494,
+"end": 27.585
+},
+{
+"word": "over",
+"start": 27.585,
+"end": 28.006
+},
+{
+"word": "Eventually",
+"start": 28.608,
+"end": 29.21
+},
+{
+"word": "the",
+"start": 29.21,
+"end": 29.32
+},
+{
+"word": "body",
+"start": 29.32,
+"end": 29.681
+},
+{
+"word": "ripped",
+"start": 29.681,
+"end": 30.163
+},
+{
+"word": "open",
+"start": 30.163,
+"end": 30.463
+},
+{
+"word": "at",
+"start": 30.463,
+"end": 30.564
+},
+{
+"word": "the",
+"start": 30.564,
+"end": 30.634
+},
+{
+"word": "corner",
+"start": 30.634,
+"end": 31.065
+},
+{
+"word": "of",
+"start": 31.065,
+"end": 31.156
+},
+{
+"word": "a",
+"start": 31.156,
+"end": 31.196
+},
+{
+"word": "window-shaped",
+"start": 31.196,
+"end": 32.058
+},
+{
+"word": "opening",
+"start": 32.058,
+"end": 32.56
+},
+{
+"word": "Every",
+"start": 33.162,
+"end": 33.463
+},
+{
+"word": "flight",
+"start": 33.463,
+"end": 34.175
+},
+{
+"word": "the",
+"start": 34.175,
+"end": 34.285
+},
+{
+"word": "cabin",
+"start": 34.285,
+"end": 34.727
+},
+{
+"word": "puffs",
+"start": 34.727,
+"end": 35.108
+},
+{
+"word": "up",
+"start": 35.108,
+"end": 35.318
+},
+{
+"word": "like",
+"start": 35.318,
+"end": 35.479
+},
+{
+"word": "a",
+"start": 35.479,
+"end": 35.539
+},
+{
+"word": "balloon",
+"start": 35.539,
+"end": 36.061
+},
+{
+"word": "Sharp",
+"start": 36.663,
+"end": 37.014
+},
+{
+"word": "corners",
+"start": 37.014,
+"end": 37.475
+},
+{
+"word": "collect",
+"start": 37.475,
+"end": 37.876
+},
+{
+"word": "all",
+"start": 37.876,
+"end": 38.127
+},
+{
+"word": "that",
+"start": 38.127,
+"end": 38.328
+},
+{
+"word": "stress",
+"start": 38.328,
+"end": 38.729
+},
+{
+"word": "in",
+"start": 38.729,
+"end": 38.869
+},
+{
+"word": "one",
+"start": 38.869,
+"end": 39.26
+},
+{
+"word": "tiny",
+"start": 39.26,
+"end": 39.692
+},
+{
+"word": "spot",
+"start": 39.692,
+"end": 40.514
+},
+{
+"word": "and",
+"start": 40.514,
+"end": 40.625
+},
+{
+"word": "over",
+"start": 40.625,
+"end": 40.825
+},
+{
+"word": "time",
+"start": 40.825,
+"end": 41.608
+},
+{
+"word": "the",
+"start": 41.608,
+"end": 41.738
+},
+{
+"word": "metal",
+"start": 41.738,
+"end": 42.019
+},
+{
+"word": "cracks",
+"start": 42.019,
+"end": 42.691
+},
+{
+"word": "A",
+"start": 43.293,
+"end": 43.323
+},
+{
+"word": "round",
+"start": 43.323,
+"end": 43.784
+},
+{
+"word": "corner",
+"start": 43.784,
+"end": 44.176
+},
+{
+"word": "spreads",
+"start": 44.176,
+"end": 44.627
+},
+{
+"word": "that",
+"start": 44.627,
+"end": 44.818
+},
+{
+"word": "stress",
+"start": 44.818,
+"end": 45.189
+},
+{
+"word": "out",
+"start": 45.189,
+"end": 45.419
+},
+{
+"word": "evenly",
+"start": 45.419,
+"end": 46.212
+},
+{
+"word": "so",
+"start": 46.212,
+"end": 46.372
+},
+{
+"word": "there's",
+"start": 46.372,
+"end": 46.573
+},
+{
+"word": "no",
+"start": 46.573,
+"end": 46.844
+},
+{
+"word": "weak",
+"start": 46.844,
+"end": 47.105
+},
+{
+"word": "spot",
+"start": 47.105,
+"end": 47.456
+},
+{
+"word": "That",
+"start": 48.058,
+"end": 48.328
+},
+{
+"word": "one",
+"start": 48.328,
+"end": 48.659
+},
+{
+"word": "lesson",
+"start": 48.659,
+"end": 49.111
+},
+{
+"word": "changed",
+"start": 49.111,
+"end": 49.582
+},
+{
+"word": "every",
+"start": 49.582,
+"end": 49.943
+},
+{
+"word": "passenger",
+"start": 49.943,
+"end": 50.455
+},
+{
+"word": "plane",
+"start": 50.455,
+"end": 50.736
+},
+{
+"word": "built",
+"start": 50.736,
+"end": 51.007
+},
+{
+"word": "since",
+"start": 51.007,
+"end": 51.548
+},
+{
+"word": "So",
+"start": 52.15,
+"end": 52.491
+},
+{
+"word": "next",
+"start": 52.491,
+"end": 52.762
+},
+{
+"word": "time",
+"start": 52.762,
+"end": 52.942
+},
+{
+"word": "you",
+"start": 52.942,
+"end": 53.053
+},
+{
+"word": "fly",
+"start": 53.053,
+"end": 53.464
+},
+{
+"word": "look",
+"start": 53.745,
+"end": 53.936
+},
+{
+"word": "at",
+"start": 53.936,
+"end": 53.996
+},
+{
+"word": "your",
+"start": 53.996,
+"end": 54.116
+},
+{
+"word": "window",
+"start": 54.116,
+"end": 54.588
+},
+{
+"word": "That",
+"start": 55.189,
+"end": 55.38
+},
+{
+"word": "curve",
+"start": 55.38,
+"end": 55.731
+},
+{
+"word": "is",
+"start": 55.731,
+"end": 55.861
+},
+{
+"word": "there",
+"start": 55.861,
+"end": 56.062
+},
+{
+"word": "for",
+"start": 56.062,
+"end": 56.383
+},
+{
+"word": "a",
+"start": 56.383,
+"end": 56.413
+},
+{
+"word": "reason",
+"start": 56.413,
+"end": 56.905
+},
+{
+"word": "because",
+"start": 57.493,
+"end": 57.797
+},
+{
+"word": "airplane",
+"start": 57.797,
+"end": 58.256
+},
+{
+"word": "windows",
+"start": 58.256,
+"end": 58.9
+}
+]
