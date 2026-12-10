@@ -301,7 +301,7 @@ const shot18 = (cam: CamInfo, t: number, out: Stage) => {
   const [sx, , sz] = SHOP;
   actor(out, cam, W(2, ANDRE(true), "andreOld"), [sx + 1.05, 0, sz + BEHIND_Z], t, t > RING2_T - 0.3 ? { gesture: "row", gk: q(clamp01((t - RING2_T + 0.3) / 0.3), 6), expr: "laugh" } : { expr: "grin" });
   actor(out, cam, W(3, EDOUARD(true), "edouardOld"), [sx - 0.6, 0, sz + BEHIND_Z], t, { prop: "tire", expr: "laugh", look: 1 });
-  for (let k = 0; k < 4; k++) actor(out, cam, W(70 + k, MOTORIST(k), "cust" + k), [sx - 1.9 + k * 1.25, 0, sz - 0.05 + 0.3 * (k % 2)], t, { prop: k % 2 ? "tire" : "book", expr: k % 2 ? "grin" : "smile", look: k < 2 ? 1 : -1 }, 1);
+  for (let k = 0; k < 4; k++) actor(out, cam, W(70 + k, MOTORIST(k), "cust" + k), [sx + [-1.75, -1.15, 1.5, 2.1][k], 0, sz + 0.15 + 0.35 * (k % 2)], t, { prop: k % 2 ? "tire" : "book", expr: k % 2 ? "grin" : "smile", look: k < 2 ? 1 : -1 }, 0.95);
   const kr = pop(t, RING2_T, 0.2);
   if (kr > 0.01) {
     out.fx.push({ key: "ring", cw: 256, ch: 256, draw: ringDraw, x: sx + 1.15, y: COUNTER_Y + 0.5, z: sz + COUNTER_Z - 0.1, w: 0.5 * kr, h: 0.5 * kr, glow: 1.2 });
