@@ -175,7 +175,7 @@ const CAMS: Record<number, (f: number) => Shot> = {
   1: (f) => {
     const t = T(f), u = glide((t - PULL_T0) / (PULL_T1 - PULL_T0)), drift = 0.04 * Math.min(t, PULL_T0);
     const p0: V3 = add(K, [0.32 - drift, 1.5, 2.15 - drift]), l0: V3 = add(K, [0.2, 1.42, 0]);
-    const p1: V3 = add(K, [0.8, 2.2, 12.5]), l1: V3 = add(K, [0, 3.6, -2]);
+    const p1: V3 = add(K, [0.8, 2.0, 12.5]), l1: V3 = add(K, [0, 2.65, -2]);
     return { pos: mix3(p0, p1, u), look: mix3(l0, l1, u), fov: 34 + 10 * u, roll: 0.02 * (1 - u) };
   },
   // 2: high over the 1900 street, craning down onto the brothers at their shop door
@@ -224,7 +224,7 @@ const CAMS: Record<number, (f: number) => Shot> = {
     // close on the chef and his star, then on "tire" the same big pull-back as the hook: the tyre mountain again
     const t = T(f), u = glide((t - ROLL_T) / 1.0);
     const p0: V3 = add(K, [0.4, 1.45, 2.8 - 0.1 * Math.min(1, st(20, f))]), l0: V3 = add(K, [0.3, 1.32, 0]);
-    const p1: V3 = add(K, [-0.6, 2.4, 12.0]), l1: V3 = add(K, [0, 3.7, -2]);
+    const p1: V3 = add(K, [-0.6, 2.0, 12.0]), l1: V3 = add(K, [0, 2.65, -2]);
     return { pos: mix3(p0, p1, u), look: mix3(l0, l1, u), fov: 40 + 4 * u, roll: 0 };
   },
 };
