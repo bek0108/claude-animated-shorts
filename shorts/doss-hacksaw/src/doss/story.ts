@@ -42,7 +42,7 @@ export { LINES };
  *  toward -z. Cargo nets hang down the face at x = -9, 0, 9. */
 export const RIDGE: V3 = [0, 0, 0];
 export const CLIFF_H = 22, BASE_Y = -22, EDGE_Z = 0;
-export const ROCKS: [number, number, number][] = [[-7.0, -12.2, 1.0], [-4.3, -11.9, 1.05], [0.3, -12.3, 1.1], [5.6, -11.4, 0.95], [8.6, -12.4, 1.0], [-3.4, -21.5, 0.7], [5.0, -22, 0.8]];
+export const ROCKS: [number, number, number][] = [[-7.0, -12.2, 1.0], [-4.3, -11.9, 1.05], [3.6, -12.6, 1.1], [6.6, -11.2, 0.95], [8.6, -12.4, 1.0], [-3.4, -21.5, 0.7], [5.0, -22, 0.8]];
 /** the cliff face's distance out from the edge at height y (0 at the top, leaning out to ~2 m at the foot) */
 export const faceZ = (y: number) => { const u = clamp01((y + CLIFF_H) / CLIFF_H); return 0.05 + (1 - u) * (1.4 + 0.6 * Math.sin(y * 0.55)); };
 export const NETS_X = [-9, 0, 9];
