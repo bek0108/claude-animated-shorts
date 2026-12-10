@@ -197,7 +197,7 @@ const CAMS: Record<number, (f: number) => Shot> = {
   // 19: out over the drop, looking back at him at the edge: again and again (late afternoon)
   19: (f) => push(19, f, [2.8, 1.25, 2.6], [2.4, 1.2, 2.2], [0, 0.85, -0.8], [0, 0.85, -0.8], 42),
   // 20: the base full of the rescued, a tilt up to him on the top at dusk
-  20: (f) => { const u = glide((T(f) - T0(20) - 1.2) / 2.4); return { pos: mix3([-1.5, BASE_Y + 2.6, 10.5], [-1.2, BASE_Y + 3.2, 13.5], u), look: mix3([0, BASE_Y + 0.4, 4.6], [0, -5.0, 0], u), fov: 46 }; },
+  20: (f) => { const u = glide((T(f) - T0(20) - 1.0) / (sd(20) - 1.05)); return { pos: mix3([-1.5, BASE_Y + 2.6, 10.5], [-1.2, BASE_Y + 3.2, 13.5], u), look: mix3([0, BASE_Y + 0.4, 4.6], [0, -5.0, 0], u), fov: 46 }; },
   // 21-22: the White House lawn
   21: (f) => push(21, f, add(Lw, [0.45, 1.45, 3.1]), add(Lw, [0.4, 1.45, 2.6]), add(Lw, [0.42, 1.3, 0]), add(Lw, [0.42, 1.3, 0]), 42),
   22: (f) => push(22, f, add(Lw, [0.1, 1.45, 3.2]), add(Lw, [0.08, 1.42, 2.3]), add(Lw, [0, 1.3, 0]), add(Lw, [0, 1.3, 0]), 42),

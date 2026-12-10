@@ -497,6 +497,11 @@ if __name__ == "__main__":
     mus = 0.8 * mus + 0.2 * convolve_st(mus, ir)[:, :N]
     sf = sfx()
     sf = 0.88 * sf + 0.12 * convolve_st(sf, make_ir(0.8, 9))[:, :N]
+    # the freeze: dead silence under the frozen frame (reverb tails cut too), then a faint ring in the ears
+    a, b = ns(T.FREEZE_T + 0.02), ns(T.S[5][0] - 0.05)
+    gate = np.ones(N); gate[a:b] = 0; f = ns(0.03); gate[a - f:a] = np.linspace(1, 0, f); gate[b:b + f] = np.linspace(0, 1, f)
+    mus = mus * gate; sf = sf * gate
+    ring = np.zeros((2, N)); place(ring, pan(ringing(1.1, R, 4200, 1.0), 0.0), T.FREEZE_T + 0.05, 0.05); sf = sf + ring
     write_wav(os.path.join(HERE, "stem_music_raw.wav"), np.clip(mus * 0.2, -1, 1))
     write_wav(os.path.join(HERE, "stem_sfx_raw.wav"), np.clip(sf * 0.2, -1, 1))
     print("music peak", np.abs(mus).max(), "sfx peak", np.abs(sf).max(), "dur", N / SR)
