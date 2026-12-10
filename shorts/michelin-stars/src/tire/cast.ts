@@ -246,7 +246,7 @@ const shot13 = (cam: CamInfo, t: number, out: Stage) => {
   const tt = t - SNEAK_T0, x = INN_X - 7 + 1.7 * Math.min(tt, 3.0) + 0.6, z = INN_FRONT_Z + 1.1, looking = Math.sin(tt * 4.5);
   actor(out, cam, W(50, INSPECTOR, "insp"), [x, 0.06 + bounce(t, 6) * 0.6, z], t, { mode: tt < 3.0 ? "stroll" : "stand", phase: q((tt * 1.1) % 1, 30), expr: looking > 0.6 ? "nervous" : "neutral", look: looking > 0 ? 1 : -1, headTilt: q(6 * looking, 2) });
   // diners on the terrace, a waiter with a napkin over his arm
-  actor(out, cam, W(51, DINER(0), "din0"), [INN_X - 3.5, 0.44, INN_FRONT_Z + 3.0], t, { mode: "sit", expr: "smile", look: -1 }, 1, false);
+  // (the near terrace diner sits out this shot: the tracking camera would pass right through him)
   actor(out, cam, W(52, DINER(1), "din1"), [INN_X + 3.5, 0.44, INN_FRONT_Z + 3.0], t, { mode: "sit", expr: "laugh", look: 1 }, 1, false);
   actor(out, cam, W(53, WAITER, "waiter"), [INN_X + 1.8, 0.06, INN_FRONT_Z + 1.4], t, { expr: "neutral", look: -1 });
 };
