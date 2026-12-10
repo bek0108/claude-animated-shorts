@@ -1,0 +1,737 @@
+[
+{
+"word": "In",
+"start": 0.0,
+"end": 0.143
+},
+{
+"word": "the",
+"start": 0.143,
+"end": 0.214
+},
+{
+"word": "middle",
+"start": 0.214,
+"end": 0.571
+},
+{
+"word": "of",
+"start": 0.571,
+"end": 0.662
+},
+{
+"word": "this",
+"start": 0.662,
+"end": 0.856
+},
+{
+"word": "battle",
+"start": 0.856,
+"end": 1.375
+},
+{
+"word": "one",
+"start": 1.681,
+"end": 2.017
+},
+{
+"word": "soldier",
+"start": 2.017,
+"end": 2.445
+},
+{
+"word": "without",
+"start": 2.445,
+"end": 2.873
+},
+{
+"word": "a",
+"start": 2.873,
+"end": 2.914
+},
+{
+"word": "gun",
+"start": 2.914,
+"end": 3.362
+},
+{
+"word": "saved",
+"start": 3.362,
+"end": 3.719
+},
+{
+"word": "about",
+"start": 3.719,
+"end": 4.014
+},
+{
+"word": "75",
+"start": 4.014,
+"end": 5.043
+},
+{
+"word": "men",
+"start": 5.043,
+"end": 5.563
+},
+{
+"word": "His",
+"start": 6.276,
+"end": 6.449
+},
+{
+"word": "name",
+"start": 6.449,
+"end": 6.887
+},
+{
+"word": "was",
+"start": 6.958,
+"end": 7.203
+},
+{
+"word": "Desmond",
+"start": 7.203,
+"end": 7.712
+},
+{
+"word": "Doss",
+"start": 7.712,
+"end": 8.283
+},
+{
+"word": "Because",
+"start": 8.996,
+"end": 9.342
+},
+{
+"word": "of",
+"start": 9.342,
+"end": 9.424
+},
+{
+"word": "his",
+"start": 9.424,
+"end": 9.638
+},
+{
+"word": "faith",
+"start": 9.638,
+"end": 10.391
+},
+{
+"word": "he",
+"start": 10.391,
+"end": 10.595
+},
+{
+"word": "refused",
+"start": 10.595,
+"end": 11.247
+},
+{
+"word": "to",
+"start": 11.247,
+"end": 11.329
+},
+{
+"word": "touch",
+"start": 11.329,
+"end": 11.583
+},
+{
+"word": "a",
+"start": 11.583,
+"end": 11.614
+},
+{
+"word": "weapon",
+"start": 11.614,
+"end": 12.572
+},
+{
+"word": "so",
+"start": 12.572,
+"end": 12.928
+},
+{
+"word": "he",
+"start": 12.928,
+"end": 13.091
+},
+{
+"word": "joined",
+"start": 13.091,
+"end": 13.397
+},
+{
+"word": "the",
+"start": 13.397,
+"end": 13.509
+},
+{
+"word": "army",
+"start": 13.509,
+"end": 13.855
+},
+{
+"word": "as",
+"start": 13.855,
+"end": 14.018
+},
+{
+"word": "a",
+"start": 14.018,
+"end": 14.059
+},
+{
+"word": "medic",
+"start": 14.059,
+"end": 14.589
+},
+{
+"word": "The",
+"start": 15.302,
+"end": 15.434
+},
+{
+"word": "other",
+"start": 15.434,
+"end": 15.659
+},
+{
+"word": "soldiers",
+"start": 15.659,
+"end": 16.168
+},
+{
+"word": "called",
+"start": 16.168,
+"end": 16.433
+},
+{
+"word": "him",
+"start": 16.433,
+"end": 16.535
+},
+{
+"word": "a",
+"start": 16.535,
+"end": 16.586
+},
+{
+"word": "coward",
+"start": 16.586,
+"end": 17.299
+},
+{
+"word": "In",
+"start": 18.012,
+"end": 18.124
+},
+{
+"word": "1945",
+"start": 18.124,
+"end": 19.622
+},
+{
+"word": "his",
+"start": 19.622,
+"end": 19.968
+},
+{
+"word": "unit",
+"start": 19.968,
+"end": 20.263
+},
+{
+"word": "attacked",
+"start": 20.263,
+"end": 20.661
+},
+{
+"word": "a",
+"start": 20.661,
+"end": 20.712
+},
+{
+"word": "giant",
+"start": 20.712,
+"end": 21.272
+},
+{
+"word": "cliff",
+"start": 21.272,
+"end": 21.567
+},
+{
+"word": "on",
+"start": 21.567,
+"end": 21.7
+},
+{
+"word": "Okinawa",
+"start": 21.7,
+"end": 22.362
+},
+{
+"word": "called",
+"start": 22.362,
+"end": 22.658
+},
+{
+"word": "Hacksaw",
+"start": 22.658,
+"end": 23.248
+},
+{
+"word": "Ridge",
+"start": 23.248,
+"end": 23.799
+},
+{
+"word": "The",
+"start": 24.512,
+"end": 24.664
+},
+{
+"word": "enemy",
+"start": 24.664,
+"end": 25.052
+},
+{
+"word": "hit",
+"start": 25.052,
+"end": 25.306
+},
+{
+"word": "back",
+"start": 25.306,
+"end": 25.571
+},
+{
+"word": "hard",
+"start": 25.571,
+"end": 26.498
+},
+{
+"word": "and",
+"start": 26.498,
+"end": 26.692
+},
+{
+"word": "the",
+"start": 26.692,
+"end": 26.753
+},
+{
+"word": "soldiers",
+"start": 26.753,
+"end": 27.283
+},
+{
+"word": "retreated",
+"start": 27.283,
+"end": 27.843
+},
+{
+"word": "down",
+"start": 27.843,
+"end": 28.037
+},
+{
+"word": "the",
+"start": 28.037,
+"end": 28.108
+},
+{
+"word": "cliff",
+"start": 28.108,
+"end": 28.526
+},
+{
+"word": "But",
+"start": 29.239,
+"end": 29.422
+},
+{
+"word": "dozens",
+"start": 29.422,
+"end": 29.962
+},
+{
+"word": "of",
+"start": 29.962,
+"end": 30.105
+},
+{
+"word": "wounded",
+"start": 30.105,
+"end": 30.431
+},
+{
+"word": "men",
+"start": 30.431,
+"end": 30.696
+},
+{
+"word": "were",
+"start": 30.696,
+"end": 30.828
+},
+{
+"word": "left",
+"start": 30.828,
+"end": 31.134
+},
+{
+"word": "up",
+"start": 31.134,
+"end": 31.287
+},
+{
+"word": "top",
+"start": 31.287,
+"end": 31.735
+},
+{
+"word": "Doss",
+"start": 32.448,
+"end": 32.988
+},
+{
+"word": "stayed",
+"start": 32.988,
+"end": 33.66
+},
+{
+"word": "Under",
+"start": 34.373,
+"end": 34.597
+},
+{
+"word": "fire",
+"start": 34.597,
+"end": 35.443
+},
+{
+"word": "he",
+"start": 35.443,
+"end": 35.647
+},
+{
+"word": "dragged",
+"start": 35.647,
+"end": 36.146
+},
+{
+"word": "them",
+"start": 36.146,
+"end": 36.299
+},
+{
+"word": "to",
+"start": 36.299,
+"end": 36.411
+},
+{
+"word": "the",
+"start": 36.411,
+"end": 36.594
+},
+{
+"word": "edge",
+"start": 36.594,
+"end": 36.839
+},
+{
+"word": "one",
+"start": 36.839,
+"end": 37.256
+},
+{
+"word": "by",
+"start": 37.256,
+"end": 37.44
+},
+{
+"word": "one",
+"start": 37.44,
+"end": 37.949
+},
+{
+"word": "tied",
+"start": 38.255,
+"end": 38.52
+},
+{
+"word": "a",
+"start": 38.52,
+"end": 38.55
+},
+{
+"word": "rope",
+"start": 38.55,
+"end": 38.876
+},
+{
+"word": "around",
+"start": 38.876,
+"end": 39.172
+},
+{
+"word": "each",
+"start": 39.172,
+"end": 39.508
+},
+{
+"word": "man",
+"start": 39.508,
+"end": 40.262
+},
+{
+"word": "and",
+"start": 40.262,
+"end": 40.496
+},
+{
+"word": "lowered",
+"start": 40.496,
+"end": 40.883
+},
+{
+"word": "him",
+"start": 40.883,
+"end": 41.057
+},
+{
+"word": "down",
+"start": 41.057,
+"end": 41.332
+},
+{
+"word": "the",
+"start": 41.332,
+"end": 41.403
+},
+{
+"word": "cliff",
+"start": 41.403,
+"end": 41.922
+},
+{
+"word": "Again",
+"start": 42.636,
+"end": 43.176
+},
+{
+"word": "and",
+"start": 43.176,
+"end": 43.43
+},
+{
+"word": "again",
+"start": 43.43,
+"end": 44.062
+},
+{
+"word": "for",
+"start": 44.368,
+"end": 44.551
+},
+{
+"word": "hours",
+"start": 44.653,
+"end": 45.346
+},
+{
+"word": "When",
+"start": 46.059,
+"end": 46.191
+},
+{
+"word": "it",
+"start": 46.191,
+"end": 46.262
+},
+{
+"word": "was",
+"start": 46.262,
+"end": 46.446
+},
+{
+"word": "over",
+"start": 46.446,
+"end": 46.904
+},
+{
+"word": "about",
+"start": 47.21,
+"end": 47.475
+},
+{
+"word": "75",
+"start": 47.475,
+"end": 48.392
+},
+{
+"word": "men",
+"start": 48.392,
+"end": 48.657
+},
+{
+"word": "were",
+"start": 48.657,
+"end": 48.84
+},
+{
+"word": "alive",
+"start": 48.84,
+"end": 49.329
+},
+{
+"word": "because",
+"start": 49.329,
+"end": 49.726
+},
+{
+"word": "of",
+"start": 49.726,
+"end": 49.828
+},
+{
+"word": "him",
+"start": 49.828,
+"end": 50.113
+},
+{
+"word": "The",
+"start": 50.827,
+"end": 50.898
+},
+{
+"word": "man",
+"start": 50.898,
+"end": 51.193
+},
+{
+"word": "they",
+"start": 51.193,
+"end": 51.305
+},
+{
+"word": "called",
+"start": 51.305,
+"end": 51.57
+},
+{
+"word": "a",
+"start": 51.57,
+"end": 51.611
+},
+{
+"word": "coward",
+"start": 51.611,
+"end": 52.294
+},
+{
+"word": "got",
+"start": 52.294,
+"end": 52.467
+},
+{
+"word": "the",
+"start": 52.467,
+"end": 52.548
+},
+{
+"word": "Medal",
+"start": 52.548,
+"end": 52.966
+},
+{
+"word": "of",
+"start": 52.966,
+"end": 53.047
+},
+{
+"word": "Honor",
+"start": 53.047,
+"end": 53.435
+},
+{
+"word": "from",
+"start": 53.435,
+"end": 53.618
+},
+{
+"word": "the",
+"start": 53.618,
+"end": 53.689
+},
+{
+"word": "President",
+"start": 53.689,
+"end": 54.382
+},
+{
+"word": "without",
+"start": 54.688,
+"end": 55.126
+},
+{
+"word": "ever",
+"start": 55.126,
+"end": 55.442
+},
+{
+"word": "firing",
+"start": 55.442,
+"end": 56.032
+},
+{
+"word": "a",
+"start": 56.032,
+"end": 56.094
+},
+{
+"word": "single",
+"start": 56.094,
+"end": 56.644
+},
+{
+"word": "shot",
+"start": 56.644,
+"end": 57.204
+},
+{
+"word": "In",
+"start": 57.902,
+"end": 58.023
+},
+{
+"word": "the",
+"start": 58.023,
+"end": 58.098
+},
+{
+"word": "middle",
+"start": 58.098,
+"end": 58.444
+},
+{
+"word": "of",
+"start": 58.444,
+"end": 58.528
+},
+{
+"word": "this",
+"start": 58.528,
+"end": 58.705
+},
+{
+"word": "battle",
+"start": 58.705,
+"end": 59.2
+}
+]
