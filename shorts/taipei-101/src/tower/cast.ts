@@ -136,7 +136,7 @@ const shot15 = (_cam: CamInfo, t: number, out: Stage) => { const [dx, , dz] = DI
 const shot16 = (_cam: CamInfo, t: number, out: Stage) => lightning(out, t, -80, 520, -320, 560);
 const shot17 = (_cam: CamInfo, t: number, out: Stage) => {
   lightning(out, t, 40, 420, -200, 300);
-  const n = windAt(t); out.fx.push({ key: `wind${n}`, cw: 800, ch: 220, draw: textDraw(`${n} MPH`, n >= 100 ? "#ff4a3a" : "#ffffff", 140), x: 44, y: 349, z: 82, w: 14, h: 3.9 });
+  const n = windAt(t); out.fx.push({ key: `wind${n}`, cw: 800, ch: 220, draw: textDraw(`${n} MPH`, n >= 100 ? "#ff4a3a" : "#ffffff", 140), x: 44, y: 343, z: 82, w: 14, h: 3.9 });
 };
 const shot18 = (cam: CamInfo, t: number, out: Stage) => {
   const b = ballAt(18, t), k = Math.abs(b);
