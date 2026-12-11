@@ -1,0 +1,842 @@
+[
+{
+"word": "Tom's",
+"start": 0.0,
+"end": 0.41
+},
+{
+"word": "first",
+"start": 0.41,
+"end": 0.756
+},
+{
+"word": "job",
+"start": 0.756,
+"end": 1.029
+},
+{
+"word": "on",
+"start": 1.029,
+"end": 1.12
+},
+{
+"word": "the",
+"start": 1.12,
+"end": 1.184
+},
+{
+"word": "railroad",
+"start": 1.184,
+"end": 1.721
+},
+{
+"word": "was",
+"start": 1.721,
+"end": 1.967
+},
+{
+"word": "the",
+"start": 1.967,
+"end": 2.085
+},
+{
+"word": "dumbest",
+"start": 2.085,
+"end": 2.668
+},
+{
+"word": "job",
+"start": 2.668,
+"end": 2.959
+},
+{
+"word": "in",
+"start": 2.959,
+"end": 3.032
+},
+{
+"word": "the",
+"start": 3.032,
+"end": 3.087
+},
+{
+"word": "world",
+"start": 3.087,
+"end": 3.733
+},
+{
+"word": "Put",
+"start": 4.089,
+"end": 4.289
+},
+{
+"word": "rocks",
+"start": 4.289,
+"end": 4.708
+},
+{
+"word": "on",
+"start": 4.708,
+"end": 4.808
+},
+{
+"word": "the",
+"start": 4.808,
+"end": 4.872
+},
+{
+"word": "tracks",
+"start": 4.872,
+"end": 5.436
+},
+{
+"word": "Millions",
+"start": 5.746,
+"end": 6.392
+},
+{
+"word": "of",
+"start": 6.392,
+"end": 6.502
+},
+{
+"word": "rocks",
+"start": 6.502,
+"end": 6.984
+},
+{
+"word": "Every",
+"start": 7.248,
+"end": 7.631
+},
+{
+"word": "day",
+"start": 7.631,
+"end": 8.05
+},
+{
+"word": "And",
+"start": 8.414,
+"end": 8.541
+},
+{
+"word": "Tom",
+"start": 8.541,
+"end": 8.805
+},
+{
+"word": "noticed",
+"start": 8.805,
+"end": 9.124
+},
+{
+"word": "something",
+"start": 9.124,
+"end": 9.607
+},
+{
+"word": "weird",
+"start": 9.607,
+"end": 10.062
+},
+{
+"word": "Not",
+"start": 10.399,
+"end": 10.618
+},
+{
+"word": "one",
+"start": 10.618,
+"end": 10.909
+},
+{
+"word": "of",
+"start": 10.909,
+"end": 11.018
+},
+{
+"word": "them",
+"start": 11.018,
+"end": 11.164
+},
+{
+"word": "was",
+"start": 11.164,
+"end": 11.291
+},
+{
+"word": "round",
+"start": 11.291,
+"end": 11.847
+},
+{
+"word": "Every",
+"start": 12.193,
+"end": 12.512
+},
+{
+"word": "single",
+"start": 12.512,
+"end": 12.867
+},
+{
+"word": "rock",
+"start": 12.867,
+"end": 13.176
+},
+{
+"word": "was",
+"start": 13.176,
+"end": 13.277
+},
+{
+"word": "sharp",
+"start": 13.277,
+"end": 13.85
+},
+{
+"word": "broken",
+"start": 13.996,
+"end": 14.497
+},
+{
+"word": "jagged",
+"start": 14.652,
+"end": 15.216
+},
+{
+"word": "Like",
+"start": 15.526,
+"end": 15.635
+},
+{
+"word": "someone",
+"start": 15.635,
+"end": 15.963
+},
+{
+"word": "smashed",
+"start": 15.963,
+"end": 16.445
+},
+{
+"word": "them",
+"start": 16.445,
+"end": 16.582
+},
+{
+"word": "on",
+"start": 16.582,
+"end": 16.7
+},
+{
+"word": "purpose",
+"start": 16.7,
+"end": 17.32
+},
+{
+"word": "So",
+"start": 17.693,
+"end": 17.857
+},
+{
+"word": "he",
+"start": 17.857,
+"end": 17.921
+},
+{
+"word": "asked",
+"start": 17.921,
+"end": 18.139
+},
+{
+"word": "the",
+"start": 18.139,
+"end": 18.23
+},
+{
+"word": "boss",
+"start": 18.23,
+"end": 18.731
+},
+{
+"word": "Why",
+"start": 18.977,
+"end": 19.232
+},
+{
+"word": "not",
+"start": 19.232,
+"end": 19.387
+},
+{
+"word": "just",
+"start": 19.387,
+"end": 19.596
+},
+{
+"word": "pour",
+"start": 19.596,
+"end": 19.796
+},
+{
+"word": "concrete",
+"start": 19.796,
+"end": 20.379
+},
+{
+"word": "The",
+"start": 20.698,
+"end": 20.907
+},
+{
+"word": "boss",
+"start": 20.907,
+"end": 21.299
+},
+{
+"word": "laughed",
+"start": 21.299,
+"end": 21.873
+},
+{
+"word": "Wait",
+"start": 22.182,
+"end": 22.428
+},
+{
+"word": "till",
+"start": 22.428,
+"end": 22.61
+},
+{
+"word": "summer",
+"start": 22.61,
+"end": 23.102
+},
+{
+"word": "July",
+"start": 23.548,
+"end": 24.122
+},
+{
+"word": "Forty",
+"start": 24.422,
+"end": 24.714
+},
+{
+"word": "degrees",
+"start": 24.714,
+"end": 25.342
+},
+{
+"word": "The",
+"start": 25.615,
+"end": 25.697
+},
+{
+"word": "steel",
+"start": 25.697,
+"end": 26.07
+},
+{
+"word": "rails",
+"start": 26.07,
+"end": 26.38
+},
+{
+"word": "get",
+"start": 26.38,
+"end": 26.526
+},
+{
+"word": "so",
+"start": 26.526,
+"end": 26.899
+},
+{
+"word": "hot",
+"start": 26.899,
+"end": 27.245
+},
+{
+"word": "they",
+"start": 27.245,
+"end": 27.354
+},
+{
+"word": "start",
+"start": 27.354,
+"end": 27.582
+},
+{
+"word": "to",
+"start": 27.582,
+"end": 27.664
+},
+{
+"word": "push",
+"start": 27.664,
+"end": 28.101
+},
+{
+"word": "and",
+"start": 28.101,
+"end": 28.247
+},
+{
+"word": "twist",
+"start": 28.247,
+"end": 28.911
+},
+{
+"word": "trying",
+"start": 28.911,
+"end": 29.194
+},
+{
+"word": "to",
+"start": 29.194,
+"end": 29.276
+},
+{
+"word": "bend",
+"start": 29.276,
+"end": 29.622
+},
+{
+"word": "sideways",
+"start": 29.622,
+"end": 30.387
+},
+{
+"word": "A",
+"start": 30.696,
+"end": 30.76
+},
+{
+"word": "train",
+"start": 30.76,
+"end": 31.124
+},
+{
+"word": "is",
+"start": 31.124,
+"end": 31.234
+},
+{
+"word": "coming",
+"start": 31.234,
+"end": 31.58
+},
+{
+"word": "But",
+"start": 31.862,
+"end": 31.998
+},
+{
+"word": "the",
+"start": 31.998,
+"end": 32.053
+},
+{
+"word": "wooden",
+"start": 32.053,
+"end": 32.408
+},
+{
+"word": "ties",
+"start": 32.408,
+"end": 32.782
+},
+{
+"word": "don't",
+"start": 32.782,
+"end": 32.991
+},
+{
+"word": "move",
+"start": 32.991,
+"end": 33.574
+},
+{
+"word": "because",
+"start": 33.574,
+"end": 33.947
+},
+{
+"word": "thousands",
+"start": 33.947,
+"end": 34.484
+},
+{
+"word": "of",
+"start": 34.484,
+"end": 34.557
+},
+{
+"word": "sharp",
+"start": 34.557,
+"end": 34.958
+},
+{
+"word": "rocks",
+"start": 34.958,
+"end": 35.286
+},
+{
+"word": "are",
+"start": 35.286,
+"end": 35.359
+},
+{
+"word": "locked",
+"start": 35.359,
+"end": 35.695
+},
+{
+"word": "together",
+"start": 35.695,
+"end": 36.069
+},
+{
+"word": "like",
+"start": 36.069,
+"end": 36.269
+},
+{
+"word": "puzzle",
+"start": 36.269,
+"end": 36.606
+},
+{
+"word": "pieces",
+"start": 36.606,
+"end": 37.007
+},
+{
+"word": "holding",
+"start": 37.152,
+"end": 37.517
+},
+{
+"word": "them",
+"start": 37.517,
+"end": 37.635
+},
+{
+"word": "in",
+"start": 37.635,
+"end": 37.735
+},
+{
+"word": "place",
+"start": 37.735,
+"end": 38.218
+},
+{
+"word": "Then",
+"start": 38.591,
+"end": 39.065
+},
+{
+"word": "a",
+"start": 39.065,
+"end": 39.119
+},
+{
+"word": "storm",
+"start": 39.119,
+"end": 39.565
+},
+{
+"word": "hits",
+"start": 39.565,
+"end": 39.966
+},
+{
+"word": "Water",
+"start": 40.212,
+"end": 40.522
+},
+{
+"word": "pours",
+"start": 40.522,
+"end": 40.804
+},
+{
+"word": "straight",
+"start": 40.804,
+"end": 41.241
+},
+{
+"word": "through",
+"start": 41.241,
+"end": 41.368
+},
+{
+"word": "the",
+"start": 41.368,
+"end": 41.45
+},
+{
+"word": "gaps",
+"start": 41.45,
+"end": 41.833
+},
+{
+"word": "and",
+"start": 41.833,
+"end": 41.951
+},
+{
+"word": "drains",
+"start": 41.951,
+"end": 42.288
+},
+{
+"word": "away",
+"start": 42.288,
+"end": 42.725
+},
+{
+"word": "No",
+"start": 43.053,
+"end": 43.217
+},
+{
+"word": "puddles",
+"start": 43.217,
+"end": 43.745
+},
+{
+"word": "No",
+"start": 43.964,
+"end": 44.2
+},
+{
+"word": "rot",
+"start": 44.2,
+"end": 44.647
+},
+{
+"word": "Round",
+"start": 44.956,
+"end": 45.266
+},
+{
+"word": "rocks",
+"start": 45.266,
+"end": 45.566
+},
+{
+"word": "would",
+"start": 45.566,
+"end": 45.685
+},
+{
+"word": "roll",
+"start": 45.685,
+"end": 46.14
+},
+{
+"word": "Concrete",
+"start": 46.359,
+"end": 46.859
+},
+{
+"word": "would",
+"start": 46.859,
+"end": 46.978
+},
+{
+"word": "crack",
+"start": 46.978,
+"end": 47.524
+},
+{
+"word": "Sharp",
+"start": 47.788,
+"end": 48.171
+},
+{
+"word": "rocks",
+"start": 48.171,
+"end": 48.48
+},
+{
+"word": "grip",
+"start": 48.48,
+"end": 49.118
+},
+{
+"word": "drain",
+"start": 49.118,
+"end": 49.837
+},
+{
+"word": "and",
+"start": 49.837,
+"end": 49.992
+},
+{
+"word": "spread",
+"start": 49.992,
+"end": 50.429
+},
+{
+"word": "the",
+"start": 50.429,
+"end": 50.502
+},
+{
+"word": "train's",
+"start": 50.502,
+"end": 50.83
+},
+{
+"word": "weight",
+"start": 50.83,
+"end": 51.13
+},
+{
+"word": "into",
+"start": 51.13,
+"end": 51.321
+},
+{
+"word": "the",
+"start": 51.321,
+"end": 51.403
+},
+{
+"word": "ground",
+"start": 51.403,
+"end": 51.922
+},
+{
+"word": "Years",
+"start": 52.332,
+"end": 52.614
+},
+{
+"word": "later",
+"start": 52.614,
+"end": 53.161
+},
+{
+"word": "Tom",
+"start": 53.161,
+"end": 53.552
+},
+{
+"word": "is",
+"start": 53.552,
+"end": 53.643
+},
+{
+"word": "the",
+"start": 53.643,
+"end": 53.716
+},
+{
+"word": "boss",
+"start": 53.716,
+"end": 54.171
+},
+{
+"word": "A",
+"start": 54.417,
+"end": 54.472
+},
+{
+"word": "new",
+"start": 54.472,
+"end": 54.663
+},
+{
+"word": "kid",
+"start": 54.663,
+"end": 54.836
+},
+{
+"word": "shows",
+"start": 54.836,
+"end": 55.128
+},
+{
+"word": "up",
+"start": 55.128,
+"end": 55.501
+},
+{
+"word": "and",
+"start": 55.501,
+"end": 55.665
+},
+{
+"word": "Tom",
+"start": 55.665,
+"end": 55.92
+},
+{
+"word": "hands",
+"start": 55.92,
+"end": 56.147
+},
+{
+"word": "him",
+"start": 56.147,
+"end": 56.239
+},
+{
+"word": "a",
+"start": 56.239,
+"end": 56.275
+},
+{
+"word": "shovel",
+"start": 56.275,
+"end": 56.694
+},
+{
+"word": "Your",
+"start": 57.076,
+"end": 57.158
+},
+{
+"word": "first",
+"start": 57.158,
+"end": 57.441
+},
+{
+"word": "job",
+"start": 57.441,
+"end": 57.805
+},
+{
+"word": "Put",
+"start": 58.067,
+"end": 58.241
+},
+{
+"word": "rocks",
+"start": 58.241,
+"end": 58.563
+},
+{
+"word": "on",
+"start": 58.563,
+"end": 58.654
+},
+{
+"word": "the",
+"start": 58.654,
+"end": 58.712
+},
+{
+"word": "tracks",
+"start": 58.712,
+"end": 59.2
+}
+]
