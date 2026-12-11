@@ -49,10 +49,10 @@ const rulerDraw = (k: number) => (p: Pen) => {
 };
 /** the bracket marking floors 87-92 with its label (512 x 512) */
 const bracketDraw = (p: Pen) => {
-  const g = p.g; g.strokeStyle = "#141016"; g.lineWidth = 22; g.lineJoin = "round"; g.beginPath(); g.moveTo(140, 120); g.lineTo(90, 120); g.lineTo(90, 392); g.lineTo(140, 392); g.stroke();
+  const g = p.g; g.strokeStyle = "#141016"; g.lineWidth = 22; g.lineJoin = "round"; g.beginPath(); g.moveTo(180, 120); g.lineTo(130, 120); g.lineTo(130, 392); g.lineTo(180, 392); g.stroke();
   g.strokeStyle = "#ffd43b"; g.lineWidth = 12; g.stroke();
   g.font = `900 72px ${MONT}`; g.textAlign = "right"; g.textBaseline = "middle"; g.lineWidth = 12; g.strokeStyle = "#141016"; g.fillStyle = "#ffffff";
-  for (const [txt, y] of [["92", 120], ["87", 392]] as const) { g.strokeText(txt, 70, y); g.fillText(txt, 70, y); }
+  for (const [txt, y] of [["92", 120], ["87", 392]] as const) { g.strokeText(txt, 112, y); g.fillText(txt, 112, y); }
 };
 /** the cutaway diagram (800 x 1400): the tower's outline in white on the blueprint, leaning `lean` deg about its base,
  *  the ball hanging inside near the top swinging `swing` deg from vertical (relative to the tower), arrows */
@@ -122,7 +122,7 @@ const shot9 = (cam: CamInfo, t: number, out: Stage) => {
 const shot10 = (_cam: CamInfo, t: number, out: Stage) => {
   const k = pop(t, T0(10) + 0.3, 0.3);
   // the camera looks from (150, 230): the bracket stands just off the tower's left edge, a lit band marks the floors
-  if (k > 0.01) out.fx.push({ key: "bracket", cw: 512, ch: 512, draw: bracketDraw, x: 8.9, y: BALL_Y, z: 30.0, w: 36 * k, h: 36 * k });
+  if (k > 0.01) out.fx.push({ key: "bracket2", cw: 512, ch: 512, draw: bracketDraw, x: 6.55, y: BALL_Y, z: 31.5, w: 36 * k, h: 36 * k });
   const kb = smooth((t - T0(10) - 0.15) / 0.4);
   if (kb > 0.01) out.fx.push({ key: "floorBand", cw: 512, ch: 128, draw: (p) => { const g = p.g, gr = g.createLinearGradient(0, 0, 0, 128); gr.addColorStop(0, "rgba(255,210,90,0)"); gr.addColorStop(0.2, "rgba(255,214,96,0.85)"); gr.addColorStop(0.8, "rgba(255,214,96,0.85)"); gr.addColorStop(1, "rgba(255,210,90,0)"); g.fillStyle = gr; g.fillRect(0, 0, 512, 128); }, x: 16.4, y: BALL_Y, z: 25.1, w: 56 * kb, h: 22, glow: 0.8, additive: true, soft: true });
 };

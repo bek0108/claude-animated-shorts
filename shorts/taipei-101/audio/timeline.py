@@ -57,3 +57,4 @@ def speech_spans(merge=0.3):
         if out and a - out[-1][1] < merge: out[-1][1] = b
         else: out.append([a, b])
     return out
+XFADE_SHOTS = {}
