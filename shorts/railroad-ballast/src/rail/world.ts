@@ -275,7 +275,7 @@ export class World {
 
     // ================= the country and the line =================
     {
-      gb.add(quadUp(-3000, 3000, -3000, 3000, 600, 600, -0.02), this.grassMat);
+      gb.add(quadUp(-3000, 3000, -3000, 3000, 600, 600, -0.07), this.grassMat);
       // the line: far parts with plain rails, the crew's stretch with bendable near rails
       track(gb, -2400, -24, true, false); track(gb, 10, 2400, true, false);
       track(ob, -24, 10, false, true);
@@ -288,8 +288,11 @@ export class World {
         this.kinkRails.push({ mesh: hm, base: Float32Array.from(hg.attributes.position.array as Float32Array) });
       }
       // a dirt service track on the far side, cess paths
-      gb.add(quadUp(-2400, 2400, -6.2, -4.2, 2400, 1, 0.01), lam("cess", () => ({ map: dirtTex() })));
-      gb.add(quadUp(-2400, 2400, 3.0, 6.5, 2400, 2, 0.005), lam("cess", () => ({ map: dirtTex() })));
+      // (tiled in 40 m pieces: one 4.8 km triangle pair loses depth precision and flickers under the grass)
+      for (let x = -2400; x < 2400; x += 40) {
+        gb.add(quadUp(x, x + 40, -6.2, -4.2, 40, 1, 0.02), lam("cess", () => ({ map: dirtTex() })));
+        gb.add(quadUp(x, x + 40, 3.0, 6.5, 40, 2, 0.02), lam("cess", () => ({ map: dirtTex() })));
+      }
       // telegraph poles and wires along the far side
       const pole = lam("pole", () => ({ color: "#6a4a32" })), wire = lam("wire", () => ({ color: "#2a2a2a" }));
       for (let x = -1600; x <= 1600; x += 42) {
