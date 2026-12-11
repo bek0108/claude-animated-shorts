@@ -345,7 +345,7 @@ export class World {
       this.ball = new THREE.Group(); this.ball.position.set(0, BALL_Y, 0); R.add(this.ball);
       const bb = new Batch();
       const sph = new THREE.SphereGeometry(BALL_R, 64, 48);
-      bb.add(sph, lam("ballGold", () => ({ emissive: "#3a2604", map: ctex("ballGold2", 512, 512, (g) => { const gr = g.createLinearGradient(0, 0, 0, 512); gr.addColorStop(0, "#fff2a8"); gr.addColorStop(0.25, "#ffd23c"); gr.addColorStop(0.6, "#e8a81c"); gr.addColorStop(1, "#9a6410"); g.fillStyle = gr; g.fillRect(0, 0, 512, 512); g.fillStyle = "rgba(110,60,0,0.22)"; for (let y = 0; y < 512; y += 25) g.fillRect(0, y, 512, 2); g.fillStyle = "rgba(255,255,235,0.55)"; g.fillRect(0, 118, 512, 8); }) })));
+      bb.add(sph, lam("ballGold", () => ({ emissive: "#5a3a06", map: ctex("ballGold2", 512, 512, (g) => { const gr = g.createLinearGradient(0, 0, 0, 512); gr.addColorStop(0, "#fff2a8"); gr.addColorStop(0.25, "#ffd23c"); gr.addColorStop(0.6, "#e8a81c"); gr.addColorStop(1, "#9a6410"); g.fillStyle = gr; g.fillRect(0, 0, 512, 512); g.fillStyle = "rgba(110,60,0,0.22)"; for (let y = 0; y < 512; y += 25) g.fillRect(0, y, 512, 2); g.fillStyle = "rgba(255,255,235,0.55)"; g.fillRect(0, 118, 512, 8); }) })));
       bb.add(new THREE.CylinderGeometry(BALL_R * 0.55, BALL_R * 0.55, 0.5, 32).translate(0, BALL_R * 0.92, 0), lam("ballCap", () => ({ color: "#b88a2a" })));
       bb.add(new THREE.CylinderGeometry(BALL_R * 0.5, BALL_R * 0.5, 0.5, 32).translate(0, -BALL_R * 0.92, 0), lam("ballCap", () => ({ color: "#b88a2a" })));
       bb.build(this.ball);

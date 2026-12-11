@@ -38,14 +38,16 @@ def hh(i, s=0):
 
 
 # cut times (seconds) mirroring story.ts CUT_T; S[k] = the span of picture shot k (1..23)
-CUT_T = [0, wt(1, "one"), wt(1, "saved"), wt(1, "men") + 0.25, La(2), La(3), wt(3, "he"), wt(3, "so"), La(4), La(5), wt(5, "called"), La(6),
-         wt(6, "and"), La(7), La(8), La(9), wt(9, "tied"), wt(9, "and"), La(10), La(11), La(12), wt(12, "without"), La(13)]
-_B = [0] + [F(t, 3) / FPS for t in CUT_T[1:]] + [DUR]
+CUT_T = [0, wt(1, "it's"), La(2), wt(2, "508"), wt(2, "and"), wt(2, "earthquakes"), La(3), wt(3, "sometimes"), La(4), wt(4, "between"),
+         La(5), wt(5, "the", 1), wt(5, "pulling"), La(6), wt(6, "and"), La(7), wt(7, "winds"), La(8), wt(8, "its"), wt(8, "and"), La(9), wt(9, "or"), La(10)]
+_B = [0] + [max(0, F(t, 3)) / FPS for t in CUT_T[1:]] + [DUR]
 S = {i + 1: (_B[i], _B[i + 1]) for i in range(23)}
-FREEZE_T = S[4][0]
-REFUSE_T, MEDIC_T, COWARD_T = wt(3, "refused") - 0.1, wt(3, "medic") - 0.2, wt(4, "coward") - 0.1
-COUNT_T0, COUNT_T1 = S[19][0] + 0.1, wt(11, "75") + 0.3
-MEDAL_T, CLAP_T = wt(12, "honor") - 0.3, S[22][0] + 0.1
+T0 = {k: v[0] for k, v in S.items()}
+FLY_T1 = wt(1, "inside") + 0.1
+FLASHES = [T0[5] + 0.5, T0[5] + 1.3, T0[7] + 0.9, T0[16] + 0.4, T0[17] + 1.1, T0[18] + 0.8]
+CHEER_T = wt(8, "standing") - 0.2
+FORTY_T = wt(6, "40")
+MPH_T1 = wt(7, "100") + 0.15
 
 
 def speech_spans(merge=0.3):

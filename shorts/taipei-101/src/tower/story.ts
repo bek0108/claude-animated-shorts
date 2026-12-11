@@ -182,7 +182,7 @@ const CAMS: Record<number, (f: number) => Shot> = {
   // 2: low beside the ball, visitors at the rail for scale
   2: (f) => push(2, f, [8.9, WALK_Y + 1.5, 8.9], [8.3, WALK_Y + 1.55, 8.1], [0, BALL_Y - 2.4, 0], [0, BALL_Y - 2.0, 0], 56, -0.03),
   // 3: low and heroic from the street
-  3: (f) => push(3, f, [36, 1.8, 88], [33, 1.8, 82], [0, 250, 0], [0, 270, 0], 54, 0.04),
+  3: (f) => push(3, f, [40, 32, 104], [37, 31, 98], [0, 250, 0], [0, 270, 0], 54, 0.04),
   // 4: the full height, from across the city
   4: (f) => push(4, f, [420, 160, 820], [400, 170, 780], [0, 250, 0], [0, 250, 0], 38),
   // 5: storm clouds over the city, the tower dark against them
@@ -220,7 +220,7 @@ const CAMS: Record<number, (f: number) => Shot> = {
   // 21: the steel (close on the atrium's beams)
   21: (f) => push(21, f, [6, BALL_Y + 12, 6], [5, BALL_Y + 12.5, 5], [0, BALL_Y + 15, -2], [0, BALL_Y + 15.5, -2], 46, 0.05),
   // 22: the glass (close on the curtain wall outside)
-  22: (f) => push(22, f, [8, 300, 36], [6, 302, 33], [0, 305, 22], [0, 306, 22], 44, -0.04),
+  22: (f) => push(22, f, [44, 288, 48], [40, 291, 44], [0, 322, 22], [0, 324, 22], 40, -0.04),
 };
 export const camAt = (id0: number, f0: number): Cam => { const a = alias(id0); return full(CAMS[a.id](f0 + a.df)); };
 export const segAt = (id: number, f: number): [number, number] => {

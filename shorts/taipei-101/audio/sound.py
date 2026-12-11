@@ -1,9 +1,9 @@
-"""Original score + synthesized sound effects for "The Medic Who Never Carried a Gun" (Desmond Doss). Writes
+"""Original score + synthesized sound effects for the Taipei 101 damper short. Writes
 audio/stem_music_raw.wav and audio/stem_sfx_raw.wav (48 kHz stereo, exact video length). All synthesis is our own
-(dsp / instruments / sfx_gen). The score: war drums and low brass under the battle that cut to dead silence on the
-freeze; a gentle music-box hymn at the camp turning sour under the mockery; a dark D-minor drone and drums at the ridge;
-a lone horn on "Doss stayed"; a rising heroic build through the rescue as the count climbs; a fanfare for the medal;
-the loop restarts the battle drums."""
+(dsp / instruments / sfx_gen). The score: a glittering rise into a warm hit as the ball is revealed; a bright pentatonic
+line over the city; a dark drone and thunderous drums in the storm; woozy vibes in the seasick office; a clever ticking
+pattern under the diagram; full drums for Soudelor; a heartbeat while the engineers hold their breath; a fanfare for the
+cheer; the loop restarts the hook."""
 import os, sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -130,46 +130,79 @@ def hymn(m, t0, t1, beat=0.5, inst="box"):
         t += d * beat
 
 
+def hook_music(m, t0, t1, reveal):
+    """wonder: a rising pad and a glittering pentatonic arp climbing with the fly-in; a big warm hit on the reveal"""
+    pad(m, t0, reveal, ["D2", "A2", "E3", "A3"], 0.35, 0.5, 800)
+    arp(m, t0 + 0.05, reveal - 0.05, ["D4", "E4", "A4", "B4", "D5", "E5", "A5", "B5"], 0.19, "glock", 0.45, 0.32, 0.15)
+    for k in range(10): m.add(I.timpani(m2f(nm("D2")), 0.3 + 0.07 * k, R, 0.8), reveal - 1.6 + k * 0.16, 0.25 + 0.05 * k)
+    stab(m, reveal, ["D3", "A3", "D4", "F#4", "A4"], 1.0, 1.4, "horn", 1.0)
+    m.add(I.cymbal(0.7, R, 2.6), reveal, 0.45)
+    gliss(m, reveal, ["D5", "F#5", "A5", "D6", "F#6", "A6"], 0.045, "glock", 0.5, 0.4)
+    pad(m, reveal, t1, ["D3", "A3", "D4", "F#4"], 0.42, 0.55, 1400)
+    arp(m, reveal + 0.3, t1, ["D5", "A4", "F#5", "A4"], 0.27, "box", 0.45, 0.35, -0.1)
+
+
 def music():
     m = Track()
     S = T.S
-    # 1-3: the battle: war drums, low brass hits, a dark pad; everything stops dead on the freeze
-    drums(m, 0.0, T.FREEZE_T - 0.02, 0.3, 0.95, 0.75)
-    pad(m, 0.0, T.FREEZE_T, ["D2", "A2", "D3", "F3"], 0.4, 0.55, 700)
-    for tm in [0.02, S[2][0], S[3][0]]: stab(m, tm, ["D2", "D3", "A3"], 1.0, 0.45, "stab", 0.9)
-    # 5-8: the camp: a gentle hymn on the music box over a warm pad
-    hymn(m, S[5][0] + 0.1, S[9][0] - 0.1, 0.42)
-    pad(m, S[5][0], S[9][0], ["G2", "D3", "B3"], 0.3, 0.45, 1100)
-    stab(m, T.REFUSE_T, ["D3", "F#3", "A3"], 0.7, 0.4, "horn", 0.55)
-    gliss(m, T.MEDIC_T, ["G5", "B5", "D6", "G6"], 0.06, "glock", 0.5, 0.4)
-    # 9: the mockery: sour plucks, a low "wah"
-    arp(m, S[9][0] + 0.05, S[10][0], ["C4", "C#4", "C4", "B3"], 0.18, "pluck", 0.5, 0.42)
-    m.add(I.brass(m2f(nm("Bb2")), 0.9, 0.7, R, "horn", fall=-5), T.COWARD_T, 0.6)
-    # 10-14: the ridge: a dark drone, drums, brass swells
-    pad(m, S[10][0], S[15][0], ["D2", "A2", "D3", "F3"], 0.45, 0.6, 600)
-    drums(m, S[10][0] + 0.05, S[15][0] - 0.1, 0.42, 0.8, 0.6)
-    for tm in [S[10][0], S[12][0], S[13][0]]: stab(m, tm, ["D2", "A2", "D3", "F3"], 1.0, 0.8, "horn", 0.8)
-    # 15: "Doss stayed": the drums stop; one long horn note
-    m.add(I.brass(m2f(nm("A3")), 1.8, 0.75, R, "horn"), S[15][0] + 0.05, 0.7)
-    pad(m, S[15][0], S[16][0], ["D3", "A3", "F4"], 0.3, 0.45, 900)
-    # 16-20: the rescue: a steady drum and a rising heroic line, brightening to D major as the count climbs
-    drums(m, S[16][0], S[20][0], 0.5, 0.7, 0.5)
-    pad(m, S[16][0], S[19][0], ["D3", "A3", "F4"], 0.4, 0.5, 900)
-    pad(m, S[19][0], S[21][0], ["D3", "A3", "F#4", "A4"], 0.45, 0.55, 1300)
-    arp(m, S[17][0], S[21][0], ["D4", "A4", "D5", "A4", "F#4", "A4", "E5", "A4"], 0.22, "pluck", 0.5, 0.4, 0.1)
-    melody(m, S[19][0], [("A4", 2), ("D5", 2), ("F#5", 3), ("E5", 1), ("D5", 2), ("A5", 4)], 0.36, "glock", 0.6, 0.5, 0.45) if False else None
-    for k, q in enumerate(["A4", "D5", "F#5", "A5"]): m.add(I.brass(m2f(nm(q)) / 2, 0.9, 0.6, R, "horn"), S[19][0] + k * 0.75, 0.6)
-    stab(m, T.COUNT_T1, ["D3", "A3", "D4", "F#4", "A4"], 1.0, 1.0, "horn", 1.05)
-    m.add(I.cymbal(0.8, R, 2.4), T.COUNT_T1, 0.5)
-    # 21-22: the medal: a fanfare and warm chords
-    pad(m, S[21][0], S[23][0], ["G2", "D3", "B3", "D4"], 0.42, 0.55, 1500)
-    for k, (q, d) in enumerate([("D4", 0.3), ("G4", 0.3), ("B4", 0.3), ("D5", 1.2)]): stab(m, S[21][0] + 0.1 + [0, 0.32, 0.64, 0.96][k], [q, q.replace("4", "3").replace("5", "4")], 0.9, d, "horn", 0.8)
-    stab(m, T.MEDAL_T, ["G3", "D4", "G4", "B4", "D5"], 1.0, 1.0, "horn", 1.0)
-    m.add(I.cymbal(0.7, R, 2.4), T.MEDAL_T, 0.45)
-    hymn(m, S[22][0] + 0.1, S[23][0], 0.36, "glock")
-    # 23: the loop: the battle drums again
-    drums(m, S[23][0], T.DUR, 0.3, 0.95, 0.75)
-    pad(m, S[23][0], T.DUR, ["D2", "A2", "D3", "F3"], 0.4, 0.55, 700)
+    REVEAL = T.FLY_T1 + 0.45
+    # 1-2: the fly-in and the golden ball
+    hook_music(m, 0.0, S[3][0], REVEAL)
+    # 3-4: Taipei 101 in the sun: a bright pentatonic pluck line, a horn rising with the ruler
+    pad(m, S[3][0], S[5][0], ["G2", "D3", "B3", "D4"], 0.38, 0.5, 1300)
+    arp(m, S[3][0], S[5][0], ["G4", "A4", "B4", "D5", "E5", "D5", "B4", "A4"], 0.2, "pluck", 0.5, 0.42, 0.15)
+    for k, q in enumerate(["G3", "B3", "D4", "G4"]): m.add(I.brass(m2f(nm(q)), 0.5, 0.6, R, "horn"), S[4][0] + 0.1 + k * 0.4, 0.5)
+    stab(m, S[4][0] + 1.75, ["G3", "D4", "G4", "B4"], 0.9, 0.7, "horn", 0.8)
+    # 5-7: the storm: a dark drone, timpani like thunder rolling, low brass; 6 the quake: a low tremolo
+    pad(m, S[5][0], S[8][0], ["D2", "A2", "D3", "F3"], 0.45, 0.6, 600)
+    drums(m, S[5][0] + 0.05, S[8][0] - 0.05, 0.4, 0.8, 0.55)
+    for tm in [S[5][0], S[7][0]]: stab(m, tm, ["D2", "A2", "D3", "F3"], 1.0, 0.9, "horn", 0.8)
+    for tr, vr in I.snare_roll(0.0, S[7][0] - S[6][0], 0.3, 0.7, R): m.add(I.snare(vr, R, 0.2, buzz=True), S[6][0] + tr, 0.25)
+    # 8: the office: seasick, woozy vibes bending in and out of tune
+    pad(m, S[8][0], S[9][0], ["D3", "F3", "A3"], 0.35, 0.45, 800)
+    for k in range(int((S[9][0] - S[8][0]) / 0.33)):
+        q = ["D5", "C#5", "F5", "E5", "A4", "G#4"][k % 6]
+        m.add(I.vibes(m2f(nm(q)) * (1 + 0.012 * np.sin(k * 1.7)), 0.45, R, 1.2, trem=3.0, trem_depth=0.5), S[8][0] + k * 0.33, 0.38, 0.3 * np.sin(k))
+    # 9-10: the engineers' answer: a steady, clever pluck pattern building, a horn on "between"
+    pad(m, S[9][0], S[11][0], ["D3", "A3", "D4", "E4"], 0.38, 0.5, 1100)
+    arp(m, S[9][0], S[11][0], ["D4", "A4", "E5", "A4", "F#4", "A4", "E5", "A4"], 0.18, "pluck", 0.5, 0.42, 0.1)
+    for tm in np.arange(S[9][0], S[11][0], 0.72): m.add(I.timpani(m2f(nm("D2")), 0.5, R, 0.9), tm, 0.35)
+    stab(m, S[10][0] + 0.25, ["A3", "E4", "A4", "C#5"], 0.85, 0.6, "horn", 0.7)
+    # 11-13: the diagram: a ticking clockwork arp; one note per arrow
+    pad(m, S[11][0], S[14][0], ["D3", "A3", "E4", "A4"], 0.36, 0.5, 1200)
+    arp(m, S[11][0], S[14][0], ["A4", "D5", "E5", "D5"], 0.16, "box", 0.45, 0.33, -0.1)
+    for tm in np.arange(S[11][0], S[14][0], 0.32): m.add(I.snare(0.25, R, 0.12, tune=1.6, snappy=0.3), tm, 0.2, 0.2)
+    m.add(I.brass(m2f(nm("E3")), 0.6, 0.6, R, "horn"), S[11][0] + 0.4, 0.5)
+    m.add(I.brass(m2f(nm("A2")), 0.6, 0.6, R, "horn"), S[12][0] + 0.25, 0.5)
+    # 14: slow motion: everything stretches into one long chord
+    pad(m, S[14][0], S[15][0], ["D3", "A3", "D4", "F#4", "A4"], 0.45, 0.6, 1000)
+    m.add(I.brass(m2f(nm("D3")), S[15][0] - S[14][0], 0.55, R, "horn"), S[14][0] + 0.05, 0.45)
+    # 15: the meter falls: a happy descending glock run landing on "40", a bright chord
+    pad(m, S[15][0], S[16][0], ["G2", "D3", "B3", "D4"], 0.4, 0.5, 1500)
+    gliss(m, T.FORTY_T - 0.45, ["D6", "B5", "G5", "E5", "D5", "B4", "G4"], 0.06, "glock", 0.5, 0.42)
+    stab(m, T.FORTY_T + 0.05, ["G3", "D4", "G4", "B4", "D5"], 1.0, 0.9, "horn", 0.9)
+    m.add(I.cymbal(0.5, R, 2.0), T.FORTY_T + 0.05, 0.3)
+    # 16-18: Soudelor: big drums, low brass, the storm at full strength
+    pad(m, S[16][0], S[19][0], ["C2", "G2", "C3", "Eb3"], 0.5, 0.65, 600)
+    drums(m, S[16][0], S[19][0] - 0.05, 0.3, 0.95, 0.7, "C2")
+    for tm in [S[16][0], S[17][0], S[18][0]]: stab(m, tm, ["C2", "G2", "C3", "Eb3"], 1.0, 0.9, "horn", 0.9)
+    # 19: breath held: everything drops to a thin high string and a heartbeat
+    pad(m, S[19][0], S[20][0] + 0.2, ["G4", "C5"], 0.3, 0.4, 2500)
+    for tm in np.arange(S[19][0] + 0.2, S[20][0], 0.75):
+        m.add(I.timpani(m2f(nm("C2")), 0.6, R, 0.5), tm, 0.45); m.add(I.timpani(m2f(nm("C2")), 0.4, R, 0.5), tm + 0.22, 0.3)
+    # 20: the storm passes: dawn swell, then the cheer: full major chord, cymbal, fanfare
+    pad(m, S[20][0], T.CHEER_T, ["C3", "G3", "C4", "E4"], 0.4, 0.55, 1400)
+    for k, q in enumerate(["C4", "E4", "G4", "C5"]): stab(m, T.CHEER_T + k * 0.18, [q], 0.85, 0.3 if k < 3 else 1.1, "horn", 0.75)
+    stab(m, T.CHEER_T + 0.54, ["C3", "G3", "C4", "E4", "G4"], 1.0, 1.2, "horn", 1.0)
+    m.add(I.cymbal(0.8, R, 2.6), T.CHEER_T + 0.54, 0.5)
+    arp(m, T.CHEER_T + 0.6, S[21][0], ["C5", "E5", "G5", "E5"], 0.15, "glock", 0.5, 0.35)
+    # 21-22: not the steel, not the glass: a warm, thoughtful close, the hook's arp returning
+    pad(m, S[21][0], S[23][0], ["F2", "C3", "A3", "C4"], 0.4, 0.5, 1200)
+    m.add(I.brass(m2f(nm("F2")), 0.5, 0.6, R, "tuba"), S[21][0] + 0.05, 0.6)
+    m.add(I.brass(m2f(nm("G2")), 0.5, 0.6, R, "tuba"), S[22][0] + 0.05, 0.6)
+    arp(m, S[21][0] + 0.1, S[23][0], ["A4", "C5", "F5", "C5"], 0.22, "box", 0.45, 0.33)
+    # 23: the loop: the hook again (the reveal lands where it does at the start)
+    hook_music(m, S[23][0], T.DUR + 5, S[23][0] + REVEAL)
     return m.b
 
 
@@ -442,52 +475,135 @@ def battle_bed(s, r, a, b, g=1.0):
     s.add(G.babble(b - a, r, 150, 1.0) * 0.25, a, 0.2 * g)
 
 
+def howl(dur, r, g=1.0, f0=500, f1=1400):
+    """typhoon wind: band-passed noise whose centre sweeps up and down in gusts, plus a whistling resonance"""
+    n = ns(dur); t = np.arange(n) / SR
+    gust = 0.5 + 0.5 * smooth_noise(n, r, 0.5)
+    body = lp(colored(n, r, 1.4), 900, 2) * (0.5 + 0.5 * gust)
+    fc = f0 + (f1 - f0) * gust
+    whistle = np.sin(phase(fc)) * (bp(r.standard_normal(n), 300, 3000, 1) * 0.3 + 0.7) * gust ** 2 * 0.12
+    hiss = bp(r.standard_normal(n), 1500, 6000, 1) * gust * 0.25
+    return (body + whistle + hiss) * g * np.minimum(1, t / 0.4)
+
+
+def rain(dur, r, g=1.0, muffled=False):
+    n = ns(dur); t = np.arange(n) / SR
+    y = bp(colored(n, r, 0.4), 1200, 9000, 1) * 0.5 + G.bubbles(dur, r, 400, 2500, 8000, (0.001, 0.004), rise=(0, 2)) * 0.5
+    if muffled: y = lp(y, 900, 2)
+    return y * g * np.minimum(1, t / 0.3)
+
+
+def thunder(r, near=True):
+    d = 4.0; t = tt(d); n = len(t)
+    crack = bp(r.standard_normal(n), 400, 8000, 1) * np.exp(-t / 0.05) * (2.0 if near else 0.5)
+    roll = lp(colored(n, r, 2.0), 500 if near else 280, 2) * np.exp(-t / 1.4) * (0.6 + 0.4 * smooth_noise(n, r, 4)) * 2.5
+    sub = np.sin(phase(38 * (1 + 0.6 * np.exp(-t / 0.1)))) * np.exp(-t / 0.9) * 1.4
+    return crack + roll + sub
+
+
+def rumble(dur, r, g=1.0):
+    n = ns(dur); t = np.arange(n) / SR
+    return (lp(colored(n, r, 2.0), 180, 2) * 2.2 + G.rattle(dur, r, 40) * 0.3) * g * np.sin(np.pi * np.minimum(1, t / dur)) ** 0.5
+
+
+def shimmer(r, g=1.0):
+    out = np.zeros(ns(1.6))
+    for k, f in enumerate([2093, 2637, 3136, 4186, 5274]):
+        x = modal(1.2, [(f, 1.0, 0.8), (f * 2.01, 0.3, 0.4)], r); a = ns(k * 0.05); out[a:a + len(x)] += x[:len(out) - a] * (0.6 - 0.08 * k)
+    return out * g
+
+
+def heartbeat(r):
+    d = 0.5; t = tt(d)
+    return lp(np.sin(phase(55)) * np.exp(-t / 0.08), 200, 2) * 1.2
+
+
+def city(dur, r, g=1.0):
+    """distant traffic: a low hum, passing cars, an occasional horn far away"""
+    n = ns(dur); t = np.arange(n) / SR
+    y = lp(colored(n, r, 1.6), 500, 2) * 0.6
+    for k in range(int(dur / 1.5)):
+        d = 2.0; tc = tt(d); car = bp(r.standard_normal(len(tc)), 200, 1500, 1) * np.sin(np.pi * tc / d) ** 3 * 0.5
+        a = ns(k * 1.5 + r.uniform(0, 0.8)); y[a:a + len(car)] += car[:max(0, n - a)]
+    return y * g
+
+
 def sfx():
     s = Track()
     r = R
     S = T.S
-    # 1-3: the battle, everything at once; dirt kicks round the medic; then DEAD SILENCE on the freeze (shot 4)
-    battle_bed(s, r, 0.0, T.FREEZE_T - 0.02, 1.0)
-    for tm in np.arange(S[2][0], T.FREEZE_T - 0.1, 0.22): s.add(thud(r), tm, 0.3, r.uniform(-0.4, 0.4))
-    for k in range(5): s.add(G.stroll_step(r, 0.6), S[2][0] + k * 0.28, 0.3)
-    s.add(G.oof(r, "oof"), S[3][0] + 0.2, 0.35)
-    s.add(ringing(1.2, r, 4200, 0.25), T.FREEZE_T + 0.02, 0.25)
-    # 5-8: the camp: birds, a far-off drill sergeant, boots on dirt
-    a, b = S[5][0], S[9][0]
-    s.add(G.bird_chirps(b - a, r, 0.5), a, 0.15, 0.3)
-    s.add(G.babble(b - a, r, 120, 1.0) * 0.2, a, 0.15, -0.4)
-    for tm in np.arange(a, b, 0.5): s.add(G.stroll_step(r, 0.3), tm, 0.1, -0.5)
-    s.add(poof(r), T.REFUSE_T, 0.3); s.add(ding(r, 2637), T.MEDIC_T, 0.3)
-    # 9: the laughing; a hit as COWARD lands
+
+    def hook(a, b, off=0.0):
+        # high-altitude wind, the whoosh of the fly-in, the glass rush on the way through, the shimmer of the reveal, visitors' "whoa"
+        s.add(G.breeze(min(b, T.DUR) - a, r, 1.1, 0.25, 1200), a, 0.3)
+        s.add(G.whoosh(2.2, r, peak=0.75, f_lo=300, f_hi=2600, width=0.9, tail=0.3), a + 2.0, 0.55, 0.1)
+        s.add(G.whoosh(0.7, r, peak=0.35, f_lo=1500, f_hi=7000, width=0.5, tail=0.2), a + 3.7, 0.5)
+        s.add(shimmer(r), a + T.FLY_T1 + 0.4, 0.4)
+        for k in range(3): s.add(G.whoa(r, 200 + 40 * k), a + T.FLY_T1 + 0.7 + k * 0.15, 0.22, -0.4 + 0.4 * k)
+        s.add(G.babble(max(0.1, min(b, T.DUR) - a - T.FLY_T1), r, 180, 1.0) * 0.2, a + T.FLY_T1 + 0.5, 0.12)
+
+    hook(0.0, S[3][0])
+    s.add(G.babble(S[3][0] - S[2][0], r, 170, 1.0) * 0.3, S[2][0], 0.15, 0.3)
+    # 3-4: the city below the tower
+    s.add(city(S[5][0] - S[3][0], r), S[3][0], 0.3)
+    s.add(G.breeze(S[5][0] - S[3][0], r, 0.8, 0.2, 900), S[3][0], 0.2)
+    for k in range(16): s.add(tick(r), S[4][0] + 0.1 + k * 0.1, 0.25, -0.3)
+    # 5-7: the storm rolls in: rain, the howl, thunder on every flash; 6 the earthquake
+    s.add(rain(S[8][0] - S[5][0], r), S[5][0], 0.25)
+    s.add(howl(S[8][0] - S[5][0], r), S[5][0], 0.28)
+    for i, ft in enumerate(T.FLASHES[:3]): s.add(thunder(r, i % 2 == 0), ft + 0.05, 0.5, r.uniform(-0.4, 0.4))
+    s.add(rumble(S[7][0] - S[6][0] + 0.3, r), S[6][0], 0.7)
+    for tm in np.arange(S[6][0], S[7][0], 0.3): s.add(clank(r), tm + r.uniform(0, 0.1), 0.12, r.uniform(-0.6, 0.6))
+    s.add(metal_groan(S[8][0] - S[7][0], r, 40, 60, 0.8), S[7][0], 0.3)
+    # 8: the office: muffled storm, the floor creaks, papers flutter, the cup slides, workers groan
+    a, b = S[8]
+    s.add(rain(b - a, r, muffled=True), a, 0.3); s.add(lp(howl(b - a, r), 600, 2), a, 0.35)
+    for tm in np.arange(a + 0.2, b, 0.9): s.add(G.creak(0.6, r, 70, 110) * 0.7, tm, 0.25, r.uniform(-0.5, 0.5))
+    s.add(rustle(b - a, r) * 0.5, a, 0.15)
+    for tm, kind in [(a + 0.5, "oof"), (a + 1.3, "oof"), (a + 2.0, "oof")]: s.add(G.oof(r, kind) * 0.6, tm, 0.25, r.uniform(-0.5, 0.5))
+    s.add(scrape(1.0, r), a + 0.8, 0.15, 0.3)
+    # 9: the ball lowered on its cables: a winch and the cables creaking; 10: a chime as the floors light
     a, b = S[9]
-    for k in range(4): s.add(G.hurrah(r, 180 + 30 * k, 1.0) * 0.5, a + 0.2 + k * 0.4, 0.3, -0.6 + 0.4 * k)
-    s.add(big_boom(r, 1.5, far=True) * 0.5, T.COWARD_T, 0.3)
-    # 10-14: the ridge: distant artillery, rifle fire, wind; the nets creak; men shouting as they climb and retreat
-    for (a, b, g) in [(S[10][0], S[12][0], 0.5), (S[12][0], S[15][0], 0.9)]:
-        battle_bed(s, r, a, b, g)
-        s.add(G.breeze(b - a, r, 1.0, 0.3, 900) * 0.6, a, 0.25)
-    for tm in np.arange(S[11][0], S[14][0], 0.6): s.add(G.creak(0.4, r, 120, 180) * 0.4, tm, 0.2, 0.3)
-    s.add(G.babble(S[14][0] - S[13][0], r, 200, 1.2) * 0.4, S[13][0], 0.3)
-    for tm in [S[14][0] + 0.5, S[14][0] + 1.6]: s.add(G.oof(r, "oof") * 0.6, tm, 0.25, 0.3)
-    # 15: "Doss stayed": only the wind and a far rumble
-    s.add(G.breeze(S[16][0] - S[15][0], r, 1.2, 0.3, 800), S[15][0], 0.3)
-    s.add(big_boom(r, 3.0, far=True) * 0.4, S[15][0] + 0.4, 0.3)
-    # 16-20: the rescue: gunfire behind, his grunts, the rope through his hands, the men below; the count ticks
-    battle_bed(s, r, S[16][0], S[20][0], 0.45)
-    for tm in [S[16][0] + 0.4, S[16][0] + 1.8, S[19][0] + 0.6, S[19][0] + 2.0]: s.add(G.oof(r, "oof") * 0.6, tm, 0.3, -0.1)
-    for tm in np.arange(S[17][0], S[18][0], 0.25): s.add(rustle(0.2, r), tm, 0.3, 0.1)
-    s.add(G.creak(S[19][0] - S[18][0], r, 90, 130) * 0.6, S[18][0], 0.3, 0.2)
-    s.add(G.hurrah(r, 190, 1.0) * 0.5, S[19][0] - 0.6, 0.3, 0.3)
-    for tm in np.arange(T.COUNT_T0, T.COUNT_T1, 0.11): s.add(tick(r), tm, 0.2, 0.2)
-    s.add(G.breeze(S[21][0] - S[20][0], r, 0.8, 0.3, 800) * 0.6, S[20][0], 0.25)
-    # 21-22: the lawn: birds, the crowd's applause swelling as he gets the medal and the men clap
-    a, b = S[21][0], S[23][0]
-    s.add(G.bird_chirps(b - a, r, 0.5), a, 0.15)
-    s.add(G.applause(b - T.MEDAL_T, r, 40), T.MEDAL_T, 0.4)
-    s.add(G.applause(b - T.CLAP_T, r, 30), T.CLAP_T, 0.35, 0.3)
-    s.add(ding(r, 1568), T.MEDAL_T, 0.25)
-    # 23: the loop: the battle again
-    battle_bed(s, r, S[23][0], T.DUR, 1.0)
+    s.add(G.chain_groan(b - a, r, 0.3, 0.8), a, 0.35)
+    s.add(G.creak(b - a, r, 40, 60, rough=0.2) * 0.6, a, 0.25)
+    s.add(G.breeze(b - a, r, 0.5, 0.2, 800), a, 0.15)
+    s.add(clank(r), b - 0.3, 0.4)
+    s.add(shimmer(r), S[10][0] + 0.3, 0.35)
+    s.add(G.breeze(S[11][0] - S[10][0], r, 1.0, 0.2, 1100), S[10][0], 0.2)
+    # 11-15: the diagram: a whoosh per arrow, the slow-motion whoosh, the meter's falling blips
+    s.add(G.whoosh(0.6, r, peak=0.3, f_lo=600, f_hi=3500), S[11][0] + 0.3, 0.35, 0.4)
+    s.add(G.whoosh(0.6, r, peak=0.3, f_lo=600, f_hi=3500), S[12][0] + 0.2, 0.35, -0.4)
+    s.add(G.whoosh(2.0, r, peak=0.8, f_lo=150, f_hi=900, width=1.0, tail=0.5), S[14][0] + 0.1, 0.45)
+    for k in range(8): s.add(ding(r, 1568 * 2 ** (-k / 12)) * 0.3, T.FORTY_T - 0.4 + k * 0.11, 0.18)
+    s.add(poof(r), T.FORTY_T + 0.05, 0.25)
+    # 16-17: Soudelor: heavy rain, the full howl, thunder; the wind gauge ticking up to 100
+    a, b = S[16][0], S[18][0]
+    s.add(rain(b - a, r, 1.4), a, 0.32); s.add(howl(b - a, r, 1.3, 600, 1900), a, 0.4)
+    for i, ft in enumerate(T.FLASHES[3:5]): s.add(thunder(r, True), ft + 0.05, 0.7, r.uniform(-0.4, 0.4))
+    for tm in np.arange(S[17][0], T.MPH_T1, 0.06): s.add(tick(r), tm, 0.18, 0.3)
+    s.add(ding(r, 2637), T.MPH_T1, 0.3)
+    # 18-19: inside: the storm muffled through the glass, a whoosh and a groan on every swing, the frame straining
+    a, b = S[18][0], S[20][0]
+    s.add(rain(b - a, r, 1.0, muffled=True), a, 0.4); s.add(lp(howl(b - a, r, 1.2), 700, 2), a, 0.5)
+    s.add(thunder(r, False), T.FLASHES[5] + 0.1, 0.5)
+    t18 = S[18][0]
+    for k in range(int((b - t18) / (np.pi / 2.2)) + 1):
+        tm = t18 + k * np.pi / 2.2
+        s.add(G.whoosh(1.2, r, peak=0.5, f_lo=120, f_hi=700, width=1.0, tail=0.3), tm, 0.45, 0.4 if k % 2 == 0 else -0.4)
+        s.add(metal_groan(1.0, r, 35, 55, 0.6), tm + 0.4, 0.25)
+    s.add(G.whoa(r, 210) * 0.8, S[18][0] + 0.6, 0.25, -0.3)
+    # 20: dawn: the storm gone, birds, the drip of the last rain; the cheer, applause
+    a, b = S[20]
+    s.add(G.bird_chirps(b - a, r, 0.6), a, 0.2, 0.3)
+    s.add(rain(1.0, r, 0.4) * np.linspace(1, 0, ns(1.0)), a, 0.2)
+    for k in range(3): s.add(G.hurrah(r, 170 + 30 * k, 1.0), T.CHEER_T + 0.05 + k * 0.1, 0.35, -0.5 + 0.5 * k)
+    s.add(G.applause(b - T.CHEER_T, r, 12), T.CHEER_T + 0.2, 0.35)
+    # 21: the steel: a deep clang; 22: the glass: a ring
+    s.add(G.breeze(S[23][0] - S[21][0], r, 0.8, 0.2, 1100), S[21][0], 0.2)
+    s.add(G.hammer_hit(r, 1.0), S[21][0] + 0.15, 0.3)
+    s.add(G.clink(r, 3200, 0.8, 1.2), S[22][0] + 0.15, 0.35)
+    # 23: the loop
+    hook(S[23][0], T.DUR + 5)
     return s.b
 
 
@@ -495,13 +611,15 @@ if __name__ == "__main__":
     mus = music()
     ir = make_ir(1.1, 7, pre=0.015)
     mus = 0.8 * mus + 0.2 * convolve_st(mus, ir)[:, :N]
+    # level the score: lift the quiet passages (hook, office, diagram, close) toward the storm sections, at most +9 dB
+    from scipy import ndimage
+    env = np.sqrt(ndimage.uniform_filter1d((mus ** 2).mean(0), ns(1.2)) + 1e-12)
+    ref = np.percentile(env, 85)
+    lift = np.clip(ref / env, 1.0, 10 ** (9 / 20)) ** 0.8
+    lift = ndimage.uniform_filter1d(lift, ns(0.6))
+    mus = mus * lift
     sf = sfx()
     sf = 0.88 * sf + 0.12 * convolve_st(sf, make_ir(0.8, 9))[:, :N]
-    # the freeze: dead silence under the frozen frame (reverb tails cut too), then a faint ring in the ears
-    a, b = ns(T.FREEZE_T + 0.02), ns(T.S[5][0] - 0.05)
-    gate = np.ones(N); gate[a:b] = 0; f = ns(0.03); gate[a - f:a] = np.linspace(1, 0, f); gate[b:b + f] = np.linspace(0, 1, f)
-    mus = mus * gate; sf = sf * gate
-    ring = np.zeros((2, N)); place(ring, pan(ringing(1.1, R, 4200, 1.0), 0.0), T.FREEZE_T + 0.05, 0.05); sf = sf + ring
     write_wav(os.path.join(HERE, "stem_music_raw.wav"), np.clip(mus * 0.2, -1, 1))
     write_wav(os.path.join(HERE, "stem_sfx_raw.wav"), np.clip(sf * 0.2, -1, 1))
     print("music peak", np.abs(mus).max(), "sfx peak", np.abs(sf).max(), "dur", N / SR)

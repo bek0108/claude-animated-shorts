@@ -12,7 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 N = ns(T.DUR)
 LEAD = 0.25               # the voice starts 0.25 s into the picture (scripts/make_timing.py)
 VOICE_REF = -16.0         # nominal voice loudness before the master gain
-MUSIC_REL, SFX_REL = -10.5, -13.5   # music / sfx integrated loudness relative to the voice (standard mix)
+MUSIC_REL, SFX_REL = -10.5, -15.5   # music / sfx integrated loudness relative to the voice (standard mix)
 DUCK_DB = -4.0
 TARGET_LUFS, CEIL_DBTP = -15.0, -1.2
 

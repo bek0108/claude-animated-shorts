@@ -6,7 +6,7 @@ import { AbsoluteFill, useCurrentFrame } from "remotion";
 import "./fonts.css";
 import { LINES } from "./timing";
 
-const SHOW: Record<string, string> = { "40": "40%" };
+const SHOW: Record<string, string> = {};
 type Word = { w: string; a: number; b: number; end: boolean };
 type Chunk = { words: Word[]; a: number; b: number };
 const CHUNKS: Chunk[] = (() => {
