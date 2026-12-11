@@ -197,7 +197,7 @@ const shot12 = (cam: CamInfo, t: number, out: Stage) => {
 const shot13 = (_cam: CamInfo, t: number, out: Stage) => {
   shimmer(out, t, [-2, -4, -6, -8, -11], 0, 0.6, 1);
   const k = pop(t, T0(13) + 1.5, 0.3);
-  if (k > 0.01) for (const x of [-4, -6.5]) out.fx.push({ key: "arrowRed", cw: 512, ch: 256, draw: arrowDraw("#ff3a30"), x, y: RAIL_Y + 0.12, z: RAIL_Z + 0.3, w: 0.5 * k, h: 0.25 * k, flat: true, rot: -Math.PI / 2 + 0.0 });
+  if (k > 0.01) for (const [j, x] of [-3.6, -6.2].entries()) out.fx.push({ key: "arrowRedL", cw: 512, ch: 256, draw: arrowLDraw("#ff3a30"), x, y: RAIL_Y + 0.28, z: RAIL_Z + 0.32 + 0.03 * Math.sin(t * 14 + j * 2), w: 0.55 * k, h: 0.28 * k });
 };
 // 14: the headlight far down the line, shimmering
 const shot14 = (_cam: CamInfo, t: number, out: Stage) => {
