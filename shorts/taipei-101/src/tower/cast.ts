@@ -122,7 +122,7 @@ const shot9 = (cam: CamInfo, t: number, out: Stage) => {
 const shot10 = (_cam: CamInfo, t: number, out: Stage) => {
   const k = pop(t, T0(10) + 0.3, 0.3);
   // the camera looks from (150, 230): the bracket stands just off the tower's left edge, a lit band marks the floors
-  if (k > 0.01) out.fx.push({ key: "bracket", cw: 512, ch: 512, draw: bracketDraw, x: 3, y: BALL_Y, z: 33.8, w: 36 * k, h: 36 * k });
+  if (k > 0.01) out.fx.push({ key: "bracket", cw: 512, ch: 512, draw: bracketDraw, x: 8.9, y: BALL_Y, z: 30.0, w: 36 * k, h: 36 * k });
   const kb = smooth((t - T0(10) - 0.15) / 0.4);
   if (kb > 0.01) out.fx.push({ key: "floorBand", cw: 512, ch: 128, draw: (p) => { const g = p.g, gr = g.createLinearGradient(0, 0, 0, 128); gr.addColorStop(0, "rgba(255,210,90,0)"); gr.addColorStop(0.2, "rgba(255,214,96,0.85)"); gr.addColorStop(0.8, "rgba(255,214,96,0.85)"); gr.addColorStop(1, "rgba(255,210,90,0)"); g.fillStyle = gr; g.fillRect(0, 0, 512, 128); }, x: 16.4, y: BALL_Y, z: 25.1, w: 56 * kb, h: 22, glow: 0.8, additive: true, soft: true });
 };
