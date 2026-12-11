@@ -130,7 +130,7 @@ const diagram = (_cam: CamInfo, t: number, out: Stage, id: number) => {
   const [dx, , dz] = DIAG, lean = diagLean(t), swing = diagSwing(t);
   const arrows = id === 11 ? 2 * smooth((t - T0(11) - 0.3) / 0.6) * 0.5 : id === 12 ? 1 + smooth((t - T0(12) - 0.2) / 0.6) : id === 13 ? 2 : id === 14 ? 2 * (1 - smooth((t - T0(14)) / 1.2)) : 0;
   out.fx.push({ key: `diag${q(lean, 40)}_${q(swing, 60)}_${q(arrows, 10)}`, cw: 800, ch: 1400, draw: diagDraw(q(lean, 40), q(swing, 60), q(arrows, 10)), x: dx, y: DIAG[1] - 1.0, z: dz, w: 10, h: 17.5 });
-  if (id === 14 && t > T0(14) + 1.3) { const k2 = pop(t, T0(14) + 1.3, 0.3); out.fx.push({ key: "steady", cw: 800, ch: 220, draw: textDraw("STEADY", "#3ab86a", 130), x: dx, y: DIAG[1] - 6.6, z: dz + 0.5, w: 3.6 * k2, h: 1.0 * k2 }); }
+  if (id === 14 && t > T0(14) + 0.8) { const k2 = pop(t, T0(14) + 0.8, 0.3); out.fx.push({ key: "steady", cw: 800, ch: 220, draw: textDraw("STEADY", "#3ab86a", 130), x: dx, y: DIAG[1] - 6.2, z: dz + 0.5, w: 7.2 * k2, h: 2.0 * k2 }); }
 };
 const shot15 = (_cam: CamInfo, t: number, out: Stage) => { const [dx, , dz] = DIAG, k = meterAt(t); out.fx.push({ key: `meter${q(k, 40)}`, cw: 800, ch: 900, draw: meterDraw(q(k, 40)), x: dx, y: DIAG[1] + 0.9, z: dz, w: 6.75, h: 7.6 }); };
 const shot16 = (_cam: CamInfo, t: number, out: Stage) => lightning(out, t, -80, 520, -320, 560);
