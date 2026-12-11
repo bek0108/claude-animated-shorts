@@ -1,0 +1,722 @@
+[
+{
+"word": "This",
+"start": 0.0,
+"end": 0.313
+},
+{
+"word": "skyscraper",
+"start": 0.313,
+"end": 0.998
+},
+{
+"word": "has",
+"start": 0.998,
+"end": 1.19
+},
+{
+"word": "a",
+"start": 1.19,
+"end": 1.251
+},
+{
+"word": "660-ton",
+"start": 1.251,
+"end": 2.773
+},
+{
+"word": "ball",
+"start": 2.773,
+"end": 3.177
+},
+{
+"word": "hanging",
+"start": 3.177,
+"end": 3.54
+},
+{
+"word": "inside",
+"start": 3.54,
+"end": 3.984
+},
+{
+"word": "it",
+"start": 3.984,
+"end": 4.528
+},
+{
+"word": "and",
+"start": 4.528,
+"end": 4.861
+},
+{
+"word": "it's",
+"start": 4.861,
+"end": 5.033
+},
+{
+"word": "the",
+"start": 5.033,
+"end": 5.123
+},
+{
+"word": "reason",
+"start": 5.123,
+"end": 5.648
+},
+{
+"word": "the",
+"start": 5.648,
+"end": 5.718
+},
+{
+"word": "building",
+"start": 5.718,
+"end": 6.152
+},
+{
+"word": "doesn't",
+"start": 6.152,
+"end": 6.515
+},
+{
+"word": "shake",
+"start": 6.515,
+"end": 6.777
+},
+{
+"word": "apart",
+"start": 6.777,
+"end": 7.251
+},
+{
+"word": "Taipei",
+"start": 7.806,
+"end": 8.26
+},
+{
+"word": "101",
+"start": 8.26,
+"end": 8.956
+},
+{
+"word": "in",
+"start": 8.956,
+"end": 9.087
+},
+{
+"word": "Taiwan",
+"start": 9.087,
+"end": 9.672
+},
+{
+"word": "is",
+"start": 9.672,
+"end": 9.894
+},
+{
+"word": "508",
+"start": 9.894,
+"end": 11.023
+},
+{
+"word": "meters",
+"start": 11.023,
+"end": 11.386
+},
+{
+"word": "tall",
+"start": 11.386,
+"end": 11.86
+},
+{
+"word": "and",
+"start": 12.122,
+"end": 12.415
+},
+{
+"word": "Taiwan",
+"start": 12.415,
+"end": 12.889
+},
+{
+"word": "gets",
+"start": 12.889,
+"end": 13.08
+},
+{
+"word": "hit",
+"start": 13.08,
+"end": 13.242
+},
+{
+"word": "by",
+"start": 13.242,
+"end": 13.383
+},
+{
+"word": "typhoons",
+"start": 13.383,
+"end": 14.16
+},
+{
+"word": "and",
+"start": 14.16,
+"end": 14.513
+},
+{
+"word": "earthquakes",
+"start": 14.513,
+"end": 15.299
+},
+{
+"word": "Tall",
+"start": 15.854,
+"end": 16.086
+},
+{
+"word": "buildings",
+"start": 16.086,
+"end": 16.489
+},
+{
+"word": "sway",
+"start": 16.489,
+"end": 16.983
+},
+{
+"word": "in",
+"start": 16.983,
+"end": 17.115
+},
+{
+"word": "strong",
+"start": 17.115,
+"end": 17.548
+},
+{
+"word": "winds",
+"start": 17.548,
+"end": 18.123
+},
+{
+"word": "sometimes",
+"start": 18.385,
+"end": 18.89
+},
+{
+"word": "enough",
+"start": 18.89,
+"end": 19.091
+},
+{
+"word": "to",
+"start": 19.091,
+"end": 19.202
+},
+{
+"word": "make",
+"start": 19.202,
+"end": 19.384
+},
+{
+"word": "people",
+"start": 19.384,
+"end": 19.646
+},
+{
+"word": "feel",
+"start": 19.646,
+"end": 19.848
+},
+{
+"word": "seasick",
+"start": 19.848,
+"end": 20.554
+},
+{
+"word": "So",
+"start": 21.108,
+"end": 21.421
+},
+{
+"word": "engineers",
+"start": 21.502,
+"end": 22.046
+},
+{
+"word": "hung",
+"start": 22.046,
+"end": 22.238
+},
+{
+"word": "a",
+"start": 22.238,
+"end": 22.298
+},
+{
+"word": "giant",
+"start": 22.298,
+"end": 22.873
+},
+{
+"word": "steel",
+"start": 22.873,
+"end": 23.287
+},
+{
+"word": "ball",
+"start": 23.287,
+"end": 23.7
+},
+{
+"word": "between",
+"start": 23.7,
+"end": 24.053
+},
+{
+"word": "floors",
+"start": 24.053,
+"end": 24.426
+},
+{
+"word": "87",
+"start": 24.426,
+"end": 25.142
+},
+{
+"word": "and",
+"start": 25.142,
+"end": 25.334
+},
+{
+"word": "92",
+"start": 25.334,
+"end": 26.06
+},
+{
+"word": "When",
+"start": 26.615,
+"end": 26.857
+},
+{
+"word": "wind",
+"start": 26.857,
+"end": 27.139
+},
+{
+"word": "pushes",
+"start": 27.139,
+"end": 27.482
+},
+{
+"word": "the",
+"start": 27.482,
+"end": 27.563
+},
+{
+"word": "building",
+"start": 27.563,
+"end": 27.966
+},
+{
+"word": "one",
+"start": 27.966,
+"end": 28.178
+},
+{
+"word": "way",
+"start": 28.178,
+"end": 28.813
+},
+{
+"word": "the",
+"start": 28.813,
+"end": 29.015
+},
+{
+"word": "ball",
+"start": 29.015,
+"end": 29.398
+},
+{
+"word": "lags",
+"start": 29.398,
+"end": 29.711
+},
+{
+"word": "behind",
+"start": 29.711,
+"end": 30.296
+},
+{
+"word": "and",
+"start": 30.296,
+"end": 30.427
+},
+{
+"word": "swings",
+"start": 30.427,
+"end": 30.851
+},
+{
+"word": "the",
+"start": 30.851,
+"end": 30.982
+},
+{
+"word": "other",
+"start": 30.982,
+"end": 31.173
+},
+{
+"word": "way",
+"start": 31.173,
+"end": 31.496
+},
+{
+"word": "pulling",
+"start": 31.758,
+"end": 32.131
+},
+{
+"word": "against",
+"start": 32.131,
+"end": 32.575
+},
+{
+"word": "the",
+"start": 32.575,
+"end": 32.646
+},
+{
+"word": "motion",
+"start": 32.646,
+"end": 33.211
+},
+{
+"word": "It",
+"start": 33.765,
+"end": 33.856
+},
+{
+"word": "works",
+"start": 33.856,
+"end": 34.159
+},
+{
+"word": "like",
+"start": 34.159,
+"end": 34.31
+},
+{
+"word": "a",
+"start": 34.31,
+"end": 34.36
+},
+{
+"word": "counterweight",
+"start": 34.36,
+"end": 35.409
+},
+{
+"word": "and",
+"start": 35.409,
+"end": 35.56
+},
+{
+"word": "it",
+"start": 35.56,
+"end": 35.631
+},
+{
+"word": "can",
+"start": 35.631,
+"end": 35.782
+},
+{
+"word": "cut",
+"start": 35.782,
+"end": 36.034
+},
+{
+"word": "the",
+"start": 36.034,
+"end": 36.125
+},
+{
+"word": "building's",
+"start": 36.125,
+"end": 36.518
+},
+{
+"word": "sway",
+"start": 36.518,
+"end": 36.942
+},
+{
+"word": "by",
+"start": 36.942,
+"end": 37.093
+},
+{
+"word": "up",
+"start": 37.093,
+"end": 37.224
+},
+{
+"word": "to",
+"start": 37.224,
+"end": 37.356
+},
+{
+"word": "40",
+"start": 37.356,
+"end": 37.86
+},
+{
+"word": "percent",
+"start": 37.86,
+"end": 38.556
+},
+{
+"word": "In",
+"start": 39.11,
+"end": 39.221
+},
+{
+"word": "2015",
+"start": 39.221,
+"end": 40.432
+},
+{
+"word": "Typhoon",
+"start": 40.432,
+"end": 40.966
+},
+{
+"word": "Soudelor",
+"start": 40.966,
+"end": 41.551
+},
+{
+"word": "hit",
+"start": 41.551,
+"end": 41.763
+},
+{
+"word": "with",
+"start": 41.763,
+"end": 41.914
+},
+{
+"word": "winds",
+"start": 41.914,
+"end": 42.307
+},
+{
+"word": "over",
+"start": 42.307,
+"end": 42.549
+},
+{
+"word": "100",
+"start": 42.549,
+"end": 43.447
+},
+{
+"word": "miles",
+"start": 43.447,
+"end": 43.77
+},
+{
+"word": "per",
+"start": 43.77,
+"end": 43.982
+},
+{
+"word": "hour",
+"start": 43.982,
+"end": 44.375
+},
+{
+"word": "The",
+"start": 44.93,
+"end": 45.02
+},
+{
+"word": "ball",
+"start": 45.02,
+"end": 45.353
+},
+{
+"word": "swung",
+"start": 45.353,
+"end": 45.757
+},
+{
+"word": "a",
+"start": 45.757,
+"end": 45.827
+},
+{
+"word": "full",
+"start": 45.827,
+"end": 46.281
+},
+{
+"word": "meter",
+"start": 46.281,
+"end": 46.886
+},
+{
+"word": "its",
+"start": 47.148,
+"end": 47.32
+},
+{
+"word": "biggest",
+"start": 47.32,
+"end": 47.814
+},
+{
+"word": "move",
+"start": 47.814,
+"end": 48.066
+},
+{
+"word": "ever",
+"start": 48.066,
+"end": 48.671
+},
+{
+"word": "and",
+"start": 48.933,
+"end": 49.266
+},
+{
+"word": "the",
+"start": 49.266,
+"end": 49.337
+},
+{
+"word": "tower",
+"start": 49.337,
+"end": 49.77
+},
+{
+"word": "stayed",
+"start": 49.77,
+"end": 50.154
+},
+{
+"word": "standing",
+"start": 50.154,
+"end": 50.759
+},
+{
+"word": "So",
+"start": 51.313,
+"end": 51.626
+},
+{
+"word": "the",
+"start": 51.626,
+"end": 51.737
+},
+{
+"word": "most",
+"start": 51.737,
+"end": 52.11
+},
+{
+"word": "important",
+"start": 52.11,
+"end": 52.554
+},
+{
+"word": "thing",
+"start": 52.554,
+"end": 52.746
+},
+{
+"word": "in",
+"start": 52.746,
+"end": 52.887
+},
+{
+"word": "this",
+"start": 52.887,
+"end": 53.078
+},
+{
+"word": "skyscraper",
+"start": 53.078,
+"end": 53.885
+},
+{
+"word": "isn't",
+"start": 53.885,
+"end": 54.178
+},
+{
+"word": "the",
+"start": 54.178,
+"end": 54.248
+},
+{
+"word": "steel",
+"start": 54.248,
+"end": 54.813
+},
+{
+"word": "or",
+"start": 54.813,
+"end": 55.005
+},
+{
+"word": "the",
+"start": 55.005,
+"end": 55.105
+},
+{
+"word": "glass",
+"start": 55.105,
+"end": 55.791
+},
+{
+"word": "It's",
+"start": 56.346,
+"end": 56.507
+},
+{
+"word": "a",
+"start": 56.507,
+"end": 56.578
+},
+{
+"word": "giant",
+"start": 56.578,
+"end": 57.072
+},
+{
+"word": "ball",
+"start": 57.072,
+"end": 57.687
+},
+{
+"word": "because",
+"start": 57.94,
+"end": 58.253
+},
+{
+"word": "this",
+"start": 58.253,
+"end": 58.45
+},
+{
+"word": "skyscraper",
+"start": 58.45,
+"end": 59.2
+}
+]
