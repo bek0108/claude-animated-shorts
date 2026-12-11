@@ -243,7 +243,7 @@ export const camAt = (id0: number, f0: number): Cam => full(CAMS[id0](f0));
 export const segAt = (id: number, f: number): [number, number] => { const s = SHOTS[id - 1]; void f; return [s.a, s.b]; };
 
 // ---------------- lens ----------------
-const DOF_SHOT: Record<number, number> = { 2: 4, 5: 4, 6: 7, 7: 6, 8: 12, 9: 4, 10: 7, 13: 6, 15: 3, 19: 3, 20: 4, 21: 4, 22: 3, 23: 4, 24: 4 };
+const DOF_SHOT: Record<number, number> = { 12: 0.3, 2: 4, 5: 4, 6: 7, 7: 6, 8: 12, 9: 4, 10: 7, 13: 6, 15: 3, 19: 3, 20: 4, 21: 4, 22: 3, 23: 4, 24: 4 };
 export type Dof = { f: number; dur?: number; cInf: number; focus?: (f: number) => V3 };
 export const dofAt = (f: number) => {
   const s = SHOTS.find((x) => f >= x.a && f < x.b) ?? SHOTS[SHOTS.length - 1];
