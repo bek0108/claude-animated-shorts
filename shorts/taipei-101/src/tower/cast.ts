@@ -145,7 +145,7 @@ const shot18 = (cam: CamInfo, t: number, out: Stage) => {
 };
 const engineers = (out: Stage, cam: CamInfo, t: number, cheer: boolean) => {
   [-1.3, -0.1, 1.1].forEach((x, i) => {
-    actor(out, cam, W(30 + i, ENGINEER(i), "eng" + i), [x, WALK_Y, 11 - 0.3 * Math.abs(x)], t, cheer ? { gesture: "up", gk: q(Math.sin(t * 10 + i), 8), expr: "laugh" } : { expr: "nervous", look: ballAt(19, t) > 0 ? 1 : -1, headTilt: q(4 * Math.sin(t * 2 + i), 2) }, 1);
+    actor(out, cam, W(30 + i, ENGINEER(i), "eng" + i), [x, WALK_Y, 11 - 0.3 * Math.abs(x)], t, cheer ? { gesture: "up", gk: q(Math.sin(t * 10 + i), 8), expr: "laugh" } : { expr: "nervous", look: ballAt(19, t) > 0 ? 1 : -1, tilt: q(7 * ballAt(19, t - 0.15 * i), 2), headTilt: q(9 * Math.sin(t * 2.2 + i), 2), gesture: i === 1 ? "row" : undefined, gk: q(0.5 + 0.3 * Math.sin(t * 4.4), 6) }, 1);
     if (!cheer) out.fx.push({ key: "sweat", cw: 80, ch: 84, draw: sweatDraw, x: x + 0.22, y: WALK_Y + 1.55 - 0.15 * ((t * 1.2 + i * 0.3) % 1), z: 11.1, w: 0.07, h: 0.075 });
   });
 };
