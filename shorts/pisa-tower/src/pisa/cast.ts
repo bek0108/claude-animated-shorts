@@ -89,7 +89,7 @@ const shot2 = (cam: CamInfo, t: number, out: Stage) => {
 };
 // 3: 1173: builders haul blocks, hammer on the scaffold, one walks the treadwheel
 const builders = (out: Stage, cam: CamInfo, t: number, frozen = 0) => {
-  const carry: [number, number, number, number][] = [[14, 10, -6, 3], [16, -8, 8, 2], [-12, 12, 4, 5], [10, 16, 8, -2]];
+  const carry: [number, number, number, number][] = [[24, 20, 12, 14], [27, 11, 15, 18], [10, 25, 19, 16], [20, 27, 25, 13]];
   carry.forEach(([x0, z0, x1, z1], i) => { const u = frozen ? 0.5 : (t * 0.12 + i * 0.25) % 1, x = x0 + (x1 - x0) * u, z = z0 + (z1 - z0) * u; actor(out, cam, W(30 + i, BUILDER(i), "bld" + i), [x, 0, z], t, frozen ? { prop: "block", expr: "shock", look: i % 2 ? 1 : -1, headTilt: q(8 * (i % 2 ? 1 : -1), 2) } : { mode: "stroll", phase: q((t * 1.3 + i * 0.3) % 1, 24), prop: "block", expr: "stern", look: x1 > x0 ? 1 : -1 }, 1, true, x1 < x0); });
   const scaf: [number, number][] = [[0.6, 3.05], [2.2, 6.25], [3.9, 9.45]];
   scaf.forEach(([a, y], i) => { const Rr = TOWER_R + 1.0, x = Math.cos(a) * Rr, z = Math.sin(a) * Rr; actor(out, cam, W(40 + i, BUILDER(i + 1), "scaf" + i), [x, y, z], t, frozen ? { prop: ["hammer", 0.3], expr: "shock", look: 1 } : { prop: ["hammer", q(0.5 + 0.5 * Math.sin(t * 7 + i), 6)], expr: "stern" }, 1, false); });

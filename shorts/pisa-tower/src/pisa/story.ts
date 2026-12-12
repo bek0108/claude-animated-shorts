@@ -183,9 +183,9 @@ const CAMS: Record<number, (f: number) => Shot> = {
   // 2: close on the nervous tourist, the overhang looming over him
   2: (f) => push(2, f, [52.4, 1.6, 51.4], [52.1, 1.6, 51.1], [45.6, 3.0, 43.4], [45.1, 3.6, 42.8], 50, -0.05),
   // 3: 1173: 3/4 from above, slow push in on the stub in its scaffolding
-  3: (f) => push(3, f, [70, 40, 80], [62, 35, 71], [0, 9, 4], [0, 9, 4], 42),
+  3: (f) => push(3, f, [50, 20, 56], [45, 17.5, 50], [6, 6.5, 8], [7, 6.5, 9], 44),
   // 4: closer on the low side as it sinks; the builders freeze
-  4: (f) => push(4, f, [38, 10, 44], [35, 9, 40], [5, 5, 4], [5, 4.5, 4], 44),
+  4: (f) => push(4, f, [36, 6, 38], [34, 5.6, 36], [10, 3.5, 8], [10, 3.2, 8], 46),
   // 5: the cutaway: the foundation in the soft ground
   5: (f) => push(5, f, add(C, [0, -1, 42]), add(C, [0, -1.5, 38]), add(C, [0, -3, 0]), add(C, [0, -3.5, 0]), 44),
   // 6: wide: the soldiers march past, the half-built tower behind
