@@ -103,8 +103,8 @@ def track_piece(M):
     bm = bmesh.new()
     for sg in (-1, 1):
         kit.bm_box(bm, (0, sg * (RAIL_Y + 0.17), 0.05), (1.9, 0.12, 0.34), mat_index=0)
-    kit.bm_box(bm, (0, 0, 0.5), (2.4, 2.9, 0.16), mat_index=1)
-    kit.bm_box(bm, (0, 0, 1.15), (2.6, 3.0, 1.15), mat_index=2)
+    kit.bm_box(bm, (0, 0, 0.36), (1.9, 2.0, 0.1), mat_index=1)
+    kit.bm_box(bm, (0, 0, 0.55), (1.0, 0.7, 0.3), mat_index=2)
     body = kit.mesh_obj('loco_slice', bm, None, [M.iron, yel, red])
     return tie, rails, wheel, body
 
@@ -128,7 +128,7 @@ def drive(tie, wheel, body, f, t, sink=0.0, tilt=0.0, x_end=0.0):
 
 def cam_keys(cam, focus, f, t, yaw=32.0):
     e = smooth(t / 2.7)
-    kit.aim_camera(cam, Vector((0.1, 0.05, 0.55)), 5.4 - 0.5 * e, 25.0, yaw + 3 * e)
+    kit.aim_camera(cam, Vector((0.1, 0.0, 0.42)), 6.4 - 0.5 * e, 25.0, yaw + 3 * e)
     focus.location = Vector((0, -0.6, 0.45))
     common.key_cam(cam, focus, f)
 
@@ -138,7 +138,7 @@ def build_A(samples):
     N = 80
     sc, M = stage(samples)
     rng = random.Random(3)
-    peb = kit.mat_noise('pebble', [(0.2, '#a39886'), (0.5, '#c2b7a1'), (0.85, '#d9cfbb')], scale=3, rough=0.35,
+    peb = kit.mat_noise('pebble', [(0.2, '#8a7a62'), (0.5, '#a8957a'), (0.85, '#bfae90')], scale=3, rough=0.4,
                         per_object=True)
     berm_mesh('rock_base_berm', kit.mat_flat('rock_base_peb', '#8f8676', rough=0.9))
     static = bmesh.new()
