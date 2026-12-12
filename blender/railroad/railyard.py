@@ -26,6 +26,22 @@ PILE_R = 3.1
 PILE_H = 3.0
 
 
+def _extrude_segmented(bm, prof, x0, x1, step, mat_index=0):
+    """Extrude a closed YZ profile along X with a ring every `step` metres (so it can bend)."""
+    n = max(1, int(round((x1 - x0) / step)))
+    rings = [[bm.verts.new((x0 + (x1 - x0) * i / n, y, z)) for y, z in prof] for i in range(n + 1)]
+    m = len(prof)
+    faces = [bm.faces.new(list(reversed(rings[0]))), bm.faces.new(rings[-1])]
+    for i in range(n):
+        a, b = rings[i], rings[i + 1]
+        for k in range(m):
+            j = (k + 1) % m
+            faces.append(bm.faces.new((a[k], a[j], b[j], b[k])))
+    for f in faces:
+        f.material_index = mat_index
+    bmesh.ops.recalc_face_normals(bm, faces=faces)
+
+
 def tp(t, off=0.0, z=0.0):
     """Point on the track frame: t along the track, off to the right side."""
     return TRACK_O + TRACK_DIR * t + TRACK_SIDE * off + Vector((0, 0, z))
@@ -163,8 +179,10 @@ def build(seed=11, detail=1.0):
     bm = bmesh.new()
     for sg in (-1, 1):
         yr = sg * (GAUGE / 2 + 0.036)
-        kit.bm_extrude_profile(bm, [(yr + y, RAIL_BASE + z) for y, z in pr], -14, 95, mat_index=0)
-        bm_box(bm, ((95 - 14) / 2, yr, RAIL_BASE + 0.169), (109, 0.064, 0.004), mat_index=1)
+        _extrude_segmented(bm, [(yr + y, RAIL_BASE + z) for y, z in pr], -14, 95, 0.5, mat_index=0)
+        _extrude_segmented(bm, [(yr - 0.032, RAIL_BASE + 0.1665), (yr + 0.032, RAIL_BASE + 0.1665),
+                                (yr + 0.032, RAIL_BASE + 0.1705), (yr - 0.032, RAIL_BASE + 0.1705)],
+                           -14, 95, 0.5, mat_index=1)
     rails = mesh_obj('rails', bm, C, [M.rail, M.steel])
     rails.matrix_world = track_matrix()
 

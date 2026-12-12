@@ -85,7 +85,7 @@ def summer_light(L, u, frame=None):
     d0, d1 = V((-1.0, -0.55, 1.25)).normalized(), V((-0.55, -0.3, 1.6)).normalized()
     d = d0.lerp(d1, u).normalized()
     L.key.rotation_quaternion = V((0, 0, 1)).rotation_difference(d)
-    L.key.data.energy = 4.0 + 1.6 * u
+    L.key.data.energy = 4.0 + 3.2 * u
     c0, c1 = kit.srgb('#ffe2b8'), kit.srgb('#ffd59a')
     L.key.data.color = [a + (b - a) * u for a, b in zip(c0[:3], c1[:3])]
     bg = next(n for n in L.world.node_tree.nodes if n.type == 'BACKGROUND')
