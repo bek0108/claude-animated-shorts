@@ -120,7 +120,8 @@ def rail_bend(rails, a, b):
     return key
 
 
-def rain(center, size=(30, 30), height=9.0, density=60.0, speed=11.0, seed=1, streak=0.35):
+def rain(center, size=(30, 30), height=9.0, density=60.0, speed=11.0, seed=1, streak=0.35, radius=0.003,
+         alpha=0.3):
     """Falling rain streaks (geometry nodes + scene time)."""
     bm = bmesh.new()
     bmesh.ops.create_grid(bm, x_segments=1, y_segments=1, size=0.5)
@@ -130,8 +131,8 @@ def rain(center, size=(30, 30), height=9.0, density=60.0, speed=11.0, seed=1, st
     emitter = kit.mesh_obj('rain_emitter', bm, None, None)
     emitter.location = (center[0], center[1], center[2] + height)
     bm = bmesh.new()
-    kit.bm_cyl(bm, (0, 0, 0), (0, 0, streak), 0.0055, seg=6)
-    drop = kit.mesh_obj('rain_drop', bm, None, _rain_mat())
+    kit.bm_cyl(bm, (0, 0, 0), (0, 0, streak), radius, seg=6)
+    drop = kit.mesh_obj('rain_drop', bm, None, _rain_mat(alpha))
     drop.hide_render = True
     drop.hide_viewport = True
     ng = bpy.data.node_groups.new('rain', 'GeometryNodeTree')
@@ -176,14 +177,14 @@ def rain(center, size=(30, 30), height=9.0, density=60.0, speed=11.0, seed=1, st
     return emitter
 
 
-def _rain_mat():
+def _rain_mat(alpha=0.3):
     m = kit.mat_flat('rain_streak', '#cfe3f2', rough=0.1, spec=0.8)
     b = kit._bsdf(m)
     if 'Alpha' in b.inputs:
-        b.inputs['Alpha'].default_value = 0.55
+        b.inputs['Alpha'].default_value = alpha
     if 'Emission Color' in b.inputs:
         b.inputs['Emission Color'].default_value = kit.srgb('#dbe9f5')
-        b.inputs['Emission Strength'].default_value = 0.6
+        b.inputs['Emission Strength'].default_value = 0.3
     try:
         m.surface_render_method = 'BLENDED'
     except Exception:

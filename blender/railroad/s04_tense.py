@@ -206,8 +206,8 @@ def build_C(samples):
             r.location = p + Vector((0, push, 0))
             r.keyframe_insert('location', frame=f)
         e = smooth(t / 4.0)
-        tgt = Vector((D['x0'] + 0.2, 0.15, D['top'] + 0.28))
-        kit.aim_camera(cam, tgt, 4.6 - 0.5 * e, 22.0, 62 + 6 * e)
+        tgt = Vector((D['x0'] + 0.3, 0.2, D['top'] + 0.2))
+        kit.aim_camera(cam, tgt, 3.3 - 0.35 * e, 25.0, 72 + 5 * e)
         focus.location = Vector((D['x0'], 0.0, D['top'] + 0.25))
         common.key_cam(cam, focus, f)
     common.finish()
@@ -238,7 +238,8 @@ def build_D(samples):
     sc, M, L = common.yard(samples, season=1.0, sky=('#6d7c8e', '#a9b3bb'), sky_strength=0.85)
     tom = Stickman(TOM)
     pos = tom_spot()
-    fx.rain(pos + Vector((0, 4, 0)), size=(22, 26), height=7.0, density=55, speed=12.0, seed=2)
+    fx.rain(pos + Vector((0, 4, 0)), size=(22, 26), height=7.0, density=30, speed=12.0, seed=2, radius=0.004,
+            streak=0.3, alpha=0.35)
     cam, focus = common.camera(fstop=2.0)
     yaw = -30
     for f in range(1, N + 1):
@@ -291,18 +292,19 @@ def build_E(samples):
     L.key.data.color = kit.srgb('#dfe6f0')[:3]
     for ob in D['rocks']:
         ob.color = (1, 1, 1, 0)
-    fx.rain(Vector((D['x0'] + 2.0, 0, D['top'])), size=(8, 8), height=4.5, density=90, speed=9.0, seed=6)
+    fx.rain(Vector((D['x0'] + 1.5, 0, D['top'])), size=(6, 7), height=4.0, density=60, speed=9.0, seed=6,
+            radius=0.0022, streak=0.16, alpha=0.3)
     wm = fx.water_mat()
     rng = random.Random(9)
     drops = []
-    for i in range(16):
+    for i in range(30):
         path = _drip_path(D, rng.uniform(-1.3, 1.3), rng)
         bm = bmesh.new()
         kit.bm_sphere(bm, (0, 0, 0), 1.0, scale=(1, 1, 1.35), seg=12, rings=8)
         ob = kit.mesh_obj(f'drip_{i}', bm, D['C'], wm, smooth=True)
         drops.append((ob, path, rng.uniform(0.0, 1.0), rng.uniform(0.9, 1.3)))
     # a dark wet band spreading down into the soil
-    wet = kit.mat_flat('soil_wet', '#4a3626', rough=0.45)
+    wet = kit.mat_flat('soil_wet', '#35271c', rough=0.25, coat=0.5)
     bm = bmesh.new()
     kit.bm_box(bm, (0, 0, -0.5), (0.01, diorama.W + 0.6, 1.0))
     wet_ob = kit.mesh_obj('wet_band', bm, D['C'], wet)
@@ -316,7 +318,7 @@ def build_E(samples):
             p = path[k]
             ob.location = p
             under = p.z < D['top']
-            sz = 0.024 * (1 - smooth((D['top'] - p.z) / 0.35)) if under else 0.024
+            sz = 0.019 * (1 - smooth((D['top'] - p.z) / 0.35)) if under else 0.019
             ob.scale = (sz, sz, sz * (1.5 if not under else 1.0))
             ob.keyframe_insert('location', frame=f)
             ob.keyframe_insert('scale', frame=f)
@@ -324,7 +326,7 @@ def build_E(samples):
         wet_ob.keyframe_insert('scale', frame=f)
         e = smooth(t / 3.0)
         tgt = Vector((D['x0'], 0.1, D['top'] + 0.05 - 0.15 * e))
-        kit.aim_camera(cam, tgt, 3.6 - 0.3 * e, 18.0, 70 + 4 * e)
+        kit.aim_camera(cam, tgt, 3.0 - 0.3 * e, 25.0, 74 + 4 * e)
         focus.location = Vector((D['x0'], 0.0, D['top']))
         common.key_cam(cam, focus, f)
     common.finish()

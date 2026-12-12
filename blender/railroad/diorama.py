@@ -47,12 +47,12 @@ def grip_material():
     nt.links.new(mix.outputs[0], ramp.inputs['Fac'])
     nt.links.new(ramp.outputs['Color'], b.inputs['Base Color'])
     b.inputs['Roughness'].default_value = 0.6
-    b.inputs['Emission Color'].default_value = kit.srgb('#ffc35a')
+    b.inputs['Emission Color'].default_value = kit.srgb('#ff8a10')
     sep = nt.nodes.new('ShaderNodeSeparateColor')
     nt.links.new(oi.outputs['Color'], sep.inputs[0])
     st = nt.nodes.new('ShaderNodeMath')
     st.operation = 'MULTIPLY'
-    st.inputs[1].default_value = 3.0
+    st.inputs[1].default_value = 2.2
     nt.links.new(oi.outputs['Alpha'], st.inputs[0])
     nt.links.new(st.outputs[0], b.inputs['Emission Strength'])
     bn = nt.nodes.new('ShaderNodeBump')
