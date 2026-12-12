@@ -1,0 +1,807 @@
+[
+{
+"word": "This",
+"start": 0.0,
+"end": 0.231
+},
+{
+"word": "tower",
+"start": 0.231,
+"end": 0.554
+},
+{
+"word": "should",
+"start": 0.554,
+"end": 0.729
+},
+{
+"word": "have",
+"start": 0.729,
+"end": 0.822
+},
+{
+"word": "fallen",
+"start": 0.822,
+"end": 1.228
+},
+{
+"word": "800",
+"start": 1.32,
+"end": 2.095
+},
+{
+"word": "years",
+"start": 2.095,
+"end": 2.465
+},
+{
+"word": "ago",
+"start": 2.465,
+"end": 2.843
+},
+{
+"word": "Even",
+"start": 3.12,
+"end": 3.351
+},
+{
+"word": "the",
+"start": 3.351,
+"end": 3.471
+},
+{
+"word": "engineer",
+"start": 3.471,
+"end": 3.831
+},
+{
+"word": "who",
+"start": 3.831,
+"end": 3.951
+},
+{
+"word": "saved",
+"start": 3.951,
+"end": 4.348
+},
+{
+"word": "it",
+"start": 4.348,
+"end": 4.468
+},
+{
+"word": "said",
+"start": 4.468,
+"end": 4.708
+},
+{
+"word": "so",
+"start": 4.708,
+"end": 5.031
+},
+{
+"word": "In",
+"start": 5.585,
+"end": 5.677
+},
+{
+"word": "1173",
+"start": 5.677,
+"end": 6.859
+},
+{
+"word": "builders",
+"start": 7.006,
+"end": 7.422
+},
+{
+"word": "started",
+"start": 7.422,
+"end": 7.745
+},
+{
+"word": "a",
+"start": 7.745,
+"end": 7.8
+},
+{
+"word": "bell",
+"start": 7.8,
+"end": 8.068
+},
+{
+"word": "tower",
+"start": 8.068,
+"end": 8.4
+},
+{
+"word": "in",
+"start": 8.4,
+"end": 8.539
+},
+{
+"word": "Pisa",
+"start": 8.539,
+"end": 9.102
+},
+{
+"word": "Italy",
+"start": 9.102,
+"end": 9.554
+},
+{
+"word": "Five",
+"start": 9.886,
+"end": 10.126
+},
+{
+"word": "years",
+"start": 10.126,
+"end": 10.339
+},
+{
+"word": "later",
+"start": 10.339,
+"end": 10.874
+},
+{
+"word": "it",
+"start": 10.874,
+"end": 11.031
+},
+{
+"word": "was",
+"start": 11.031,
+"end": 11.262
+},
+{
+"word": "already",
+"start": 11.262,
+"end": 11.696
+},
+{
+"word": "sinking",
+"start": 11.696,
+"end": 12.222
+},
+{
+"word": "The",
+"start": 12.646,
+"end": 12.72
+},
+{
+"word": "ground",
+"start": 12.72,
+"end": 13.071
+},
+{
+"word": "was",
+"start": 13.071,
+"end": 13.2
+},
+{
+"word": "soft",
+"start": 13.2,
+"end": 13.597
+},
+{
+"word": "mud",
+"start": 13.597,
+"end": 14.234
+},
+{
+"word": "clay",
+"start": 14.234,
+"end": 14.677
+},
+{
+"word": "and",
+"start": 14.677,
+"end": 14.816
+},
+{
+"word": "sand",
+"start": 14.816,
+"end": 15.342
+},
+{
+"word": "Then",
+"start": 15.628,
+"end": 16.071
+},
+{
+"word": "something",
+"start": 16.071,
+"end": 16.477
+},
+{
+"word": "strange",
+"start": 16.477,
+"end": 17.059
+},
+{
+"word": "saved",
+"start": 17.059,
+"end": 17.4
+},
+{
+"word": "it",
+"start": 17.4,
+"end": 17.539
+},
+{
+"word": "A",
+"start": 17.908,
+"end": 17.963
+},
+{
+"word": "war",
+"start": 17.963,
+"end": 18.582
+},
+{
+"word": "Construction",
+"start": 18.914,
+"end": 19.468
+},
+{
+"word": "stopped",
+"start": 19.468,
+"end": 19.902
+},
+{
+"word": "for",
+"start": 19.902,
+"end": 20.022
+},
+{
+"word": "almost",
+"start": 20.022,
+"end": 20.382
+},
+{
+"word": "100",
+"start": 20.382,
+"end": 21.213
+},
+{
+"word": "years",
+"start": 21.213,
+"end": 21.73
+},
+{
+"word": "And",
+"start": 21.951,
+"end": 22.062
+},
+{
+"word": "in",
+"start": 22.062,
+"end": 22.163
+},
+{
+"word": "that",
+"start": 22.163,
+"end": 22.339
+},
+{
+"word": "time",
+"start": 22.339,
+"end": 22.902
+},
+{
+"word": "the",
+"start": 22.902,
+"end": 23.05
+},
+{
+"word": "soil",
+"start": 23.05,
+"end": 23.437
+},
+{
+"word": "slowly",
+"start": 23.437,
+"end": 23.954
+},
+{
+"word": "packed",
+"start": 23.954,
+"end": 24.277
+},
+{
+"word": "down",
+"start": 24.277,
+"end": 24.637
+},
+{
+"word": "and",
+"start": 24.637,
+"end": 24.757
+},
+{
+"word": "got",
+"start": 24.757,
+"end": 24.914
+},
+{
+"word": "stronger",
+"start": 24.914,
+"end": 25.505
+},
+{
+"word": "If",
+"start": 25.819,
+"end": 25.92
+},
+{
+"word": "they'd",
+"start": 25.92,
+"end": 26.087
+},
+{
+"word": "kept",
+"start": 26.087,
+"end": 26.299
+},
+{
+"word": "building",
+"start": 26.299,
+"end": 26.899
+},
+{
+"word": "it",
+"start": 27.047,
+"end": 27.111
+},
+{
+"word": "would",
+"start": 27.111,
+"end": 27.351
+},
+{
+"word": "have",
+"start": 27.351,
+"end": 27.434
+},
+{
+"word": "collapsed",
+"start": 27.434,
+"end": 28.025
+},
+{
+"word": "They",
+"start": 28.44,
+"end": 28.56
+},
+{
+"word": "finished",
+"start": 28.56,
+"end": 28.976
+},
+{
+"word": "it",
+"start": 28.976,
+"end": 29.16
+},
+{
+"word": "and",
+"start": 29.308,
+"end": 29.437
+},
+{
+"word": "it",
+"start": 29.437,
+"end": 29.548
+},
+{
+"word": "kept",
+"start": 29.548,
+"end": 29.89
+},
+{
+"word": "leaning",
+"start": 29.89,
+"end": 30.397
+},
+{
+"word": "a",
+"start": 30.554,
+"end": 30.582
+},
+{
+"word": "little",
+"start": 30.582,
+"end": 30.896
+},
+{
+"word": "more",
+"start": 30.896,
+"end": 31.265
+},
+{
+"word": "every",
+"start": 31.265,
+"end": 31.607
+},
+{
+"word": "year",
+"start": 31.607,
+"end": 32.013
+},
+{
+"word": "By",
+"start": 32.364,
+"end": 32.456
+},
+{
+"word": "1990",
+"start": 32.456,
+"end": 33.527
+},
+{
+"word": "the",
+"start": 33.527,
+"end": 33.619
+},
+{
+"word": "top",
+"start": 33.619,
+"end": 33.942
+},
+{
+"word": "hung",
+"start": 33.942,
+"end": 34.164
+},
+{
+"word": "over",
+"start": 34.164,
+"end": 34.367
+},
+{
+"word": "the",
+"start": 34.367,
+"end": 34.45
+},
+{
+"word": "ground",
+"start": 34.45,
+"end": 34.8
+},
+{
+"word": "by",
+"start": 34.8,
+"end": 34.92
+},
+{
+"word": "4.5",
+"start": 34.92,
+"end": 35.917
+},
+{
+"word": "meters",
+"start": 35.917,
+"end": 36.499
+},
+{
+"word": "Italy",
+"start": 36.776,
+"end": 37.099
+},
+{
+"word": "shut",
+"start": 37.099,
+"end": 37.33
+},
+{
+"word": "it",
+"start": 37.33,
+"end": 37.422
+},
+{
+"word": "down",
+"start": 37.422,
+"end": 37.828
+},
+{
+"word": "Then",
+"start": 38.17,
+"end": 38.567
+},
+{
+"word": "one",
+"start": 38.567,
+"end": 38.834
+},
+{
+"word": "night",
+"start": 38.834,
+"end": 39.111
+},
+{
+"word": "in",
+"start": 39.111,
+"end": 39.213
+},
+{
+"word": "1995",
+"start": 39.213,
+"end": 40.284
+},
+{
+"word": "it",
+"start": 40.477,
+"end": 40.597
+},
+{
+"word": "leaned",
+"start": 40.597,
+"end": 40.93
+},
+{
+"word": "2.5",
+"start": 40.93,
+"end": 41.89
+},
+{
+"word": "millimeters",
+"start": 41.89,
+"end": 42.554
+},
+{
+"word": "in",
+"start": 42.554,
+"end": 42.739
+},
+{
+"word": "just",
+"start": 42.739,
+"end": 43.062
+},
+{
+"word": "a",
+"start": 43.062,
+"end": 43.099
+},
+{
+"word": "few",
+"start": 43.099,
+"end": 43.394
+},
+{
+"word": "hours",
+"start": 43.394,
+"end": 43.976
+},
+{
+"word": "The",
+"start": 44.29,
+"end": 44.382
+},
+{
+"word": "fix",
+"start": 44.382,
+"end": 44.871
+},
+{
+"word": "sounded",
+"start": 44.871,
+"end": 45.222
+},
+{
+"word": "crazy",
+"start": 45.222,
+"end": 45.878
+},
+{
+"word": "Don't",
+"start": 46.228,
+"end": 46.487
+},
+{
+"word": "hold",
+"start": 46.487,
+"end": 46.708
+},
+{
+"word": "up",
+"start": 46.708,
+"end": 46.847
+},
+{
+"word": "the",
+"start": 46.847,
+"end": 46.902
+},
+{
+"word": "low",
+"start": 46.902,
+"end": 47.225
+},
+{
+"word": "side",
+"start": 47.225,
+"end": 47.668
+},
+{
+"word": "Dig",
+"start": 47.89,
+"end": 48.102
+},
+{
+"word": "soil",
+"start": 48.102,
+"end": 48.471
+},
+{
+"word": "out",
+"start": 48.471,
+"end": 48.638
+},
+{
+"word": "from",
+"start": 48.638,
+"end": 48.785
+},
+{
+"word": "under",
+"start": 48.785,
+"end": 49.155
+},
+{
+"word": "the",
+"start": 49.155,
+"end": 49.247
+},
+{
+"word": "high",
+"start": 49.247,
+"end": 49.478
+},
+{
+"word": "side",
+"start": 49.478,
+"end": 49.856
+},
+{
+"word": "a",
+"start": 50.004,
+"end": 50.05
+},
+{
+"word": "little",
+"start": 50.05,
+"end": 50.41
+},
+{
+"word": "at",
+"start": 50.41,
+"end": 50.484
+},
+{
+"word": "a",
+"start": 50.484,
+"end": 50.53
+},
+{
+"word": "time",
+"start": 50.53,
+"end": 50.973
+},
+{
+"word": "And",
+"start": 51.296,
+"end": 51.425
+},
+{
+"word": "it",
+"start": 51.425,
+"end": 51.555
+},
+{
+"word": "worked",
+"start": 51.555,
+"end": 52.035
+},
+{
+"word": "The",
+"start": 52.284,
+"end": 52.376
+},
+{
+"word": "tower",
+"start": 52.376,
+"end": 52.745
+},
+{
+"word": "straightened",
+"start": 52.745,
+"end": 53.198
+},
+{
+"word": "by",
+"start": 53.198,
+"end": 53.327
+},
+{
+"word": "44",
+"start": 53.327,
+"end": 54.084
+},
+{
+"word": "centimeters",
+"start": 54.084,
+"end": 54.822
+},
+{
+"word": "But",
+"start": 55.132,
+"end": 55.408
+},
+{
+"word": "not",
+"start": 55.408,
+"end": 55.684
+},
+{
+"word": "all",
+"start": 55.684,
+"end": 55.826
+},
+{
+"word": "the",
+"start": 55.826,
+"end": 55.88
+},
+{
+"word": "way",
+"start": 55.88,
+"end": 56.289
+},
+{
+"word": "Pisa",
+"start": 56.512,
+"end": 56.814
+},
+{
+"word": "wanted",
+"start": 56.814,
+"end": 57.09
+},
+{
+"word": "to",
+"start": 57.09,
+"end": 57.179
+},
+{
+"word": "keep",
+"start": 57.179,
+"end": 57.526
+},
+{
+"word": "its",
+"start": 57.526,
+"end": 57.678
+},
+{
+"word": "lean",
+"start": 57.678,
+"end": 58.025
+},
+{
+"word": "Because",
+"start": 58.239,
+"end": 58.523
+},
+{
+"word": "this",
+"start": 58.523,
+"end": 58.737
+},
+{
+"word": "tower",
+"start": 58.737,
+"end": 59.2
+}
+]
