@@ -102,9 +102,8 @@ def track_piece(M):
     # bogie frame + a slice of loco body riding above (does not rotate)
     bm = bmesh.new()
     for sg in (-1, 1):
-        kit.bm_box(bm, (0, sg * (RAIL_Y + 0.17), 0.05), (1.9, 0.12, 0.34), mat_index=0)
-    kit.bm_box(bm, (0, 0, 0.36), (1.9, 2.0, 0.1), mat_index=1)
-    kit.bm_box(bm, (0, 0, 0.55), (1.0, 0.7, 0.3), mat_index=2)
+        kit.bm_box(bm, (0, sg * (RAIL_Y + 0.17), 0.08), (1.3, 0.1, 0.22), mat_index=2)
+        kit.bm_box(bm, (0, sg * (RAIL_Y + 0.17), 0.24), (0.9, 0.14, 0.1), mat_index=1)
     body = kit.mesh_obj('loco_slice', bm, None, [M.iron, yel, red])
     return tie, rails, wheel, body
 
@@ -126,10 +125,10 @@ def drive(tie, wheel, body, f, t, sink=0.0, tilt=0.0, x_end=0.0):
     body.keyframe_insert('location', frame=f)
 
 
-def cam_keys(cam, focus, f, t, yaw=32.0):
+def cam_keys(cam, focus, f, t, yaw=24.0):
     e = smooth(t / 2.7)
-    kit.aim_camera(cam, Vector((0.1, 0.0, 0.42)), 6.4 - 0.5 * e, 25.0, yaw + 3 * e)
-    focus.location = Vector((0, -0.6, 0.45))
+    kit.aim_camera(cam, Vector((0.15, -0.45, 0.4)), 5.6 - 0.5 * e, 25.0, yaw + 3 * e)
+    focus.location = Vector((0, -1.1, 0.4))
     common.key_cam(cam, focus, f)
 
 
@@ -143,7 +142,7 @@ def build_A(samples):
     berm_mesh('rock_base_berm', kit.mat_flat('rock_base_peb', '#8f8676', rough=0.9))
     static = bmesh.new()
     movers = []
-    step = 0.115
+    step = 0.085
     nx, ny = int((HALF_X + SLOPE) * 2 / step), int((HALF_Y + SLOPE) * 2 / step)
     for i in range(nx):
         for j in range(ny):
@@ -214,10 +213,10 @@ def build_B(samples):
     rng = random.Random(8)
     conc = kit.mat_noise('concrete', [(0.2, '#a9a8a2'), (0.6, '#c3c1b9'), (0.9, '#d4d1c8')], scale=7, rough=0.8,
                          bump=0.2, bump_scale=40)
-    inner = kit.mat_flat('concrete_inner', '#77746c', rough=0.95)
+    inner = kit.mat_flat('concrete_inner', '#3e3b36', rough=0.95)
     hx, hy, h = HALF_X + 0.25, HALF_Y + 0.15, BED_TOP
     ys = [-hy + 2 * hy * k / 14 for k in range(15)]
-    crack = [(0.03 * math.sin(k * 2.1) + rng.uniform(-0.06, 0.06) + 0.16, y) for k, y in enumerate(ys)]
+    crack = [(0.03 * math.sin(k * 2.1) + rng.uniform(-0.06, 0.06) + 0.32, y) for k, y in enumerate(ys)]
     polyL = [(-hx, -hy)] + crack + [(-hx, hy)]
     polyR = [(hx, hy)] + list(reversed(crack)) + [(hx, -hy)]
     halves = []
@@ -229,7 +228,7 @@ def build_B(samples):
     # hairline cracks that race across the top first
     cd = bpy.data.curves.new('crack_line', 'CURVE')
     cd.dimensions = '3D'
-    cd.bevel_depth = 0.008
+    cd.bevel_depth = 0.014
     sp = cd.splines.new('POLY')
     sp.points.add(len(crack) - 1)
     for k, (x, y) in enumerate(crack):
@@ -253,13 +252,11 @@ def build_B(samples):
         cd.bevel_factor_end = max(0.001, hair)
         cd.keyframe_insert('bevel_factor_end', frame=f)
         split = ramp(t, 1.4, 1.75)
-        ang = math.radians(3.2) * split + math.radians(0.5) * math.sin(t * 30) * split * (1 - ramp(t, 1.8, 2.2))
+        ang = math.radians(6.0) * split + math.radians(0.5) * math.sin(t * 30) * split * (1 - ramp(t, 1.8, 2.2))
         for ob, sg in halves:
             ob.rotation_euler = (0, sg * ang, 0)
             ob.keyframe_insert('rotation_euler', frame=f)
-        cl.hide_render = split > 0.15
-        cl.keyframe_insert('hide_render', frame=f)
-        drive(tie, wheel, body, f, t, sink=0.09 * split, tilt=-3 * split, x_end=0.0)
+        drive(tie, wheel, body, f, t, sink=0.14 * split, tilt=-3 * split, x_end=0.0)
         for ob, p0, v, s in chips:
             tt = max(0.0, t - 1.42)
             pos = p0 + v * tt + Vector((0, 0, -4.9 * tt * tt))

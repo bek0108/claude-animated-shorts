@@ -6,3 +6,13 @@ s02_detail.py C 75 renders/frames/s02C
 s03_question.py A 120 renders/frames/s03A
 s03_question.py B 90 renders/frames/s03B
 s03_question.py C 90 renders/frames/s03C
+s04_tense.py A 120 renders/frames/s04A
+s04_tense.py B 90 renders/frames/s04B
+s04_tense.py C 120 renders/frames/s04C
+s04_tense.py D 60 renders/frames/s04D
+s04_tense.py E 90 renders/frames/s04E
+s04_tense.py F 120 renders/frames/s04F
+s05_payoff.py A 80 renders/frames/s05A
+s05_payoff.py B 80 renders/frames/s05B
+s05_payoff.py C 80 renders/frames/s05C
+s06_loop.py A 240 renders/frames/s06A
