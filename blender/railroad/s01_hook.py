@@ -133,4 +133,6 @@ if __name__ == '__main__':
             bpy.ops.render.render(write_still=True)
     else:
         sc.render.filepath = os.path.join(args[1], 'f_')
+        sc.render.use_overwrite = False      # resume: skip frames already on disk
+        sc.render.use_placeholder = True
         bpy.ops.render.render(animation=True)
