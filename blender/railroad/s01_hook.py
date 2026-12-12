@@ -3,6 +3,7 @@ the Boss points at the track.
 
   python s01_hook.py still <frame> <out.png> [scale%]
   python s01_hook.py anim  <outdir>  [scale%]
+  python s01_hook.py frames <f1,f2,..> <outdir> [scale%]   (spot-check frames)
 """
 import math
 import os
@@ -64,7 +65,8 @@ def build(detail=1.0, samples=48):
 def pose_frame(f, u, tom, boss, shovel, focus):
     t = (f - 1) / 30.0
     # ---------------- Tom: leaning on the shovel, staring left/up at the pile, slow breathing
-    breath = math.sin(t * 2.4) * 0.008
+    breath = math.sin(t * 2.4) * 0.012
+    e = u * u * (3 - 2 * u)
     tip = TOM_POS + Vector((-0.45, -0.12, 0.0))
     sdir = Vector((0.12, -0.02, 1.0)).normalized()
     shovel.location = tip
@@ -75,9 +77,9 @@ def pose_frame(f, u, tom, boss, shovel, focus):
     # slow head drift up the pile (staring), small blink at ~2.3 s
     blink = max(0.0, 1 - abs(t - 2.3) / 0.08) if abs(t - 2.3) < 0.08 else 0.0
     P = tom.pose({
-        'pos': (TOM_POS.x, TOM_POS.y), 'yaw': -58, 'lean': 4,
+        'pos': (TOM_POS.x, TOM_POS.y), 'yaw': -58 - 4 * e, 'lean': 4 - 6 * e,
         'pel_off': (0, 0, breath),
-        'head': (28 + 3 * u, 4 + 3 * u, -3),
+        'head': (28 + 4 * e, 3 + 11 * e, -3 - 2 * e),
         'gaze': (-0.15, 0.08),
         'blink': blink,
         'brows': {'tilt': 16 + 4 * u, 'raise': 0.03 + 0.03 * u},
@@ -88,21 +90,22 @@ def pose_frame(f, u, tom, boss, shovel, focus):
     })
     focus.location = P['head'] + Vector((0, 0, -0.25))
     # ---------------- Boss: pointing firmly at the track, other hand on hip, little jab rhythm
-    jab = 0.04 * max(0.0, math.sin(t * 5.0)) * (1 if t < 2.6 else 0.3)
+    jab = max(0.0, math.sin(t * 4.6)) ** 2 * (1.0 if t < 2.8 else 0.35)
+    nod = -6 + 7 * jab
     yaw = -32
     B = boss.pose({'pos': (BOSS_POS.x, BOSS_POS.y), 'yaw': yaw, 'lean': -3, 'side_lean': 3,
-                   'head': (-8, -6, 3), 'gaze': (-0.05, -0.04),
+                   'head': (-8, nod, 3), 'gaze': (-0.05, -0.04),
                    'brows': {'tilts': {'L': -6, 'R': -14}, 'raises': {'L': 0.05, 'R': 0.0}},
                    'feet': {'L': BOSS_POS + Vector((0.12, -0.05, 0)), 'R': BOSS_POS + Vector((-0.14, 0.06, 0))},
                    'foot_yaw': {'L': 15, 'R': -8}})
     # recompute with hands now that we know the shoulders
     sh = B['shoulder_L']
     target = RY.tp(1.6, -0.2, 0.45)
-    point = sh + (target - sh).normalized() * (0.6 + jab)
+    point = sh + (target - sh).normalized() * (0.565 + 0.05 * jab)
     s_ = B['s']
     hip_hand = B['pel'] - s_ * 0.21 + B['f'] * 0.02 + Vector((0, 0, 0.04))
     boss.pose({'pos': (BOSS_POS.x, BOSS_POS.y), 'yaw': yaw, 'lean': -3, 'side_lean': 3,
-               'head': (-8, -6, 3), 'gaze': (-0.05, -0.04),
+               'head': (-8, nod, 3), 'gaze': (-0.05, -0.04),
                'brows': {'tilts': {'L': -6, 'R': -14}, 'raises': {'L': 0.05, 'R': 0.0}},
                'feet': {'L': BOSS_POS + Vector((0.12, -0.05, 0)), 'R': BOSS_POS + Vector((-0.14, 0.06, 0))},
                'foot_yaw': {'L': 15, 'R': -8},
@@ -115,13 +118,19 @@ def pose_frame(f, u, tom, boss, shovel, focus):
 if __name__ == '__main__':
     args = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]
     mode = args[0]
-    scale = int(args[3]) if mode == 'still' and len(args) > 3 else (int(args[2]) if mode == 'anim' and len(args) > 2 else 100)
+    nargs = {'still': 3, 'frames': 3, 'anim': 2}[mode]
+    scale = int(args[nargs]) if len(args) > nargs else 100
     sc = build(samples=int(os.environ.get('SAMPLES', 48)))
     sc.render.resolution_percentage = scale
     if mode == 'still':
         sc.frame_set(int(args[1]))
         sc.render.filepath = args[2]
         bpy.ops.render.render(write_still=True)
+    elif mode == 'frames':
+        for fr in [int(x) for x in args[1].split(',')]:
+            sc.frame_set(fr)
+            sc.render.filepath = os.path.join(args[2], f'chk_{fr:03d}.png')
+            bpy.ops.render.render(write_still=True)
     else:
         sc.render.filepath = os.path.join(args[1], 'f_')
         bpy.ops.render.render(animation=True)
