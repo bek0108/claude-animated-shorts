@@ -1,0 +1,8 @@
+# script shot nframes outdir   (shot "-" = scene script without shot letter)
+s01_hook.py - 120 renders/frames/s01
+s02_detail.py A 120 renders/frames/s02A
+s02_detail.py B 105 renders/frames/s02B
+s02_detail.py C 75 renders/frames/s02C
+s03_question.py A 120 renders/frames/s03A
+s03_question.py B 90 renders/frames/s03B
+s03_question.py C 90 renders/frames/s03C
