@@ -80,12 +80,12 @@ def _locomotive(bm):
     bm_box(bm, (1.55, 0, deck + 0.8), (2.5, 2.3, 1.6), mat_index=IDX['body'])
     bm_box(bm, (0.32, 0, deck + 0.35), (0.05, 2.32, 0.18), mat_index=IDX['yellow'])      # nose kick plate
     for sg in (-1, 1):   # headlight pair high on the cab front, ditch lights low on the pilot
-        bm_box(bm, (2.76, sg * 0.28, deck + 2.78), (0.08, 0.34, 0.2), mat_index=IDX['frame'])
-        bm_cyl(bm, (2.72, sg * 0.28, deck + 2.78), (2.68, sg * 0.28, deck + 2.78), 0.08, seg=14, mat_index=IDX['light'])
         bm_box(bm, (0.33, sg * 1.15, z + 0.92), (0.12, 0.2, 0.2), mat_index=IDX['frame'])
         bm_cyl(bm, (0.26, sg * 1.15, z + 0.92), (0.22, sg * 1.15, z + 0.92), 0.07, seg=12, mat_index=IDX['light'])
     # cab
     bm_box(bm, (4.4, 0, deck + 1.45), (3.2, 3.0, 2.9), mat_index=IDX['body'])
+    bm_box(bm, (2.77, 0, deck + 2.8), (0.08, 1.9, 0.16), mat_index=IDX['frame'])        # one wide light bar
+    bm_box(bm, (2.72, 0, deck + 2.8), (0.04, 1.75, 0.08), mat_index=IDX['light'])
     bm_box(bm, (4.4, 0, deck + 2.95), (3.5, 3.15, 0.14), mat_index=IDX['roof'])
     for sg in (-1, 1):
         bm_box(bm, (2.78, sg * 0.7, deck + 2.15), (0.06, 1.05, 0.95), mat_index=IDX['glass'])     # windshield
