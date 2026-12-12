@@ -15,6 +15,7 @@ sys.path[:0] = [os.path.join(HERE, '..', 'lib'), HERE]
 import bpy
 from mathutils import Quaternion, Vector
 
+import common  # noqa: E402
 import kit
 import railyard as RY
 from cast import BOSS, TOM
@@ -27,19 +28,13 @@ BOSS_POS = Vector((0.45, 1.3, 0))
 
 
 def build(detail=1.0, samples=48):
-    kit.reset()
-    sc = bpy.context.scene
-    kit.setup_render(sc, samples=samples)
+    sc, M, L = common.yard(samples, detail=detail)
     sc.frame_start, sc.frame_end = 1, FRAMES
-    kit.world_sky(sc, top='#93b9d8', horizon='#e3e7df', strength=0.85)
-    # soft warm key from upper left (camera-left, a little in front), soft cool fill from right
-    kit.sun('Key', (-1.0, -0.55, 1.25), 4.2, '#ffe6c4', 4.0)
-    kit.sun('Fill', (1.0, -1.0, 0.45), 0.9, '#d6e2ff', 25, shadow=False)
-    M = RY.build(detail=detail)
 
     tom = Stickman(TOM)
     boss = Stickman(BOSS)
     shovel = RY.shovel(M, tom.coll, 'tom_shovel')
+    common.finish()
 
     cam = kit.camera('Cam', lens=50)
     focus = kit.empty('Focus', size=0.1)

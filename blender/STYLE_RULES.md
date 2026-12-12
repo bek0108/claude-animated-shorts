@@ -23,7 +23,9 @@ Set by the user on 2026-12-11. Change only if the user explicitly says so.
 
 ## Environment
 - Detailed sets: textured ground, buildings, fences, crates, poles, plants.
-- Bright, clean, slightly muted colors.
+- Bright, clean, colorful colors (changed 2026-12-12 at the user's request: "more color, shiny and soft").
+- Shiny: glossy plastic-toy finish on characters and props (satin on thin limbs); soft, wide-sun shadows.
+- Applied centrally by `kit.stylize()` (saturation boost, gloss, clear coat) + AgX "Punchy" view.
 - One clear focal object or action in the center of each shot.
 
 ## Text

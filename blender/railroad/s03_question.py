@@ -21,8 +21,9 @@ from motion import ramp, smooth, swing_hands, walk, yaw_of
 from stickman import Stickman
 
 BOSS_POS = Vector((0.45, 1.3, 0))
-TOM_START = Vector((-0.55, -0.05, 0))
-TOM_STOP = Vector((-0.05, 0.62, 0))
+TOM_START = Vector((-0.8, 0.15, 0))
+TOM_STOP = Vector((-0.5, 0.95, 0))
+CHEAT = 52.0   # turn faces toward camera
 
 
 def _yaw_to(a, b):
@@ -74,7 +75,7 @@ def build_A(samples):
         if wu >= 1.0:
             w['bob'] = 0.0
         yaw_walk = yaw_of(walk_dir)
-        yaw_face = _yaw_to(TOM_STOP, BOSS_POS)
+        yaw_face = _yaw_to(TOM_STOP, BOSS_POS) - CHEAT
         yaw = yaw_walk + (yaw_face - yaw_walk) * ramp(t, 1.2, 1.7)
         P0 = {'pos': (w['pos'].x, w['pos'].y), 'yaw': yaw, 'lean': 5, 'pel_off': (0, 0, w['bob']),
               'feet': w['feet']}
@@ -97,7 +98,7 @@ def build_A(samples):
                   'brows': {'tilt': 10 + 6 * ramp(t, 1.6, 2.0), 'raise': 0.03 + 0.04 * ramp(t, 1.6, 2.0)}})
         R = tom.pose(P)
         # Boss: arms crossed, listening, slight nod / skeptical brow
-        by = _yaw_to(BOSS_POS, R['pel'])
+        by = _yaw_to(BOSS_POS, R['pel']) + 20.0
         boss_cross_arms(boss, {'pos': (BOSS_POS.x, BOSS_POS.y), 'yaw': by, 'lean': -4,
                                'head': (0, -4 + 3 * math.sin(t * 1.5), 6 * ramp(t, 2.2, 2.8)),
                                'gaze': (0, -0.03),
@@ -112,6 +113,7 @@ def build_A(samples):
         kit.aim_camera(cam, Vector((mid.x - 0.05, mid.y - 0.1, 0.98)), 7.1 - 0.4 * e, 25.0, -6 + 6 * e)
         focus.location = R['head'] - Vector((0, 0, 0.2))
         common.key_cam(cam, focus, f)
+    common.finish()
     return sc
 
 
@@ -124,7 +126,7 @@ def build_B(samples):
     shovel.location = Vector((-1.15, 0.2, -0.12))
     shovel.rotation_quaternion = Quaternion((1, 0, 0), math.radians(8)) @ Quaternion((0, 0, 1), math.radians(20))
     cam, focus = common.camera()
-    face_tom = _yaw_to(BOSS_POS, TOM_STOP)
+    face_tom = _yaw_to(BOSS_POS, TOM_STOP) + 20.0
     away = RY.TRACK_DIR.copy()
     yaw_away = yaw_of(away)
     for f in range(1, N + 1):
@@ -162,7 +164,7 @@ def build_B(samples):
                   'brows': {'tilt': 14 * laugh - 8 * wait, 'raise': 0.07 * laugh}})
         boss.pose(P)
         # ---- Tom: puzzled, scratches his hat, watches the Boss leave
-        P0 = {'pos': (TOM_STOP.x, TOM_STOP.y), 'yaw': _yaw_to(TOM_STOP, BOSS_POS) + 10 * turn, 'lean': 3,
+        P0 = {'pos': (TOM_STOP.x, TOM_STOP.y), 'yaw': _yaw_to(TOM_STOP, BOSS_POS) - CHEAT + 10 * turn, 'lean': 3,
               'feet': {'L': TOM_STOP + Vector((0.1, -0.06, 0)), 'R': TOM_STOP + Vector((-0.1, 0.06, 0))}}
         tb = tom.pose(P0)
         scratch = ramp(t, 0.9, 1.3)
@@ -183,6 +185,7 @@ def build_B(samples):
         kit.aim_camera(cam, Vector((mid.x, mid.y - 0.05, 0.98)), 6.7 - 0.25 * e, 25.0, 2 * e)
         focus.location = TOM_STOP.lerp(BOSS_POS, 0.5) + Vector((0, 0, 1.6))
         common.key_cam(cam, focus, f)
+    common.finish()
     return sc
 
 
@@ -226,6 +229,7 @@ def build_C(samples):
         kit.aim_camera(cam, Vector((-0.1, 0.6, 1.0)), 8.4 - 0.7 * e, 25.0, -8 + 6 * e)
         focus.location = pos + Vector((0, 0, 1.6))
         common.key_cam(cam, focus, f)
+    common.finish()
     return sc
 
 

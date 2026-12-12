@@ -121,6 +121,7 @@ def build_A(samples):
         kit.aim_camera(cam, aim, 5.9 - 0.45 * e, 25.0, 6.0 - 4.0 * e)
         focus.location = R['head'] + base['f'] * 0.15 - base['u'] * 0.15
         common.key_cam(cam, focus, f)
+    common.finish()
     return sc
 
 
@@ -137,6 +138,7 @@ def build_B(samples):
         kit.aim_camera(cam, aim, 5.4, 25.0, track_yaw + 14.0)
         focus.location = aim
         common.key_cam(cam, focus, f)
+    common.finish()
     return sc
 
 
@@ -163,6 +165,7 @@ def build_C(samples):
         focus.location = heroes[0].location
         common.key_cam(cam, focus, f)
     cam.data.clip_start = 0.02
+    common.finish()
     return sc
 
 

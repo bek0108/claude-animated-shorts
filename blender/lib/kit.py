@@ -388,7 +388,7 @@ def setup_render(scene, w=1080, h=1920, fps=30, samples=48):
     e.use_raytracing = False
     try:
         scene.view_settings.view_transform = 'AgX'
-        scene.view_settings.look = 'AgX - Base Contrast'
+        scene.view_settings.look = 'AgX - Punchy'
     except Exception:
         try:
             scene.view_settings.view_transform = 'AgX'
@@ -473,3 +473,60 @@ def look_quat(fwd, up=(0, 0, 1)):
     xax = yax.cross(zax).normalized()
     M = Matrix((xax, yax, zax)).transposed()
     return M.to_quaternion()
+
+
+# ---------------------------------------------------------------- look: colourful, glossy, soft
+LOOK = {'sat': 1.45, 'val': 1.0, 'gloss': 0.55, 'coat': 0.4}
+MATTE_PREFIXES = ('ground', 'hill', 'rock_base', 'grass_blade', 'leaf', 'bark', 'tie_wood', 'rail_rust')
+SATIN_SUFFIXES = ('_limb', '_boot', '_brow', '_mustache', '_shirt')
+
+
+def boost(rgba, sat=None, val=None):
+    """Saturate a linear RGBA colour (in HSV), keeping greys grey."""
+    import colorsys
+    sat = LOOK['sat'] if sat is None else sat
+    val = LOOK['val'] if val is None else val
+    r, g, b = [max(0.0, c) ** (1 / 2.2) for c in rgba[:3]]   # work in display-ish space
+    h, s, v = colorsys.rgb_to_hsv(r, g, b)
+    s = min(1.0, s * sat)
+    v = min(1.0, v * val)
+    r, g, b = colorsys.hsv_to_rgb(h, s, v)
+    return (r ** 2.2, g ** 2.2, b ** 2.2, rgba[3] if len(rgba) > 3 else 1.0)
+
+
+def stylize():
+    """Apply the series look to every material + the world (run once, after building)."""
+    for m in bpy.data.materials:
+        if m.get('_styled') or not m.node_tree:
+            continue
+        m['_styled'] = True
+        matte = m.name.startswith(MATTE_PREFIXES)
+        for n in m.node_tree.nodes:
+            if n.type == 'BSDF_PRINCIPLED':
+                bc = n.inputs['Base Color']
+                if not bc.is_linked:
+                    bc.default_value = boost(bc.default_value)
+                if m.name.endswith(SATIN_SUFFIXES):
+                    n.inputs['Roughness'].default_value = 0.72
+                    if 'Specular IOR Level' in n.inputs:
+                        n.inputs['Specular IOR Level'].default_value = 0.18
+                elif not matte:
+                    r = n.inputs['Roughness']
+                    r.default_value = max(0.14, r.default_value * LOOK['gloss'])
+                    if 'Coat Weight' in n.inputs:
+                        n.inputs['Coat Weight'].default_value = max(n.inputs['Coat Weight'].default_value,
+                                                                    LOOK['coat'])
+                        n.inputs['Coat Roughness'].default_value = 0.08
+                else:
+                    r = n.inputs['Roughness']
+                    r.default_value = max(0.55, r.default_value * 0.85)
+            elif n.type == 'VALTORGB' and not m.get('_season'):
+                for e in n.color_ramp.elements:
+                    e.color = boost(e.color)
+        m.diffuse_color = boost(m.diffuse_color)
+    w = bpy.context.scene.world
+    if w and w.node_tree:
+        for n in w.node_tree.nodes:
+            if n.type == 'VALTORGB':
+                for e in n.color_ramp.elements:
+                    e.color = boost(e.color, sat=1.25)
