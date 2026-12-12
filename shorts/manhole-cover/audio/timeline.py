@@ -37,17 +37,13 @@ def hh(i, s=0):
     return v - math.floor(v)
 
 
-# cut times (seconds) mirroring story.ts CUT_T; S[k] = the span of picture shot k (1..25)
-CUT_T = [0, wt(1, "put"), La(2), wt(2, "every"), wt(2, "and"), La(3), wt(3, "every"), wt(3, "like"), La(4), wt(4, "the", 1), wt(4, "wait"),
-         La(5), wt(5, "the", 0), La(6), wt(6, "but"), wt(6, "because"), La(7), wt(7, "water"), wt(7, "no", 0), La(8), wt(8, "concrete"),
-         wt(8, "sharp"), La(9), wt(9, "a", 0), La(10)]
+# cut times (seconds) mirroring story.ts CUT_T; S[k] = the span of picture shot k (1..21)
+CUT_T = [0, wt(1, "tom"), La(2), wt(2, "tom", 0), wt(2, "square"), wt(2, "the", 0), wt(2, "try"), La(3), wt(3, "he"), La(4), wt(4, "and", 0),
+         wt(4, "a", 1), wt(4, "turned", 1), La(5), wt(5, "hey"), La(6), wt(6, "turn"), wt(6, "and", 1), wt(6, "so"), La(7), wt(7, "tom")]
 _B = [0] + [max(0, F(t, 3)) / FPS for t in CUT_T[1:]] + [DUR]
 S = {i + 1: (_B[i], _B[i + 1]) for i in range(len(CUT_T))}
 T0 = {k: v[0] for k, v in S.items()}
-FLASHES = [T0[17] + 0.35, T0[17] + 1.1, T0[19] + 0.7]
-SMASH_T = wt(3, "smashed") + 0.05
-FORTY_T = wt(5, "forty")
-HANDOFF_T = wt(9, "hands") + 0.15
+LAND_T = T0[14] + 0.55
 
 
 def speech_spans(merge=0.3):

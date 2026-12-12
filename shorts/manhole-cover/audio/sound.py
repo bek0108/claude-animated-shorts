@@ -1,8 +1,7 @@
-"""Original score + synthesized sound effects for "Put Rocks on the Tracks" (railroad ballast). Writes
+"""Original score + synthesized sound effects for "Try Turning It" (why manhole covers are round). Writes
 audio/stem_music_raw.wav and audio/stem_sfx_raw.wav (48 kHz stereo, exact video length). All synthesis is our own
-(dsp / instruments / sfx_gen): an original shuffling work song (plucked bass, brushes, a fife tune), a sly mystery line
-for the strange rocks, a hot drone for July, drums for the storm and the train, comic flops and a win for the payoff,
-and the work song again to carry the loop."""
+(dsp / instruments / sfx_gen): the series' shuffling work song, an uneasy descent into the shaft, a slow-motion fall into
+a long echoing clang, a comic stab for "HEY!", a bright resolve for the circle, the round cover wobbling and rolling."""
 import os, sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -162,47 +161,40 @@ def song(m, t0, t1, beat=0.3, vel=0.6, tune=True, start_bar=0, g=1.0):
 def music():
     m = Track()
     S = T.S
-    # 1-3: the work song, bright and jaunty; 4: the time-lapse doubles it
-    song(m, 0.0, S[4][0], 0.3, 0.6)
-    song(m, S[4][0], S[5][0], 0.15, 0.55, tune=True, start_bar=2)
-    # 5-8: the riddle: the song drops out; a sly plucked mystery line over a soft pad; a hit on the smash
-    pad(m, S[5][0], S[9][0], ["E2", "B2", "E3", "G3"], 0.32, 0.45, 900)
-    arp(m, S[5][0] + 0.1, S[9][0] - 0.1, ["E4", "G4", "B4", "A#4", "A4", "G4", "F#4", "G4"], 0.24, "pluck", 0.45, 0.38, 0.1)
-    gliss(m, S[6][0], ["E5", "G5", "B5"], 0.07, "glock", 0.45, 0.35)
-    stab(m, T.SMASH_T, ["E2", "B2", "E3", "G3"], 1.0, 0.5, "stab", 0.9)
-    m.add(I.cymbal(0.6, R, 1.6), T.SMASH_T, 0.3)
-    # 9-11: the question and the laugh (a trombone-ish "wah-wah"), then a rising time-lapse run into summer
-    song(m, S[9][0], S[10][0], 0.3, 0.45, tune=False, start_bar=4)
-    for k, q in enumerate(["G3", "F#3", "F3", "E3"]): m.add(I.brass(m2f(nm(q)), 0.28 if k < 3 else 0.7, 0.7, R, "horn", fall=-4 if k == 3 else 0), S[10][0] + 0.15 + k * 0.3, 0.55)
-    pad(m, S[11][0], S[12][0], ["G2", "D3", "G3", "B3"], 0.35, 0.45, 1300)
-    gliss(m, S[11][0] + 0.2, ["G4", "A4", "B4", "D5", "E5", "G5", "A5", "B5", "D6", "E6", "G6"], 0.1, "glock", 0.5, 0.4)
-    # 12-15: July: a hot, shimmering drone, a slow tick, the tension climbing as the rails push and the train comes
-    pad(m, S[12][0], S[16][0], ["A1", "E2", "A2", "C3"], 0.45, 0.55, 600)
-    pad(m, S[12][0], S[14][0], ["E5", "A5"], 0.18, 0.25, 4000)
-    for tm in np.arange(S[12][0] + 0.2, S[14][0], 0.6): m.add(I.timpani(m2f(nm("A1")), 0.5, R, 0.8), tm, 0.35)
-    stab(m, T.FORTY_T, ["A2", "E3", "A3", "C4"], 1.0, 0.6, "horn", 0.8)
-    for tm in np.arange(S[14][0], S[16][0], 0.3): m.add(I.timpani(m2f(nm("A1")), 0.7, R, 0.6), tm, 0.45)
-    for tm in np.arange(S[14][0], S[16][0], 0.15): m.add(I.snare(0.25, R, 0.1, tune=1.4, snappy=0.4), tm, 0.18, 0.2)
-    # 16: the cutaway: the stones lock: a bright clockwork glock line, a chord landing as they hold
-    pad(m, S[16][0], S[17][0], ["G2", "D3", "G3", "B3", "D4"], 0.4, 0.5, 1400)
-    arp(m, S[16][0] + 0.3, S[17][0] - 0.2, ["G5", "D5", "B4", "D5", "A5", "D5", "B5", "D5"], 0.15, "glock", 0.45, 0.32, -0.15)
-    stab(m, S[16][0] + 2.4, ["G2", "D3", "G3", "B3", "D4"], 0.9, 0.9, "horn", 0.8)
-    # 17-19: the storm and the train: drums and low brass, then the relief chord as it passes
-    pad(m, S[17][0], S[19][0] + 1.2, ["C2", "G2", "C3", "Eb3"], 0.48, 0.6, 600)
-    drums(m, S[17][0], S[19][0] + 1.2, 0.3, 0.9, 0.65, "C2")
-    for tm in [S[17][0], S[18][0], S[19][0]]: stab(m, tm, ["C2", "G2", "C3", "Eb3"], 1.0, 0.8, "horn", 0.85)
-    stab(m, S[19][0] + 1.25, ["C3", "G3", "C4", "E4", "G4"], 0.9, 1.0, "horn", 0.9)
-    # 20-22: the payoff: two comic flops, then the win
-    for k, q in enumerate(["E3", "D#3", "D3"]): m.add(I.brass(m2f(nm(q)), 0.25 if k < 2 else 0.6, 0.65, R, "horn", fall=-5 if k == 2 else 0), S[20][0] + 0.9 + k * 0.22, 0.55)
-    stab(m, S[21][0] + 0.32, ["C2", "F#2", "C3"], 1.0, 0.4, "stab", 0.9)
-    for k, q in enumerate(["C3", "B2", "A#2"]): m.add(I.brass(m2f(nm(q)), 0.25 if k < 2 else 0.6, 0.6, R, "horn", fall=-5 if k == 2 else 0), S[21][0] + 0.95 + k * 0.22, 0.5)
-    pad(m, S[22][0], S[23][0], ["G2", "D3", "G3", "B3"], 0.42, 0.55, 1500)
-    for k, q in enumerate(["G3", "B3", "D4", "G4"]): stab(m, S[22][0] + 0.15 + k * 0.16, [q], 0.85, 0.25 if k < 3 else 1.0, "horn", 0.7)
-    stab(m, S[22][0] + 0.8, ["G2", "D3", "G3", "B3", "D4"], 1.0, 1.0, "horn", 0.9)
-    m.add(I.cymbal(0.7, R, 2.2), S[22][0] + 0.8, 0.4)
-    song(m, S[22][0] + 1.8, S[23][0], 0.3, 0.45, tune=False)
-    # 23-25: years later: the work song again, warm; it runs on into the loop's opening bars
-    song(m, S[23][0], T.DUR, 0.3, 0.55, start_bar=0)
+    # 1-5: the work song, jaunty; a bright gliss on the idea; sparkle notes in the workshop
+    song(m, 0.0, S[6][0], 0.3, 0.6)
+    gliss(m, S[4][0] + 0.2, ["G5", "B5", "D6", "G6"], 0.06, "glock", 0.5, 0.42)
+    arp(m, S[5][0], S[6][0], ["D6", "B5", "G5", "B5"], 0.2, "glock", 0.35, 0.22, 0.2)
+    # 6-7: the song stops; one low, knowing horn under "Try turning it."
+    pad(m, S[6][0], S[8][0], ["G2", "D3", "G3"], 0.3, 0.42, 900)
+    m.add(I.brass(m2f(nm("D3")), 0.9, 0.6, R, "horn", fall=-2), S[7][0] + 0.05, 0.55)
+    # 8: Tom laughs it off: the song, lighter
+    song(m, S[8][0], S[9][0], 0.3, 0.45, tune=False, start_bar=2)
+    # 9: down the shaft: a low, dripping, uneasy pad
+    pad(m, S[9][0], S[10][0], ["E2", "B2", "E3", "F3"], 0.4, 0.55, 600)
+    arp(m, S[9][0] + 0.3, S[10][0], ["E4", "F4", "E4", "B3"], 0.42, "pluck", 0.35, 0.3, -0.2)
+    # 10-11: turning it: tension, a tick and a rising snare roll
+    pad(m, S[10][0], S[12][0], ["E2", "A#2", "E3", "G3"], 0.45, 0.55, 700)
+    for tm in np.arange(S[10][0], S[11][0], 0.3): m.add(I.snare(0.25, R, 0.1, tune=1.5, snappy=0.3), tm, 0.2, 0.2)
+    for k in range(20): m.add(I.snare(0.25 + 0.03 * k, R, 0.1), S[11][0] + k * 0.09, 0.28, 0.1)
+    stab(m, S[11][0] + 1.0, ["E2", "A#2", "E3"], 1.0, 0.4, "stab", 0.9)
+    # 12: the diagram: a clockwork glock line
+    pad(m, S[12][0], S[13][0], ["A2", "E3", "A3", "C#4"], 0.36, 0.45, 1400)
+    arp(m, S[12][0] + 0.2, S[13][0], ["A4", "E5", "C#5", "E5"], 0.15, "box", 0.45, 0.32)
+    # 13: the slow fall: a swelling drone, a reversed cymbal rising into the clang
+    pad(m, S[13][0], T.LAND_T, ["E1", "B1", "E2", "G2"], 0.5, 0.6, 500)
+    m.add(I.cymbal(0.6, R, 3.2)[::-1] if False else I.cymbal(0.4, R, 1.0), S[13][0] + 0.1, 0.2)
+    # 14-15: the clang lands (a big hit), "HEY!": a comic stab
+    stab(m, T.LAND_T, ["E2", "E3", "B3"], 1.0, 0.6, "stab", 1.0)
+    stab(m, S[15][0] + 0.1, ["C3", "F#3", "C4"], 1.0, 0.3, "stab", 0.9)
+    # 16: the circle: a bright, resolved chord and a glock arp
+    pad(m, S[16][0], S[17][0], ["G2", "D3", "G3", "B3", "D4"], 0.42, 0.55, 1600)
+    arp(m, S[16][0] + 0.2, S[17][0], ["G4", "B4", "D5", "G5", "D5", "B4"], 0.14, "glock", 0.45, 0.32, 0.1)
+    stab(m, S[16][0] + 0.05, ["G3", "D4", "G4", "B4"], 0.9, 0.9, "horn", 0.8)
+    # 17-19: the song returns, bouncy, as the boss spins and rolls the round cover; a ding as it seats
+    song(m, S[17][0], S[20][0], 0.28, 0.55, start_bar=4)
+    # 20-21: years later: the song, warm, on into the loop
+    song(m, S[20][0], T.DUR, 0.3, 0.55, start_bar=0)
     return m.b
 
 
@@ -582,67 +574,74 @@ def breath(r, g=1.0, d=0.9):
     return bp(r.standard_normal(len(t)), 300, 2500, 1) * np.sin(np.pi * t / d) ** 2 * 0.5 * g
 
 
+def clang(r, g=1.0, d=4.0):
+    """a heavy steel plate hitting stone in a brick tunnel: a hard strike, ringing metal modes, a long echo"""
+    t = tt(d); n = len(t)
+    strike = bp(r.standard_normal(n), 800, 9000, 1) * np.exp(-t / 0.01) * 2.2
+    ring = modal(d, [(310, 1.0, 1.4), (523, 0.7, 1.1), (877, 0.5, 0.9), (1340, 0.35, 0.7), (2120, 0.25, 0.5)], r)
+    y = strike + ring * 1.4 + lp(r.standard_normal(n), 300) * np.exp(-t / 0.08) * 0.8
+    out = y.copy()
+    for k, (dl, a) in enumerate([(0.11, 0.55), (0.23, 0.4), (0.37, 0.3), (0.55, 0.22), (0.8, 0.15)]):
+        i = ns(dl); out[i:] += lp(y[:n - i], 3000 - k * 400) * a
+    return out * g
+
+
+def wobble(dur, r, g=1.0):
+    """a round iron cover spinning on its rim and settling: a rattle whose rate rises as it wobbles down"""
+    out = np.zeros(ns(dur)); t = 0.0; k = 0
+    while t < dur:
+        rate = 6 + 22 * (t / dur) ** 2
+        c = G.clink(r, r.uniform(500, 900), 0.06, 0.8) * (0.5 + 0.5 * (t / dur)); a = ns(t); out[a:a + len(c)] += c[:len(out) - a]
+        t += 1.0 / rate; k += 1
+    return out * g
+
+
+def roll(dur, r, g=1.0):
+    n = ns(dur)
+    return (lp(colored(n, r, 1.6), 400, 2) * 0.8 + bp(r.standard_normal(n), 600, 3000, 1) * 0.2 * (0.6 + 0.4 * smooth_noise(n, r, 10))) * g
+
+
+def drip(r):
+    d = 0.4; t = tt(d)
+    return np.sin(phase(900 * (1 + 1.5 * np.exp(-t / 0.02)))) * np.exp(-t / 0.05) * 0.5
+
+
 def sfx():
     s = Track()
     r = R
     S = T.S
-    birds = lambda a, b, g=0.15: s.add(G.bird_chirps(b - a, r, 0.5), a, g, 0.3)
-    breeze = lambda a, b, g=0.2: s.add(G.breeze(b - a, r, 0.8, 0.25, 1000), a, g)
-    # 1-11: spring by the line: birds, a breeze
-    birds(0.0, S[12][0]); breeze(0.0, S[12][0])
-    # 2-4: the shovel: bite, throw, stones landing
-    for (a, b, P) in [(S[2][0], S[3][0], 1.05), (S[3][0], S[4][0], 1.05), (S[4][0], S[5][0], 0.36)]:
-        for k in range(int((b - a) / P) + 1):
-            tm = a + k * P
-            if tm < b: s.add(crunch(r), tm + 0.05, 0.35 if a != S[3][0] else 0.12, -0.2)
-            if tm + P * 0.75 < b: s.add(clatter(r), tm + P * 0.75, 0.3 if a != S[3][0] else 0.1, 0.2)
-    s.add(G.whoosh(1.0, r, peak=0.4, f_lo=500, f_hi=3000), S[4][0], 0.25)
-    # 5-8: picking up the rock, turning it (little scrapes); the smash
-    s.add(crunch(r, 0.8, 0.2), S[5][0] + 0.55, 0.3)
-    for tm in [S[6][0] + 0.3, S[6][0] + 0.95, S[6][0] + 1.5]: s.add(scrape(0.18, r), tm, 0.12, 0.1)
-    s.add(G.whoosh(2.4, r, peak=0.5, f_lo=200, f_hi=1200), S[7][0], 0.2)
-    s.add(shatter(r, 0.9), T.SMASH_T, 0.4); s.add(thud(r), T.SMASH_T, 0.5)
-    # 9-11: the boss's laugh is in the voice; footsteps on gravel as he walks off; the time-lapse whoosh
-    for k in range(5): s.add(crunch(r, 0.5, 0.15), S[11][0] + 0.25 + k * 0.38, 0.18, -0.2)
-    s.add(G.whoosh(1.6, r, peak=0.6, f_lo=300, f_hi=4000), S[11][0] + 0.2, 0.35)
-    # 12-15: summer heat: cicadas, a hot breeze; the rails creak and ping as they push; the far horn
-    s.add(cicadas(S[17][0] - S[12][0], r, 1.0), S[12][0], 0.12)
-    s.add(G.breeze(S[17][0] - S[12][0], r, 0.5, 0.15, 1400), S[12][0], 0.12)
-    s.add(metal_groan(S[14][0] - S[13][0], r, 45, 70, 0.8), S[13][0], 0.3)
-    for tm in [S[13][0] + 1.2, S[13][0] + 2.6, S[13][0] + 3.7, S[15][0] + 0.4]: s.add(ding(r, 1700) * 0.4, tm, 0.15, 0.2)
-    s.add(horn(1.4, r, 1.0, far=True), S[14][0] + 0.15, 0.35)
-    s.add(rumble(S[16][0] - S[14][0], r, 0.5), S[14][0], 0.25)
-    s.add(metal_groan(S[16][0] - S[15][0], r, 50, 80, 0.8), S[15][0], 0.3)
-    # 16: the cutaway: a low shove, stones clicking as they grip
-    s.add(thud(r), S[16][0] + 0.25, 0.35)
-    for k in range(18): s.add(click(r), S[16][0] + 0.5 + k * 0.14 + r.uniform(0, 0.05), 0.12, r.uniform(-0.4, 0.4))
-    # 17-19: the storm: rain, thunder; water running down through the gaps; the train thunders past, horn up close
-    s.add(rain(S[20][0] - S[17][0], r, 1.0), S[17][0], 0.24)
-    for i, ft in enumerate(T.FLASHES): s.add(thunder(r, i != 1), ft + 0.08, 0.38, r.uniform(-0.4, 0.4))
-    s.add(trickle(S[19][0] - S[18][0], r), S[18][0] + 0.2, 0.4)
-    s.add(train_pass(S[20][0] - S[19][0] + 0.4, r), S[19][0] - 0.2, 0.42)
-    s.add(horn(1.0, r, 1.0), S[19][0] + 0.05, 0.45)
-    s.add(breath(r), S[19][0] + 1.3, 0.3, -0.3)
-    # 20-22: pebbles rolling off, the tie scraping; the slab cracking; the sharp bed's solid thunk, water draining through
-    s.add(scrape(0.9, r), S[20][0] + 0.25, 0.25)
-    for k in range(10): s.add(G.clink(r, r.uniform(900, 1800), 0.08, 0.7) * 0.5, S[20][0] + 0.35 + k * 0.08, 0.2, 0.2)
-    s.add(wood_crack_like(r), S[21][0] + 0.32, 0.6)
-    s.add(thud(r), S[22][0] + 0.15, 0.5); s.add(trickle(1.2, r, 0.7), T.wt(8, "drain"), 0.3)
-    s.add(G.whoosh(1.2, r, peak=0.3, f_lo=120, f_hi=600), T.wt(8, "spread") - 0.1, 0.3)
-    # 23-25: years later: birds, breeze; the kid's steps on the gravel; the shovel handed over
-    birds(S[23][0], T.DUR + 2); breeze(S[23][0], T.DUR + 2)
-    for k in range(5): s.add(crunch(r, 0.45, 0.15), S[24][0] + 0.1 + k * 0.32, 0.18, -0.3)
-    s.add(clank(r), T.HANDOFF_T, 0.3)
+    street = lambda a, b, g=0.2: (s.add(city(b - a, r), a, g), s.add(G.bird_chirps(b - a, r, 0.4), a, 0.1, 0.3))
+    # 1-4, 6-8: the street; a shimmer on the shiny cover; the broken pieces clank; a ding for the idea
+    street(0.0, S[5][0]); street(S[6][0], S[9][0])
+    s.add(shimmer(r), 0.4, 0.3); s.add(shimmer(r), S[2][0] + 0.3, 0.25)
+    for k in range(3): s.add(clank(r), S[3][0] + 0.4 + k * 0.5, 0.35, -0.2 + 0.2 * k)
+    s.add(ding(r, 2637), S[4][0] + 0.25, 0.3)
+    # 5: the workshop: a hum, clinks of plates
+    s.add(lp(colored(ns(S[6][0] - S[5][0]), r, 1.5), 300, 2), S[5][0], 0.15)
+    for k in range(6): s.add(G.clink(r, r.uniform(1800, 2600), 0.15, 1.0) * 0.5, S[5][0] + 0.3 + k * 0.7, 0.2, r.uniform(-0.5, 0.5))
+    # 8: lifting the plate: a scrape
+    s.add(scrape(0.8, r), S[8][0] + 1.2, 0.3)
+    # 9: down the shaft: drips echoing, water trickling far below
+    for k in range(6): s.add(drip(r), S[9][0] + 0.4 + k * 0.62, 0.25, r.uniform(-0.4, 0.4))
+    s.add(trickle(S[10][0] - S[9][0], r, 0.6), S[9][0], 0.2)
+    # 10-11: turning: steel grinding on steel; the corner slipping
+    s.add(scrape(1.4, r), S[10][0] + 0.2, 0.35); s.add(scrape(0.9, r), S[11][0] + 0.3, 0.45)
+    s.add(G.whoosh(0.6, r, peak=0.3, f_lo=300, f_hi=1500), S[11][0] + 0.9, 0.3)
+    # 13: the fall: a slow whoosh, the plate ticking off the ladder rungs
+    s.add(G.whoosh(S[14][0] - S[13][0] + 0.5, r, peak=0.6, f_lo=150, f_hi=900, width=1.0, tail=0.3), S[13][0], 0.4)
+    for k in range(4): s.add(G.clink(r, r.uniform(1200, 1800), 0.2, 1.0) * 0.6, S[13][0] + 0.6 + k * 0.7, 0.25, 0.3)
+    # 14-15: the tunnel: water, the CLANG with its echo, a gasp
+    s.add(trickle(S[16][0] - S[14][0], r, 0.8), S[14][0], 0.25)
+    s.add(clang(r), T.LAND_T, 0.75)
+    s.add(G.oof(r, "oof") * 0.5, T.LAND_T + 0.15, 0.25, 0.3)
+    # 17-19: the round cover wobbling on its rim; rolling down the road; the thunk as it seats, a ding
+    street(S[17][0], S[20][0], 0.15)
+    s.add(wobble(S[18][0] - S[17][0], r), S[17][0] + 0.1, 0.35)
+    s.add(roll(S[19][0] - S[18][0] + 1.0, r), S[18][0], 0.4)
+    s.add(thud(r), S[19][0] + 1.45, 0.5); s.add(clank(r), S[19][0] + 1.5, 0.35); s.add(ding(r, 2093), S[19][0] + 1.7, 0.2)
+    # 20-21: the street again
+    street(S[20][0], T.DUR + 2)
     return s.b
-
-
-def wood_crack_like(r):
-    """concrete cracking: a sharp snap, a gritty split and a few falling bits"""
-    d = 1.2; t = tt(d); n = len(t)
-    y = bp(r.standard_normal(n), 500, 9000, 1) * np.exp(-t / 0.02) * 1.8
-    y += lp(r.standard_normal(n), 700) * np.exp(-t / 0.12) * 0.8
-    y += G.bubbles(d, r, 60, 1200, 5000, (0.002, 0.008), rise=(0, 1)) * np.exp(-t / 0.4) * 0.6
-    return y
 
 
 if __name__ == "__main__":
