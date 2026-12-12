@@ -259,7 +259,7 @@ def build_D(samples):
         tom.pose(P)
         tom.key(f)
         e = smooth(t / 2.0)
-        kit.aim_camera(cam, pos + Vector((0.2, 0.4, 1.0)), 5.8 - 0.4 * e, 25.0, 18 + 3 * e)
+        kit.aim_camera(cam, pos + Vector((0.2, 0.4, 1.0)), 6.9 - 0.4 * e, 25.0, 18 + 3 * e)
         focus.location = pos + Vector((0, 0, 1.5))
         common.key_cam(cam, focus, f)
     common.finish()
