@@ -41,7 +41,7 @@ export { LINES };
 // ---------------- places ----------------
 /** the gallery: a long hall along x (x -30..30), walls at z = +-GAL_Z, the glass vault above; the Mona Lisa on the
  *  north wall (z = -GAL_Z) at ML_X, its centre ML_Y up; the workers' side door just west of it */
-export const GAL_Z = 4.5, GAL_H = 7.2, ML_X = -10, ML_Y = 1.72, ML_Z = -GAL_Z + 0.07, SIDE_DOOR_X = -14.2;
+export const GAL_Z = 4.5, GAL_H = 7.2, ML_X = -10, ML_Y = 1.55, ML_Z = -GAL_Z + 0.07, SIDE_DOOR_X = -14.2;
 /** the painting: poplar panel 53 x 77 cm; its gilt frame and the glass case outside it */
 export const PAN_W = 0.53, PAN_H = 0.77, FR_W = 0.78, FR_H = 1.02, CASE_W = 0.86, CASE_H = 1.1, CASE_D = 0.12;
 export const STAIR: V3 = [2000, 0, 0];
@@ -53,7 +53,7 @@ export const MODERN: V3 = [12000, 0, 0];
 /** stairwell: the flight comes down from the west (top at x -3.6, 2.4 m up) to the floor at x -1.0; the locked door
  *  in the east wall (x +3.5), hinged on its south side (z +0.45), its knob at z -0.3 */
 export const DOOR_X = 3.5, KNOB: V3 = [STAIR[0] + DOOR_X - 0.06, 1.08, STAIR[2] - 0.3];
-export const V_DOOR: V3 = [STAIR[0] + 3.05, 0, STAIR[2] - 0.86];
+export const V_DOOR: V3 = [STAIR[0] + 3.1, 0, STAIR[2] - 0.7];
 /** Vincenzo's room: the trunk against the back wall, the door in the west wall */
 export const TRUNK: V3 = [APT[0] + 0.55, 0, APT[2] - 1.25];
 export const APT_DOOR: V3 = [APT[0] - 2.2, 0, APT[2] - 0.2];
@@ -123,7 +123,7 @@ export const GUARD: V3 = [WALK_X0 + 7.6, 0, 2.95];
 export type Pose = { pos: V3; yaw: number; tilt: number; roll: number; on: boolean };
 const onWall = (dz = 0): Pose => ({ pos: [ML_X, ML_Y, ML_Z + dz], yaw: 0, tilt: 0, roll: 0, on: true });
 /** Vincenzo at the wall (shots 8-9), in the stairwell (10-12) */
-export const V_WALL: V3 = [ML_X - 0.62, 0, ML_Z + 0.75];
+export const V_WALL: V3 = [ML_X - 0.48, 0, ML_Z + 0.5];
 export const V_STAIR: V3 = [STAIR[0] + 0.35, 0, STAIR[2] - 0.35];
 /** held in both hands at the chest, just in front of the card (toward the camera) */
 const held = (p: V3, toward: V3, y = 1.0, d = 0.16): Pose => {
@@ -135,17 +135,17 @@ export const paintAt = (id: number, t: number): Pose => {
   if (id >= 3 && id <= 8) return onWall();
   if (id === 9) {
     const u = t - T0(9), c = camAt(9, Math.round(t * FPS)).pos;
-    const h = held(V_WALL, c, 0.82, 0.2);
+    const h = held(V_WALL, c, 0.72, 0.2);
     const lift = smooth((u - 0.15) / 0.35), take = smooth((u - 0.5) / 0.7);
     const w = onWall(0.06 * lift); w.pos[1] += 0.06 * lift;
     return { ...h, pos: mix3(w.pos, h.pos, take), yaw: h.yaw * take };
   }
   if (id === 10) { const c = camAt(10, Math.round(t * FPS)).pos, u = smooth((t - T0(10) - 0.6) / 0.8); return held(V_STAIR, c, 0.82 + 0.13 * u, 0.18); }
   if (id === 11) {
-    const c = camAt(11, Math.round(t * FPS)).pos, u = smooth((t - T0(11) - 0.1) / 0.55), h = held(V_STAIR, c, 0.95, 0.18);
-    return { ...h, pos: [h.pos[0], 0.95 - 0.06 * u, h.pos[2]], on: u < 0.98 };
+    const c = camAt(11, Math.round(t * FPS)).pos, u = smooth((t - T0(11) - 0.1) / 0.55), h = held(V_STAIR, c, 0.85, 0.18);
+    return { ...h, pos: [h.pos[0], 0.85 - 0.08 * u, h.pos[2]], on: u < 0.98 };
   }
-  if (id === 22) return { pos: [TRUNK[0], 0.36, TRUNK[2] + 0.02], yaw: 0, tilt: -Math.PI / 2 + 0.06, roll: 0, on: true };
+  if (id === 22) return { pos: [TRUNK[0], 0.36, TRUNK[2] + 0.02], yaw: 0, tilt: -Math.PI / 2, roll: Math.PI / 2, on: true };
   if (id === 24 || id === 25 || id === 26) return { pos: [FLOR[0] + 0.05, 0.98 + 0.38, FLOR[2] - 0.62], yaw: 0, tilt: -0.22, roll: 0, on: true };
   if (id === 27) return { pos: [MODERN[0], 1.62, MODERN[2] - 3.9 + 0.08], yaw: 0, tilt: 0, roll: 0, on: true };
   return { ...onWall(), on: false };
@@ -179,7 +179,7 @@ export const frameAt = (id: number, t: number): Pose => {
 /** the stairwell door: closed and locked, swung open by the plumber in shot 15 (radians, + opens into the room) */
 export const doorAt = (id: number, t: number) => (id === 15 ? 1.45 * smooth((t - T0(15) - 1.35) / 0.5) : 0);
 /** the trunk lid in shot 22 (radians open) */
-export const lidOpen = (id: number, t: number) => (id === 22 ? 0.75 * smooth((t - T0(22) - 0.25) / 0.6) : 0);
+export const lidOpen = (id: number, t: number) => (id === 22 ? 1.45 * smooth((t - T0(22) - 0.25) / 0.6) : 0);
 /** Vincenzo's room door in shots 19-21 */
 export const aptDoorAt = (id: number, t: number) => {
   if (id === 19) return 1.3 * smooth((t - T0(19) - 1.3) / 0.4);
@@ -213,7 +213,7 @@ export const P5 = (): Path => { const a = T0(5); return [[a, ML_X - 3.4, -GAL_Z 
 /** 12: from the stair foot to the door */
 export const P12 = (): Path => { const a = T0(12); return [[a, V_STAIR[0], V_STAIR[2]], [a + 1.4, V_DOOR[0], V_DOOR[2]]]; };
 /** 15: the plumber off the bottom step to the door; Vincenzo out through it */
-export const P15plumber = (): Path => { const a = T0(15); return [[a, SX - 1.0, SZ - 0.6], [a + 1.0, SX + 2.9, SZ + 0.95]]; };
+export const P15plumber = (): Path => { const a = T0(15); return [[a, SX + 0.2, SZ + 1.0], [a + 1.0, SX + 2.75, SZ + 0.85]]; };
 export const P15vinc = (): Path => { const a = T0(15); return [[a, V_DOOR[0], V_DOOR[2]], [a + 1.85, V_DOOR[0], V_DOOR[2]], [a + 2.25, SX + 3.2, SZ + 0.0], [a + 3.0, SX + 4.4, SZ + 0.0]]; };
 /** the stair: y on the flight for x (top x -3.6 at 2.4 m, foot x -1.0) */
 export const stairY = (x: number) => clamp01((SX - 1.0 - x) / 2.6) * 2.4;
@@ -248,7 +248,7 @@ const ML: V3 = [ML_X, ML_Y, ML_Z];
 const CAMS: Record<number, (f: number) => Shot> = {
   1: (f) => track(walkW(1, T(f))),
   // 2: ahead of him at the east end, low on the south side: he tiptoes past the sleeping guard toward us
-  2: (f) => push(2, f, [WALK_X0 + 14.5, 1.35, -1.0], [WALK_X0 + 14.2, 1.33, -0.9], [WALK_X0 + 7.6, 1.0, 1.8], [WALK_X0 + 7.8, 1.0, 1.75], 40),
+  2: (f) => push(2, f, [WALK_X0 + 12.6, 1.3, -0.6], [WALK_X0 + 12.4, 1.28, -0.55], [WALK_X0 + 7.6, 1.0, 1.6], [WALK_X0 + 7.6, 1.0, 1.6], 48),
   // 3: at the case, a medium shot, Vincenzo screen left
   3: (f) => push(3, f, A(ML, [-0.3, -0.3, 3.4]), A(ML, [-0.35, -0.32, 3.1]), A(ML, [-0.38, -0.42, 0.4]), A(ML, [-0.38, -0.42, 0.4]), 40),
   // 4: closer on him (the thought bubble above, screen right)
@@ -262,7 +262,7 @@ const CAMS: Record<number, (f: number) => Shot> = {
   // 8: low and wide down the empty gallery toward the side door; he slips in and along the wall
   8: (f) => push(8, f, [ML_X + 2.6, 0.42, -GAL_Z + 5.2], [ML_X + 2.2, 0.45, -GAL_Z + 4.8], [ML_X - 2.8, 1.5, -GAL_Z + 0.4], [ML_X - 1.6, 1.45, -GAL_Z + 0.4], 46),
   // 9: low angle beside him at the wall as the painting comes down
-  9: (f) => push(9, f, A(ML, [1.3, -1.1, 2.7]), A(ML, [1.2, -1.05, 2.5]), A(ML, [-0.55, -0.1, 0.3]), A(ML, [-0.6, -0.45, 0.5]), 46),
+  9: (f) => push(9, f, A(ML, [1.2, -0.6, 2.6]), A(ML, [1.1, -0.6, 2.4]), A(ML, [-0.35, -0.2, 0.3]), A(ML, [-0.45, -0.5, 0.5]), 46),
   // 10-11: the stairwell
   10: (f) => push(10, f, [SX + 1.2, 1.35, SZ + 2.4], [SX + 1.15, 1.3, SZ + 2.15], [SX + 0.7, 0.95, SZ - 0.7], [SX + 0.75, 0.9, SZ - 0.75], 44),
   11: (f) => push(11, f, [SX + 0.55, 1.3, SZ + 1.5], [SX + 0.5, 1.3, SZ + 1.32], [SX + 0.35, 1.08, SZ - 0.35], [SX + 0.35, 1.05, SZ - 0.35], 42),
@@ -270,7 +270,7 @@ const CAMS: Record<number, (f: number) => Shot> = {
   // 13-14: at the door, looking east along the room
   13: (f) => push(13, f, [SX + 1.0, 1.45, SZ + 1.4], [SX + 1.25, 1.42, SZ + 1.2], [SX + 3.2, 1.08, SZ - 0.55], [SX + 3.25, 1.08, SZ - 0.55], 42),
   14: (f) => { const s = push(14, f, [SX + 1.9, 1.32, SZ + 0.9], [SX + 2.0, 1.3, SZ + 0.8], [SX + 3.3, 1.12, SZ - 0.55], [SX + 3.3, 1.1, SZ - 0.55], 42); const k = 0.004; s.pos = [s.pos[0] + k * Math.sin(T(f) * 23), s.pos[1] + k * Math.sin(T(f) * 31), s.pos[2]]; return s; },
-  15: (f) => push(15, f, [SX + 0.4, 1.65, SZ + 3.2], [SX + 0.6, 1.6, SZ + 3.0], [SX + 2.8, 1.1, SZ - 0.1], [SX + 3.0, 1.1, SZ - 0.1], 50),
+  15: (f) => push(15, f, [SX - 0.8, 1.55, SZ + 0.15], [SX - 0.6, 1.55, SZ + 0.12], [SX + 3.5, 1.1, SZ + 0.1], [SX + 3.5, 1.1, SZ + 0.1], 56),
   // 16: the newspapers
   16: (f) => push(16, f, A(NEWS, [0, 0, 9.5]), A(NEWS, [0, 0, 8.6]), NEWS, NEWS, 40),
   // 17: along the queue to the inspector's desk
@@ -281,8 +281,8 @@ const CAMS: Record<number, (f: number) => Shot> = {
   19: (f) => push(19, f, [APT[0] - 1.0, 1.5, APT[2] + 3.4], [APT[0] - 0.85, 1.48, APT[2] + 3.2], [APT[0] - 1.0, 1.1, APT[2] - 0.3], [APT[0] - 0.95, 1.1, APT[2] - 0.3], 58),
   // 20: on the three of them, then sinking down to the trunk behind his legs
   20: (f) => { const u = glide(clamp01((st(20, f) - 0.3) / (sd(20) - 0.4))); return { pos: [APT[0] - 0.55 + 0.6 * u, 1.55 - 0.85 * u, APT[2] + 3.2 - 0.9 * u], look: [APT[0] - 0.65 + 1.1 * u, 1.3 - 0.95 * u, APT[2] - 0.3 - 0.85 * u], fov: 56 - 12 * u }; },
-  21: (f) => push(21, f, [APT[0] + 0.2, 1.45, APT[2] + 3.0], [APT[0] + 0.25, 1.42, APT[2] + 2.85], [APT[0] + 0.3, 0.95, APT[2] - 0.6], [APT[0] + 0.35, 0.92, APT[2] - 0.6], 56),
-  22: (f) => push(22, f, A(TRUNK, [0.0, 1.6, 1.1]), A(TRUNK, [0.0, 1.5, 0.95]), A(TRUNK, [0, 0.25, -0.05]), A(TRUNK, [0, 0.25, -0.05]), 44),
+  21: (f) => push(21, f, [APT[0] + 0.5, 1.45, APT[2] + 3.0], [APT[0] + 0.55, 1.42, APT[2] + 2.85], [APT[0] + 0.75, 0.95, APT[2] - 0.6], [APT[0] + 0.8, 0.92, APT[2] - 0.6], 56),
+  22: (f) => push(22, f, A(TRUNK, [0.0, 1.95, 0.8]), A(TRUNK, [0.0, 1.85, 0.7]), A(TRUNK, [0, 0.3, -0.05]), A(TRUNK, [0, 0.3, -0.05]), 44),
   // 23: the wall calendar flipping, Vincenzo at his table glancing at the trunk
   23: (f) => push(23, f, [APT[0] + 0.2, 1.55, APT[2] + 2.5], [APT[0] + 0.1, 1.55, APT[2] + 2.2], [APT[0] - 0.5, 1.4, APT[2] - 1.0], [APT[0] - 0.5, 1.42, APT[2] - 1.0], 44),
   // 24-26: Florence
@@ -290,7 +290,7 @@ const CAMS: Record<number, (f: number) => Shot> = {
   25: (f) => push(25, f, [FLOR[0] + 1.45, 1.5, FLOR[2] + 1.6], [FLOR[0] + 1.4, 1.5, FLOR[2] + 1.45], [FLOR[0] + 0.85, 1.4, FLOR[2] - 1.0], [FLOR[0] + 0.85, 1.4, FLOR[2] - 1.0], 40),
   26: (f) => push(26, f, [FLOR[0] + 1.6, 1.65, FLOR[2] + 3.6], [FLOR[0] + 1.5, 1.65, FLOR[2] + 3.5], [FLOR[0] - 1.0, 1.15, FLOR[2] - 0.1], [FLOR[0] - 1.0, 1.15, FLOR[2] - 0.1], 56),
   // 27: behind the crowd, a slow push toward the painting
-  27: (f) => push(27, f, [MODERN[0] + 2.8, 1.75, MODERN[2] + 0.6], [MODERN[0] + 2.4, 1.7, MODERN[2] + 0.2], [MODERN[0] - 0.3, 1.45, MODERN[2] - 3.6], [MODERN[0] - 0.3, 1.5, MODERN[2] - 3.6], 40),
+  27: (f) => push(27, f, [MODERN[0] + 5.0, 3.0, MODERN[2] + 3.2], [MODERN[0] + 4.5, 2.85, MODERN[2] + 2.6], [MODERN[0] - 0.2, 1.2, MODERN[2] - 2.6], [MODERN[0] - 0.2, 1.25, MODERN[2] - 2.8], 44),
   28: (f) => track(walkW(28, T(f))),
 };
 export const camAt = (id0: number, f0: number): Cam => full(CAMS[id0](f0));

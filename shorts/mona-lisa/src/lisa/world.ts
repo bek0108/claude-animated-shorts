@@ -389,10 +389,13 @@ export class World {
       ob.add(new THREE.CapsuleGeometry(0.06, 0.16, 4, 10).rotateZ(Math.PI / 2).translate(tx + 0.15, 0.82, tz - 0.1), lam("bread", () => ({ color: "#c8904a" })));
       ob.add(boxGeo(V(tx - 0.2, 0.44, tz + 0.5), V(tx + 0.2, 0.48, tz + 0.9)), woodL); ob.add(boxGeo(V(tx - 0.2, 0.48, tz + 0.9), V(tx + 0.2, 0.95, tz + 0.94)), woodL);
       // the trunk: brown leather, brass corners and bands, the lid hinged at the back
-      const [kx, , kz] = TRUNK, kw = 0.95, kd = 0.52, kh = 0.42, leather = lam("trunk", () => ({ color: "#6a3e22" }));
-      ob.add(boxGeo(V(kx - kw / 2, 0, kz - kd / 2), V(kx + kw / 2, kh, kz + kd / 2)), leather);
+      const [kx, , kz] = TRUNK, kw = 0.95, kd = 0.64, kh = 0.42, leather = lam("trunk", () => ({ color: "#6a3e22" }));
+      const th = 0.03;
+      ob.add(boxGeo(V(kx - kw / 2, 0, kz - kd / 2), V(kx + kw / 2, 0.05, kz + kd / 2)), leather);
+      ob.add(boxGeo(V(kx - kw / 2, 0, kz + kd / 2 - th), V(kx + kw / 2, kh, kz + kd / 2)), leather); ob.add(boxGeo(V(kx - kw / 2, 0, kz - kd / 2), V(kx + kw / 2, kh, kz - kd / 2 + th)), leather);
+      ob.add(boxGeo(V(kx - kw / 2, 0, kz - kd / 2), V(kx - kw / 2 + th, kh, kz + kd / 2)), leather); ob.add(boxGeo(V(kx + kw / 2 - th, 0, kz - kd / 2), V(kx + kw / 2, kh, kz + kd / 2)), leather);
       for (const dx of [-0.3, 0.3]) ob.add(boxGeo(V(kx + dx - 0.03, 0, kz + kd / 2), V(kx + dx + 0.03, kh, kz + kd / 2 + 0.01)), brass);
-      ob.add(boxGeo(V(kx - kw / 2 + 0.02, 0.05, kz - kd / 2 + 0.02), V(kx + kw / 2 - 0.02, 0.3, kz + kd / 2 - 0.02)), lam("trunkIn", () => ({ color: "#3a2416" })));
+      ob.add(boxGeo(V(kx - kw / 2 + th, 0.05, kz - kd / 2 + th), V(kx + kw / 2 - th, 0.3, kz + kd / 2 - th)), lam("trunkIn", () => ({ color: "#8a3a2a" })));
       const lid = new THREE.Group(), lidM = new THREE.Mesh(boxGeo(V(-kw / 2, 0, 0), V(kw / 2, 0.1, kd)), leather); lid.add(lidM);
       for (const dx of [-0.3, 0.3]) lid.add(new THREE.Mesh(boxGeo(V(dx - 0.03, -0.005, kd), V(dx + 0.03, 0.105, kd + 0.01)), brass));
       lid.add(new THREE.Mesh(boxGeo(V(-0.05, -0.06, kd), V(0.05, 0.02, kd + 0.015)), brass));

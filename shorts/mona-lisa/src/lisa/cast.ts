@@ -190,7 +190,7 @@ const shot14 = (cam: CamInfo, t: number, out: Stage) => {
 const shot15 = (cam: CamInfo, t: number, out: Stage) => {
   const u = t - T0(15), [sx, , sz] = STAIR;
   if (u < 1.0) walker(out, cam, plumber, P15plumber(), t, () => ({ expr: "neutral" }));
-  else actor(out, cam, plumber, [sx + 2.9, 0, sz + 0.95], t, u < 1.35 ? { gesture: "shrug", expr: "neutral", look: -1 } : u < 1.85 ? { gesture: "point", gk: 0, expr: "smile", look: 1 } : { gesture: "point", gk: 0, expr: "smile", look: -1 });
+  else actor(out, cam, plumber, [sx + 2.75, 0, sz + 0.85], t, u < 1.35 ? { gesture: "shrug", expr: "neutral", look: -1 } : u < 1.85 ? { gesture: "point", gk: 0, expr: "smile", look: 1 } : { gesture: "point", gk: 0, expr: "smile", look: -1 }, u >= 1.35);
   if (u < 1.85) actor(out, cam, vincW(1), V_DOOR, t, { expr: u < 1.0 ? "shock" : "nervous", look: -1, gesture: u < 1.0 ? "pocket" : undefined, gk: q(u * 3, 8) });
   else walker(out, cam, vincW(1), P15vinc(), t, () => ({ expr: "nervous" }));
 };
@@ -216,7 +216,7 @@ const V_APT: V3 = [APT[0] + 0.2, 0, APT[2] - 0.4], COP_A: V3 = [APT[0] - 0.9, 0,
 const shot19 = (cam: CamInfo, t: number, out: Stage) => {
   const u = t - T0(19), knock = wt(5, "knocked") - T0(19);
   actor(out, cam, vHome, [APT[0] - 0.3, 0, APT[2] - 0.45], t, { expr: u < knock ? "smile" : u < knock + 0.9 ? "shock" : "nervous", look: -1, gesture: u > knock + 0.9 ? "pocket" : undefined, gk: q(u * 3, 8), tilt: q(u > knock && u < knock + 0.3 ? -6 : 0, 2) });
-  for (let j = 0; j < 2; j++) { const k = pop(t, T0(19) + knock + j * 0.32, 0.12) * (1 - smooth((u - knock - j * 0.32 - 0.25) / 0.2)); if (k > 0.01) out.fx.push({ key: "knock", cw: 512, ch: 512, draw: knockDraw, x: APT_DOOR[0] + 0.15, y: 1.45 + j * 0.15, z: APT_DOOR[2] + 0.1 - j * 0.15, w: 0.75 * k, h: 0.75 * k }); }
+  for (let j = 0; j < 2; j++) { const k = pop(t, T0(19) + knock + j * 0.32, 0.12) * (1 - smooth((u - knock - j * 0.32 - 0.25) / 0.2)); if (k > 0.01) out.fx.push({ key: "knock", cw: 512, ch: 512, draw: knockDraw, x: APT_DOOR[0] + 0.5, y: 1.45 + j * 0.15, z: APT_DOOR[2] + 0.1 - j * 0.15, w: 0.75 * k, h: 0.75 * k }); }
   if (u > 1.5) { walker(out, cam, cop, P19a(), t, () => ({ expr: "stern" })); const p2: Path = [[T0(19) + 1.75, APT_DOOR[0] - 0.2, APT_DOOR[2]], [T0(19) + 2.3, COP_A[0], COP_A[2]]]; walker(out, cam, cop2, p2, t, () => ({ expr: "stern" })); }
 };
 const shot20 = (cam: CamInfo, t: number, out: Stage) => {
@@ -235,7 +235,7 @@ const shot21 = (cam: CamInfo, t: number, out: Stage) => {
 };
 const shot22 = (_cam: CamInfo, t: number, out: Stage) => {
   const k = lidOpen(22, t) / 0.75;
-  if (k > 0.05) out.fx.push({ key: "glow", cw: 256, ch: 256, draw: glowDraw, x: TRUNK[0], y: 0.5, z: TRUNK[2] + 0.05, w: 1.0 * k, h: 0.7 * k, additive: true, soft: true, glow: 1.2 });
+  if (k > 0.5) for (let j = 0; j < 3; j++) { const ph = ((t * 1.2 + j / 3) % 1); out.fx.push({ key: "spark", cw: 128, ch: 128, draw: flashDraw, x: TRUNK[0] - 0.3 + j * 0.3, y: 0.42 + 0.1 * ph, z: TRUNK[2] + 0.1 - j * 0.08, w: 0.12 * Math.sin(Math.PI * ph), h: 0.12 * Math.sin(Math.PI * ph), additive: true, glow: 1.3 }); }
 };
 const shot23 = (cam: CamInfo, t: number, out: Stage) => {
   const u = t - T0(23), n = Math.min(24, Math.floor(u * 11)), year = 1911 + Math.floor((7 + n) / 12), month = (7 + n) % 12;
@@ -261,7 +261,7 @@ const shot26 = (cam: CamInfo, t: number, out: Stage) => {
   if (u < 0.6) for (let j = 0; j < 3; j++) out.fx.push({ key: "dust", cw: 256, ch: 256, draw: (p: Pen) => { for (let k = 0; k < 4; k++) p.ell(60 + k * 40, 130 + (k % 2) * 20, 40, 32, "rgba(200,190,170,0.85)", 4); }, x: FLOR[0] - 2.5, y: 0.3 + j * 0.7, z: FLOR[2] + 0.8 - j * 0.1, w: 0.4 + u, h: 0.3 + u * 0.6, soft: true });
 };
 /** today: the crowd in profile facing the painting, phones up; flashes popping */
-const CROWD: V3[] = Array.from({ length: 15 }, (_, k) => [MODERN[0] - 2.6 + (k % 5) * 1.0 + hh(k, 1) * 0.35, 0, MODERN[2] - 2.25 + Math.floor(k / 5) * 0.85 + hh(k, 2) * 0.3] as V3);
+const CROWD: V3[] = Array.from({ length: 12 }, (_, k) => [MODERN[0] - 2.4 + (k % 4) * 1.25 + hh(k, 1) * 0.3, 0, MODERN[2] - 2.1 + Math.floor(k / 4) * 1.0 + hh(k, 2) * 0.25] as V3);
 const shot27 = (cam: CamInfo, t: number, out: Stage) => {
   CROWD.forEach((p, k) => {
     const tx = MODERN[0] - p[0], tz = MODERN[2] - 3.9 - p[2], tn = Math.hypot(tx, tz), v = viewOf(cam, p[0], p[2], tx / tn, tz / tn), o = TOURIST(k);
@@ -279,7 +279,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
   findSun(cam, SUN);
   const fn = SHOTS_FN[id - 1] as (c: CamInfo, t: number, o: Stage, id: number) => void;
   fn(cam, t, out, id);
-  void FPS; void hh; void ML_Y;
+  void FPS; void hh; void ML_Y; void glowDraw;
   return out;
 };
 export { FPS };
