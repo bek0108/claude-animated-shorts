@@ -1,0 +1,902 @@
+[
+{
+"word": "In",
+"start": 0.0,
+"end": 0.158
+},
+{
+"word": "World",
+"start": 0.158,
+"end": 0.392
+},
+{
+"word": "War",
+"start": 0.392,
+"end": 0.55
+},
+{
+"word": "Two",
+"start": 0.55,
+"end": 0.967
+},
+{
+"word": "one",
+"start": 1.1,
+"end": 1.358
+},
+{
+"word": "soldier",
+"start": 1.358,
+"end": 1.75
+},
+{
+"word": "in",
+"start": 1.75,
+"end": 1.817
+},
+{
+"word": "the",
+"start": 1.817,
+"end": 1.875
+},
+{
+"word": "Polish",
+"start": 1.875,
+"end": 2.217
+},
+{
+"word": "army",
+"start": 2.217,
+"end": 2.575
+},
+{
+"word": "had",
+"start": 2.575,
+"end": 2.725
+},
+{
+"word": "a",
+"start": 2.725,
+"end": 2.75
+},
+{
+"word": "rank",
+"start": 2.75,
+"end": 3.225
+},
+{
+"word": "a",
+"start": 3.358,
+"end": 3.408
+},
+{
+"word": "service",
+"start": 3.408,
+"end": 3.808
+},
+{
+"word": "number",
+"start": 3.808,
+"end": 4.217
+},
+{
+"word": "and",
+"start": 4.217,
+"end": 4.508
+},
+{
+"word": "a",
+"start": 4.508,
+"end": 4.55
+},
+{
+"word": "paybook",
+"start": 4.55,
+"end": 5.058
+},
+{
+"word": "He",
+"start": 5.333,
+"end": 5.417
+},
+{
+"word": "was",
+"start": 5.417,
+"end": 5.583
+},
+{
+"word": "also",
+"start": 5.583,
+"end": 6.15
+},
+{
+"word": "a",
+"start": 6.15,
+"end": 6.208
+},
+{
+"word": "bear",
+"start": 6.208,
+"end": 6.758
+},
+{
+"word": "In",
+"start": 7.108,
+"end": 7.192
+},
+{
+"word": "1942",
+"start": 7.192,
+"end": 8.292
+},
+{
+"word": "Polish",
+"start": 8.292,
+"end": 8.725
+},
+{
+"word": "soldiers",
+"start": 8.725,
+"end": 9.142
+},
+{
+"word": "marching",
+"start": 9.142,
+"end": 9.492
+},
+{
+"word": "through",
+"start": 9.492,
+"end": 9.642
+},
+{
+"word": "Iran",
+"start": 9.642,
+"end": 10.092
+},
+{
+"word": "met",
+"start": 10.092,
+"end": 10.242
+},
+{
+"word": "a",
+"start": 10.242,
+"end": 10.284
+},
+{
+"word": "boy",
+"start": 10.284,
+"end": 10.55
+},
+{
+"word": "with",
+"start": 10.55,
+"end": 10.734
+},
+{
+"word": "a",
+"start": 10.734,
+"end": 10.767
+},
+{
+"word": "tiny",
+"start": 10.767,
+"end": 11.242
+},
+{
+"word": "orphaned",
+"start": 11.242,
+"end": 11.65
+},
+{
+"word": "bear",
+"start": 11.65,
+"end": 11.842
+},
+{
+"word": "cub",
+"start": 11.842,
+"end": 12.175
+},
+{
+"word": "They",
+"start": 12.45,
+"end": 12.542
+},
+{
+"word": "traded",
+"start": 12.542,
+"end": 12.834
+},
+{
+"word": "him",
+"start": 12.834,
+"end": 12.992
+},
+{
+"word": "food",
+"start": 12.992,
+"end": 13.25
+},
+{
+"word": "for",
+"start": 13.25,
+"end": 13.517
+},
+{
+"word": "it",
+"start": 13.517,
+"end": 13.625
+},
+{
+"word": "and",
+"start": 13.625,
+"end": 13.75
+},
+{
+"word": "named",
+"start": 13.75,
+"end": 13.967
+},
+{
+"word": "the",
+"start": 13.967,
+"end": 14.025
+},
+{
+"word": "cub",
+"start": 14.025,
+"end": 14.375
+},
+{
+"word": "Wojtek",
+"start": 14.375,
+"end": 14.884
+},
+{
+"word": "Wojtek",
+"start": 15.209,
+"end": 15.567
+},
+{
+"word": "grew",
+"start": 15.567,
+"end": 15.834
+},
+{
+"word": "up",
+"start": 15.834,
+"end": 15.967
+},
+{
+"word": "with",
+"start": 15.967,
+"end": 16.075
+},
+{
+"word": "the",
+"start": 16.075,
+"end": 16.142
+},
+{
+"word": "soldiers",
+"start": 16.142,
+"end": 16.75
+},
+{
+"word": "He",
+"start": 16.95,
+"end": 17.059
+},
+{
+"word": "wrestled",
+"start": 17.059,
+"end": 17.459
+},
+{
+"word": "them",
+"start": 17.459,
+"end": 17.967
+},
+{
+"word": "rode",
+"start": 17.967,
+"end": 18.142
+},
+{
+"word": "in",
+"start": 18.142,
+"end": 18.225
+},
+{
+"word": "their",
+"start": 18.225,
+"end": 18.342
+},
+{
+"word": "trucks",
+"start": 18.342,
+"end": 18.742
+},
+{
+"word": "and",
+"start": 18.742,
+"end": 18.867
+},
+{
+"word": "copied",
+"start": 18.867,
+"end": 19.284
+},
+{
+"word": "everything",
+"start": 19.284,
+"end": 19.717
+},
+{
+"word": "they",
+"start": 19.717,
+"end": 19.825
+},
+{
+"word": "did",
+"start": 19.825,
+"end": 20.184
+},
+{
+"word": "He",
+"start": 20.409,
+"end": 20.567
+},
+{
+"word": "even",
+"start": 20.567,
+"end": 20.8
+},
+{
+"word": "learned",
+"start": 20.8,
+"end": 21.025
+},
+{
+"word": "to",
+"start": 21.025,
+"end": 21.1
+},
+{
+"word": "salute",
+"start": 21.1,
+"end": 21.625
+},
+{
+"word": "Then",
+"start": 21.909,
+"end": 22.309
+},
+{
+"word": "the",
+"start": 22.309,
+"end": 22.417
+},
+{
+"word": "unit",
+"start": 22.417,
+"end": 22.684
+},
+{
+"word": "was",
+"start": 22.684,
+"end": 22.809
+},
+{
+"word": "sent",
+"start": 22.809,
+"end": 23.042
+},
+{
+"word": "to",
+"start": 23.042,
+"end": 23.117
+},
+{
+"word": "fight",
+"start": 23.117,
+"end": 23.4
+},
+{
+"word": "in",
+"start": 23.4,
+"end": 23.517
+},
+{
+"word": "Italy",
+"start": 23.517,
+"end": 23.925
+},
+{
+"word": "One",
+"start": 24.234,
+"end": 24.401
+},
+{
+"word": "problem",
+"start": 24.401,
+"end": 24.859
+},
+{
+"word": "no",
+"start": 25.034,
+"end": 25.326
+},
+{
+"word": "pets",
+"start": 25.326,
+"end": 25.576
+},
+{
+"word": "allowed",
+"start": 25.576,
+"end": 25.901
+},
+{
+"word": "on",
+"start": 25.901,
+"end": 25.992
+},
+{
+"word": "the",
+"start": 25.992,
+"end": 26.042
+},
+{
+"word": "ship",
+"start": 26.042,
+"end": 26.434
+},
+{
+"word": "So",
+"start": 26.726,
+"end": 27.009
+},
+{
+"word": "the",
+"start": 27.009,
+"end": 27.176
+},
+{
+"word": "soldiers",
+"start": 27.176,
+"end": 27.642
+},
+{
+"word": "did",
+"start": 27.642,
+"end": 27.817
+},
+{
+"word": "something",
+"start": 27.817,
+"end": 28.176
+},
+{
+"word": "crazy",
+"start": 28.176,
+"end": 28.784
+},
+{
+"word": "They",
+"start": 29.034,
+"end": 29.134
+},
+{
+"word": "officially",
+"start": 29.134,
+"end": 29.684
+},
+{
+"word": "enlisted",
+"start": 29.684,
+"end": 30.176
+},
+{
+"word": "him",
+"start": 30.176,
+"end": 30.376
+},
+{
+"word": "as",
+"start": 30.376,
+"end": 30.501
+},
+{
+"word": "a",
+"start": 30.501,
+"end": 30.551
+},
+{
+"word": "private",
+"start": 30.551,
+"end": 31.026
+},
+{
+"word": "In",
+"start": 31.392,
+"end": 31.492
+},
+{
+"word": "1944",
+"start": 31.492,
+"end": 32.634
+},
+{
+"word": "at",
+"start": 32.634,
+"end": 32.751
+},
+{
+"word": "the",
+"start": 32.751,
+"end": 32.801
+},
+{
+"word": "Battle",
+"start": 32.801,
+"end": 33.134
+},
+{
+"word": "of",
+"start": 33.134,
+"end": 33.184
+},
+{
+"word": "Monte",
+"start": 33.184,
+"end": 33.451
+},
+{
+"word": "Cassino",
+"start": 33.451,
+"end": 33.959
+},
+{
+"word": "his",
+"start": 34.109,
+"end": 34.284
+},
+{
+"word": "unit",
+"start": 34.284,
+"end": 34.501
+},
+{
+"word": "raced",
+"start": 34.501,
+"end": 34.901
+},
+{
+"word": "to",
+"start": 34.901,
+"end": 34.976
+},
+{
+"word": "supply",
+"start": 34.976,
+"end": 35.334
+},
+{
+"word": "ammunition",
+"start": 35.334,
+"end": 35.842
+},
+{
+"word": "for",
+"start": 35.842,
+"end": 35.926
+},
+{
+"word": "the",
+"start": 35.926,
+"end": 36.001
+},
+{
+"word": "big",
+"start": 36.001,
+"end": 36.251
+},
+{
+"word": "guns",
+"start": 36.251,
+"end": 36.659
+},
+{
+"word": "Wojtek",
+"start": 36.934,
+"end": 37.317
+},
+{
+"word": "watched",
+"start": 37.317,
+"end": 37.659
+},
+{
+"word": "the",
+"start": 37.659,
+"end": 37.726
+},
+{
+"word": "soldiers",
+"start": 37.726,
+"end": 38.151
+},
+{
+"word": "lifting",
+"start": 38.151,
+"end": 38.484
+},
+{
+"word": "heavy",
+"start": 38.484,
+"end": 38.759
+},
+{
+"word": "crates",
+"start": 38.759,
+"end": 39.243
+},
+{
+"word": "Then",
+"start": 39.443,
+"end": 39.743
+},
+{
+"word": "he",
+"start": 39.809,
+"end": 39.901
+},
+{
+"word": "walked",
+"start": 39.901,
+"end": 40.201
+},
+{
+"word": "over",
+"start": 40.201,
+"end": 40.518
+},
+{
+"word": "picked",
+"start": 40.651,
+"end": 40.851
+},
+{
+"word": "one",
+"start": 40.851,
+"end": 40.993
+},
+{
+"word": "up",
+"start": 40.993,
+"end": 41.234
+},
+{
+"word": "and",
+"start": 41.234,
+"end": 41.426
+},
+{
+"word": "carried",
+"start": 41.426,
+"end": 41.726
+},
+{
+"word": "it",
+"start": 41.726,
+"end": 41.843
+},
+{
+"word": "too",
+"start": 41.843,
+"end": 42.168
+},
+{
+"word": "He",
+"start": 42.451,
+"end": 42.526
+},
+{
+"word": "was",
+"start": 42.526,
+"end": 42.659
+},
+{
+"word": "promoted",
+"start": 42.659,
+"end": 43.143
+},
+{
+"word": "to",
+"start": 43.143,
+"end": 43.209
+},
+{
+"word": "corporal",
+"start": 43.209,
+"end": 43.743
+},
+{
+"word": "And",
+"start": 43.943,
+"end": 44.059
+},
+{
+"word": "his",
+"start": 44.059,
+"end": 44.184
+},
+{
+"word": "company",
+"start": 44.184,
+"end": 44.526
+},
+{
+"word": "made",
+"start": 44.526,
+"end": 44.693
+},
+{
+"word": "a",
+"start": 44.693,
+"end": 44.743
+},
+{
+"word": "bear",
+"start": 44.743,
+"end": 45.134
+},
+{
+"word": "carrying",
+"start": 45.134,
+"end": 45.526
+},
+{
+"word": "an",
+"start": 45.526,
+"end": 45.584
+},
+{
+"word": "artillery",
+"start": 45.584,
+"end": 46.043
+},
+{
+"word": "shell",
+"start": 46.043,
+"end": 46.343
+},
+{
+"word": "its",
+"start": 46.343,
+"end": 46.476
+},
+{
+"word": "official",
+"start": 46.476,
+"end": 46.926
+},
+{
+"word": "badge",
+"start": 46.926,
+"end": 47.426
+},
+{
+"word": "After",
+"start": 47.834,
+"end": 48.068
+},
+{
+"word": "the",
+"start": 48.068,
+"end": 48.143
+},
+{
+"word": "war",
+"start": 48.143,
+"end": 48.618
+},
+{
+"word": "he",
+"start": 48.618,
+"end": 48.759
+},
+{
+"word": "lived",
+"start": 48.759,
+"end": 49.026
+},
+{
+"word": "in",
+"start": 49.026,
+"end": 49.101
+},
+{
+"word": "a",
+"start": 49.101,
+"end": 49.134
+},
+{
+"word": "Scottish",
+"start": 49.134,
+"end": 49.543
+},
+{
+"word": "zoo",
+"start": 49.543,
+"end": 50.043
+},
+{
+"word": "where",
+"start": 50.043,
+"end": 50.309
+},
+{
+"word": "old",
+"start": 50.309,
+"end": 50.526
+},
+{
+"word": "soldiers",
+"start": 50.526,
+"end": 50.959
+},
+{
+"word": "came",
+"start": 50.959,
+"end": 51.143
+},
+{
+"word": "to",
+"start": 51.143,
+"end": 51.218
+},
+{
+"word": "visit",
+"start": 51.218,
+"end": 51.551
+},
+{
+"word": "Because",
+"start": 51.826,
+"end": 52.084
+},
+{
+"word": "in",
+"start": 52.084,
+"end": 52.151
+},
+{
+"word": "World",
+"start": 52.151,
+"end": 52.409
+},
+{
+"word": "War",
+"start": 52.409,
+"end": 52.593
+},
+{
+"word": "Two",
+"start": 52.593,
+"end": 52.993
+},
+{
+"word": "one",
+"start": 53.118,
+"end": 53.362
+},
+{
+"word": "soldier",
+"start": 53.362,
+"end": 53.808
+}
+]
