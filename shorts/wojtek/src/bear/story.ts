@@ -49,7 +49,7 @@ export const ZOO: V3 = [10000, 0, 0];
 /** the port: the quay edge at z = -2, the ship beyond; the gangway rises from (RAMP_X0, quay) east to the deck */
 export const RAMP_X0 = PORT[0] + 0.5, RAMP_X1 = PORT[0] + 4.3, DECK_Y = 2.2, RAMP_Z = PORT[2] - 1.6;
 /** Monte Cassino: the crate stack, the line of men, the truck */
-export const STACK: V3 = [CASSINO[0] - 2.4, 0, CASSINO[2] - 0.4], LORRY: V3 = [CASSINO[0] + 3.2, 0, CASSINO[2] - 1.0];
+export const STACK: V3 = [CASSINO[0] - 2.4, 0, CASSINO[2] - 0.4], LORRY: V3 = [CASSINO[0] + 5.4, 0, CASSINO[2] - 1.8];
 
 // ---------------- shots ----------------
 export type ShotDef = { id: number; a: number; b: number; light: LightName; what: string };
@@ -123,7 +123,7 @@ export const BEAR19 = (t: number) => {
   const u = t - T0(19);
   if (u < 0.7) return { p: mix3([CASSINO[0] - 0.6, 0, CASSINO[2] + 0.9], [STACK[0] + 0.7, 0, STACK[2] + 0.6], smooth(u / 0.7)), carry: false, walk: true };
   if (u < 1.2) return { p: [STACK[0] + 0.7, 0, STACK[2] + 0.6] as V3, carry: u > 0.95, walk: false };
-  return { p: mix3([STACK[0] + 0.7, 0, STACK[2] + 0.6], [LORRY[0] - 1.6, 0, LORRY[2] + 1.0], smooth((u - 1.2) / 1.8)), carry: true, walk: u < 3.0 };
+  return { p: mix3([STACK[0] + 0.7, 0, STACK[2] + 0.6], [LORRY[0] - 2.9, 0, LORRY[2] + 2.6], smooth((u - 1.2) / 1.8)), carry: true, walk: u < 3.0 };
 };
 
 // ---------------- walkers ----------------
@@ -166,7 +166,7 @@ const CAMS: Record<number, (f: number) => Shot> = {
   // 3-5: the boy with the cub, the trade, the cub snuggling
   3: (f) => push(3, f, A(IRAN, [0.1, 1.1, 2.4]), A(IRAN, [0.05, 1.05, 2.0]), A(IRAN, [0.0, 0.95, 0.2]), A(IRAN, [0.0, 0.95, 0.2]), 40),
   4: (f) => push(4, f, A(IRAN, [0.55, 1.35, 3.4]), A(IRAN, [0.5, 1.3, 3.1]), A(IRAN, [0.45, 1.0, 0.2]), A(IRAN, [0.5, 1.0, 0.2]), 42),
-  5: (f) => push(5, f, A(IRAN, [0.95, 1.15, 2.2]), A(IRAN, [0.95, 1.12, 1.9]), A(IRAN, [0.92, 0.98, 0.3]), A(IRAN, [0.92, 0.98, 0.3]), 40),
+  5: (f) => push(5, f, A(IRAN, [0.95, 1.2, 2.9]), A(IRAN, [0.95, 1.18, 2.6]), A(IRAN, [0.9, 1.05, 0.3]), A(IRAN, [0.9, 1.05, 0.3]), 40),
   // 6-7, 9-10: the camp
   6: (f) => push(6, f, [12.0, 1.55, 5.0], [12.0, 1.5, 4.6], [12.0, 1.0, 0.6], [12.0, 1.1, 0.6], 46),
   7: (f) => push(7, f, [16.4, 1.5, 4.0], [16.2, 1.45, 3.6], [16.0, 1.0, 0.5], [16.0, 1.05, 0.5], 44),
@@ -175,8 +175,8 @@ const CAMS: Record<number, (f: number) => Shot> = {
   9: (f) => push(9, f, [20.2, 1.5, 4.0], [20.1, 1.48, 3.6], [20.0, 1.2, 0.3], [20.0, 1.2, 0.3], 44),
   10: (f) => push(10, f, [20.15, 1.55, 3.9], [20.1, 1.55, 3.5], [20.15, 1.45, 0.3], [20.15, 1.5, 0.3], 44),
   // 11-15: the port
-  11: (f) => push(11, f, A(PORT, [-2.0, 3.0, 9.0]), A(PORT, [-1.6, 2.8, 8.2]), A(PORT, [1.2, 1.6, -2.5]), A(PORT, [1.4, 1.6, -2.5]), 48),
-  12: (f) => push(12, f, A(PORT, [-1.0, 1.5, 3.8]), A(PORT, [-1.0, 1.5, 3.5]), A(PORT, [-0.8, 1.3, -0.3]), A(PORT, [-0.8, 1.3, -0.3]), 48),
+  11: (f) => push(11, f, A(PORT, [-3.6, 2.6, 8.6]), A(PORT, [-3.2, 2.5, 8.0]), A(PORT, [-1.8, 1.3, -1.0]), A(PORT, [-1.4, 1.3, -1.0]), 48),
+  12: (f) => push(12, f, A(PORT, [-1.1, 1.5, 4.3]), A(PORT, [-1.1, 1.5, 4.0]), A(PORT, [-1.0, 1.25, -0.2]), A(PORT, [-1.0, 1.25, -0.2]), 50),
   13: (f) => push(13, f, A(PORT, [-3.5, 1.55, 3.5]), A(PORT, [-3.5, 1.5, 3.2]), A(PORT, [-3.5, 1.2, 0.0]), A(PORT, [-3.5, 1.2, 0.0]), 44),
   14: (f) => push(14, f, A(PORT, [-0.9, 1.6, 3.4]), A(PORT, [-0.95, 1.55, 3.1]), A(PORT, [-0.95, 1.0, -0.2]), A(PORT, [-0.95, 0.98, -0.2]), 48),
   15: (f) => { const r = rampAt(T(f)); return { pos: [r.x - 0.6, 1.6 + r.y * 0.7, PORT[2] + 4.6], look: [r.x + 0.4, 1.0 + r.y * 0.9, RAMP_Z], fov: 46 }; },

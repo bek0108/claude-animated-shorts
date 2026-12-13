@@ -134,13 +134,13 @@ const shot4 = (cam: CamInfo, t: number, out: Stage) => {
   const u = t - T0(4), k = smooth((u - 0.7) / 0.5);
   actor(out, cam, boy, BOY_P, t, u < 0.7 ? { prop: "hold", expr: "smile", look: 1 } : { prop: "tins", expr: "grin", look: 1 });
   actor(out, cam, sol(1), SOL_P, t, u < 0.7 ? { prop: "tins", expr: "smile", look: -1 } : { prop: "hold", expr: "grin", look: -1 }, true);
-  const c = mix3(cubAt(BOY_P, 0.32), cubAt(SOL_P, 0.5), k);
+  const c = mix3(cubAt(BOY_P, 0.32), cubAt(SOL_P, 0.6), k);
   bear(out, cam, [c[0], c[1] + 0.1 * Math.sin(Math.PI * k), c[2]], t, { cub: true, pose: "hug", face: k > 0.9 ? "happy" : "curious", look: q(1 - 2 * k, 4) }, CUB_SC, false);
 };
 const shot5 = (cam: CamInfo, t: number, out: Stage) => {
   const u = t - T0(5);
   actor(out, cam, sol(1), SOL_P, t, { prop: "hold", expr: "smile_closed", look: -1, headTilt: q(-10 + 3 * Math.sin(t * 2), 2) }, true);
-  bear(out, cam, cubAt(SOL_P, 0.5), t, { cub: true, pose: "hug", face: u > 0.4 ? "sleepy" : "happy", headTilt: q(-14 + 4 * Math.sin(t * 1.5), 2) }, CUB_SC, false);
+  bear(out, cam, cubAt(SOL_P, 0.6), t, { cub: true, pose: "hug", face: u > 0.4 ? "sleepy" : "happy", headTilt: q(-14 + 4 * Math.sin(t * 1.5), 2) }, CUB_SC, false);
   const k = pop(t, T0(5) + 0.3, 0.3); if (k > 0.01) out.fx.push({ key: "heart", cw: 128, ch: 128, draw: heartDraw, x: SOL_P[0] - 0.32, y: 1.25 + 0.06 * Math.sin(t * 3), z: SOL_P[2] + 0.3, w: 0.14 * k, h: 0.14 * k });
 };
 const shot6 = (cam: CamInfo, t: number, out: Stage) => {
@@ -177,7 +177,7 @@ const shot10 = (cam: CamInfo, t: number, out: Stage) => {
 const shot11 = (cam: CamInfo, t: number, out: Stage) => {
   const [px, , pz] = PORT;
   for (let k = 0; k < 6; k++) {
-    const a = T0(11) - 4.2 - k * 0.65, path: Path = [[a, px - 9, pz + 1.6 + (k % 2) * 0.5], [a + 7, px - 0.6, pz + 0.6 + (k % 2) * 0.3]];
+    const a = T0(11) - 4.2 - k * 0.65, path: Path = [[a, px - 9, pz + 1.6 + (k % 2) * 0.5], [a + 7, px - 0.9 - k * 0.85, pz + 0.6 + (k % 2) * 0.4]];
     if (k === 3) { const al = along(path, t); bear(out, cam, [al.x, 0, al.z], t, { face: "happy", phase: q((al.dist / 1.4) % 1, 30) }, BEAR_SC, true, al.moving, false); continue; }
     walker(out, cam, sol(k), path, t, () => ({ expr: "neutral" }));
   }

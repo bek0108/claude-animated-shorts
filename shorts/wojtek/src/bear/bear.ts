@@ -87,7 +87,7 @@ export const bearFront = (p: Pen, o: BearOpts) => {
   for (const s of [-1, 1]) {
     const S = sh(s);
     let e: P2, h: P2, front = false;
-    if (pose === "salute" && s > 0) { const k = Math.max(0, Math.min(1, gk)); e = [S[0] + 120 * k + 30, S[1] + 60 - 150 * k]; h = [300 + headR * 0.62 + 40 * (1 - k), bodyCy - bodyB - headR * 0.45 + 160 * (1 - k)]; front = true; }
+    if (pose === "salute" && s > 0) { const k = Math.max(0, Math.min(1, gk)); e = [S[0] + 120 * k + 30, S[1] + 60 - 150 * k]; h = [300 + headR * (0.98 + 0.3 * (1 - k)), bodyCy - bodyB - headR * (1.12 - 1.3 * (1 - k))]; front = true; }
     else if (pose === "carry" || pose === "hug") { e = [S[0] + s * 40, S[1] + 140]; h = [300 + s * 70, S[1] + 165]; front = true; }
     else if (pose === "wrestle") { const w = 18 * Math.sin(two * gk + (s > 0 ? 0 : 1.6)); e = [S[0] + s * 90, S[1] + 10 + w]; h = [S[0] + s * 150, S[1] - 90 + w]; front = true; }
     else if (pose === "up") { const w = 14 * Math.sin(two * gk + (s > 0 ? 0 : 1.9)); e = [S[0] + s * 60, S[1] - 110]; h = [S[0] + s * 80 + w, S[1] - 230]; }
