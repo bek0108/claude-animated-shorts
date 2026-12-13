@@ -258,7 +258,7 @@ const CAMS: Record<number, (f: number) => Shot> = {
   // 6: tight on his eyes; he glances toward the painting
   6: (f) => push(6, f, A(ML, [-0.58, -0.16, 1.65]), A(ML, [-0.6, -0.16, 1.55]), A(ML, [-0.66, -0.18, 0.55]), A(ML, [-0.66, -0.18, 0.55]), 30),
   // 7: the painting in its case, a slow push
-  7: (f) => push(7, f, A(ML, [0.15, 0.0, 2.2]), A(ML, [0.04, 0.0, 1.55]), A(ML, [0.02, 0.0, 0]), A(ML, [0.0, 0.0, 0]), 40),
+  7: (f) => push(7, f, A(ML, [0.15, 0.012, 2.2]), A(ML, [0.04, 0.012, 1.55]), A(ML, [0.02, 0.0, 0]), A(ML, [0.0, 0.0, 0]), 40),
   // 8: low and wide down the empty gallery toward the side door; he slips in and along the wall
   8: (f) => push(8, f, [ML_X + 2.6, 0.42, -GAL_Z + 5.2], [ML_X + 2.2, 0.45, -GAL_Z + 4.8], [ML_X - 2.8, 1.5, -GAL_Z + 0.4], [ML_X - 1.6, 1.45, -GAL_Z + 0.4], 46),
   // 9: low angle beside him at the wall as the painting comes down
