@@ -1,0 +1,1022 @@
+[
+{
+"word": "There's",
+"start": 0.0,
+"end": 0.208
+},
+{
+"word": "a",
+"start": 0.208,
+"end": 0.267
+},
+{
+"word": "tree",
+"start": 0.267,
+"end": 0.517
+},
+{
+"word": "in",
+"start": 0.517,
+"end": 0.642
+},
+{
+"word": "France",
+"start": 0.642,
+"end": 1.05
+},
+{
+"word": "with",
+"start": 1.05,
+"end": 1.225
+},
+{
+"word": "two",
+"start": 1.225,
+"end": 1.467
+},
+{
+"word": "rooms",
+"start": 1.467,
+"end": 1.758
+},
+{
+"word": "inside",
+"start": 1.758,
+"end": 2.108
+},
+{
+"word": "it",
+"start": 2.108,
+"end": 2.308
+},
+{
+"word": "a",
+"start": 2.55,
+"end": 2.592
+},
+{
+"word": "staircase",
+"start": 2.592,
+"end": 3.15
+},
+{
+"word": "wrapped",
+"start": 3.15,
+"end": 3.442
+},
+{
+"word": "around",
+"start": 3.442,
+"end": 3.725
+},
+{
+"word": "it",
+"start": 3.725,
+"end": 3.842
+},
+{
+"word": "and",
+"start": 4.092,
+"end": 4.209
+},
+{
+"word": "it's",
+"start": 4.209,
+"end": 4.409
+},
+{
+"word": "still",
+"start": 4.409,
+"end": 4.642
+},
+{
+"word": "alive",
+"start": 4.642,
+"end": 5.092
+},
+{
+"word": "It's",
+"start": 5.475,
+"end": 5.667
+},
+{
+"word": "one",
+"start": 5.667,
+"end": 5.809
+},
+{
+"word": "of",
+"start": 5.809,
+"end": 5.884
+},
+{
+"word": "the",
+"start": 5.884,
+"end": 6.059
+},
+{
+"word": "oldest",
+"start": 6.059,
+"end": 6.434
+},
+{
+"word": "oaks",
+"start": 6.434,
+"end": 6.692
+},
+{
+"word": "in",
+"start": 6.692,
+"end": 6.784
+},
+{
+"word": "France",
+"start": 6.784,
+"end": 7.275
+},
+{
+"word": "at",
+"start": 7.484,
+"end": 7.609
+},
+{
+"word": "least",
+"start": 7.609,
+"end": 7.95
+},
+{
+"word": "800",
+"start": 7.95,
+"end": 8.434
+},
+{
+"word": "years",
+"start": 8.434,
+"end": 8.659
+},
+{
+"word": "old",
+"start": 8.659,
+"end": 8.95
+},
+{
+"word": "Then",
+"start": 9.284,
+"end": 9.684
+},
+{
+"word": "centuries",
+"start": 9.817,
+"end": 10.309
+},
+{
+"word": "ago",
+"start": 10.309,
+"end": 10.617
+},
+{
+"word": "lightning",
+"start": 10.759,
+"end": 11.134
+},
+{
+"word": "hit",
+"start": 11.134,
+"end": 11.292
+},
+{
+"word": "it",
+"start": 11.292,
+"end": 11.509
+},
+{
+"word": "A",
+"start": 11.842,
+"end": 11.901
+},
+{
+"word": "fire",
+"start": 11.901,
+"end": 12.242
+},
+{
+"word": "burned",
+"start": 12.242,
+"end": 12.501
+},
+{
+"word": "slowly",
+"start": 12.501,
+"end": 12.926
+},
+{
+"word": "through",
+"start": 12.926,
+"end": 13.042
+},
+{
+"word": "the",
+"start": 13.042,
+"end": 13.117
+},
+{
+"word": "middle",
+"start": 13.117,
+"end": 13.417
+},
+{
+"word": "and",
+"start": 13.417,
+"end": 13.642
+},
+{
+"word": "left",
+"start": 13.642,
+"end": 13.834
+},
+{
+"word": "the",
+"start": 13.834,
+"end": 13.901
+},
+{
+"word": "trunk",
+"start": 13.901,
+"end": 14.217
+},
+{
+"word": "completely",
+"start": 14.217,
+"end": 14.709
+},
+{
+"word": "hollow",
+"start": 14.709,
+"end": 15.059
+},
+{
+"word": "Most",
+"start": 15.559,
+"end": 15.759
+},
+{
+"word": "people",
+"start": 15.759,
+"end": 15.984
+},
+{
+"word": "would",
+"start": 15.984,
+"end": 16.109
+},
+{
+"word": "cut",
+"start": 16.109,
+"end": 16.267
+},
+{
+"word": "it",
+"start": 16.267,
+"end": 16.326
+},
+{
+"word": "down",
+"start": 16.326,
+"end": 16.717
+},
+{
+"word": "But",
+"start": 17.051,
+"end": 17.151
+},
+{
+"word": "the",
+"start": 17.151,
+"end": 17.234
+},
+{
+"word": "village",
+"start": 17.234,
+"end": 17.576
+},
+{
+"word": "priest",
+"start": 17.576,
+"end": 17.893
+},
+{
+"word": "looked",
+"start": 17.893,
+"end": 18.109
+},
+{
+"word": "inside",
+"start": 18.109,
+"end": 18.643
+},
+{
+"word": "and",
+"start": 18.726,
+"end": 18.826
+},
+{
+"word": "had",
+"start": 18.826,
+"end": 18.943
+},
+{
+"word": "a",
+"start": 18.943,
+"end": 19.001
+},
+{
+"word": "different",
+"start": 19.001,
+"end": 19.309
+},
+{
+"word": "idea",
+"start": 19.309,
+"end": 19.709
+},
+{
+"word": "Legend",
+"start": 20.043,
+"end": 20.368
+},
+{
+"word": "says",
+"start": 20.368,
+"end": 20.676
+},
+{
+"word": "he",
+"start": 20.676,
+"end": 20.793
+},
+{
+"word": "tested",
+"start": 20.793,
+"end": 21.159
+},
+{
+"word": "how",
+"start": 21.159,
+"end": 21.318
+},
+{
+"word": "big",
+"start": 21.318,
+"end": 21.559
+},
+{
+"word": "it",
+"start": 21.559,
+"end": 21.626
+},
+{
+"word": "was",
+"start": 21.626,
+"end": 21.909
+},
+{
+"word": "by",
+"start": 21.909,
+"end": 22.026
+},
+{
+"word": "fitting",
+"start": 22.026,
+"end": 22.309
+},
+{
+"word": "schoolchildren",
+"start": 22.309,
+"end": 22.918
+},
+{
+"word": "inside",
+"start": 22.918,
+"end": 23.359
+},
+{
+"word": "Forty",
+"start": 23.651,
+"end": 24.043
+},
+{
+"word": "of",
+"start": 24.043,
+"end": 24.151
+},
+{
+"word": "them",
+"start": 24.151,
+"end": 24.41
+},
+{
+"word": "So",
+"start": 24.843,
+"end": 25.018
+},
+{
+"word": "in",
+"start": 25.018,
+"end": 25.068
+},
+{
+"word": "the",
+"start": 25.068,
+"end": 25.126
+},
+{
+"word": "late",
+"start": 25.126,
+"end": 25.368
+},
+{
+"word": "1600s",
+"start": 25.368,
+"end": 26.276
+},
+{
+"word": "he",
+"start": 26.41,
+"end": 26.551
+},
+{
+"word": "turned",
+"start": 26.551,
+"end": 26.785
+},
+{
+"word": "the",
+"start": 26.785,
+"end": 26.835
+},
+{
+"word": "hollow",
+"start": 26.835,
+"end": 27.226
+},
+{
+"word": "into",
+"start": 27.226,
+"end": 27.46
+},
+{
+"word": "a",
+"start": 27.46,
+"end": 27.485
+},
+{
+"word": "chapel",
+"start": 27.485,
+"end": 27.91
+},
+{
+"word": "Then",
+"start": 28.243,
+"end": 28.368
+},
+{
+"word": "he",
+"start": 28.368,
+"end": 28.485
+},
+{
+"word": "built",
+"start": 28.485,
+"end": 28.676
+},
+{
+"word": "a",
+"start": 28.676,
+"end": 28.718
+},
+{
+"word": "second",
+"start": 28.718,
+"end": 29.385
+},
+{
+"word": "smaller",
+"start": 29.385,
+"end": 29.793
+},
+{
+"word": "room",
+"start": 29.793,
+"end": 29.993
+},
+{
+"word": "above",
+"start": 29.993,
+"end": 30.251
+},
+{
+"word": "it",
+"start": 30.251,
+"end": 30.418
+},
+{
+"word": "called",
+"start": 30.593,
+"end": 30.81
+},
+{
+"word": "the",
+"start": 30.81,
+"end": 30.868
+},
+{
+"word": "Hermit's",
+"start": 30.868,
+"end": 31.21
+},
+{
+"word": "Room",
+"start": 31.21,
+"end": 31.543
+},
+{
+"word": "and",
+"start": 31.793,
+"end": 31.893
+},
+{
+"word": "a",
+"start": 31.893,
+"end": 31.935
+},
+{
+"word": "staircase",
+"start": 31.935,
+"end": 32.56
+},
+{
+"word": "that",
+"start": 32.56,
+"end": 32.685
+},
+{
+"word": "spirals",
+"start": 32.685,
+"end": 33.185
+},
+{
+"word": "around",
+"start": 33.185,
+"end": 33.443
+},
+{
+"word": "the",
+"start": 33.443,
+"end": 33.56
+},
+{
+"word": "outside",
+"start": 33.56,
+"end": 33.893
+},
+{
+"word": "of",
+"start": 33.893,
+"end": 33.952
+},
+{
+"word": "the",
+"start": 33.952,
+"end": 34.027
+},
+{
+"word": "trunk",
+"start": 34.027,
+"end": 34.368
+},
+{
+"word": "During",
+"start": 34.868,
+"end": 35.093
+},
+{
+"word": "the",
+"start": 35.093,
+"end": 35.16
+},
+{
+"word": "French",
+"start": 35.16,
+"end": 35.427
+},
+{
+"word": "Revolution",
+"start": 35.427,
+"end": 36.035
+},
+{
+"word": "an",
+"start": 36.168,
+"end": 36.343
+},
+{
+"word": "angry",
+"start": 36.343,
+"end": 36.752
+},
+{
+"word": "mob",
+"start": 36.752,
+"end": 37.068
+},
+{
+"word": "marched",
+"start": 37.068,
+"end": 37.41
+},
+{
+"word": "to",
+"start": 37.41,
+"end": 37.485
+},
+{
+"word": "the",
+"start": 37.485,
+"end": 37.569
+},
+{
+"word": "tree",
+"start": 37.569,
+"end": 37.802
+},
+{
+"word": "with",
+"start": 37.802,
+"end": 37.944
+},
+{
+"word": "torches",
+"start": 37.944,
+"end": 38.369
+},
+{
+"word": "to",
+"start": 38.369,
+"end": 38.452
+},
+{
+"word": "burn",
+"start": 38.452,
+"end": 38.635
+},
+{
+"word": "it",
+"start": 38.635,
+"end": 38.702
+},
+{
+"word": "down",
+"start": 38.702,
+"end": 39.077
+},
+{
+"word": "It",
+"start": 39.41,
+"end": 39.527
+},
+{
+"word": "looked",
+"start": 39.527,
+"end": 39.719
+},
+{
+"word": "like",
+"start": 39.719,
+"end": 39.86
+},
+{
+"word": "a",
+"start": 39.86,
+"end": 39.91
+},
+{
+"word": "symbol",
+"start": 39.91,
+"end": 40.335
+},
+{
+"word": "of",
+"start": 40.335,
+"end": 40.402
+},
+{
+"word": "the",
+"start": 40.402,
+"end": 40.494
+},
+{
+"word": "old",
+"start": 40.494,
+"end": 40.677
+},
+{
+"word": "rulers",
+"start": 40.677,
+"end": 41.135
+},
+{
+"word": "Then",
+"start": 41.469,
+"end": 41.685
+},
+{
+"word": "one",
+"start": 41.685,
+"end": 41.844
+},
+{
+"word": "man",
+"start": 41.844,
+"end": 42.06
+},
+{
+"word": "stepped",
+"start": 42.06,
+"end": 42.352
+},
+{
+"word": "in",
+"start": 42.352,
+"end": 42.435
+},
+{
+"word": "front",
+"start": 42.435,
+"end": 42.652
+},
+{
+"word": "of",
+"start": 42.652,
+"end": 42.727
+},
+{
+"word": "it",
+"start": 42.727,
+"end": 42.877
+},
+{
+"word": "and",
+"start": 42.944,
+"end": 43.085
+},
+{
+"word": "renamed",
+"start": 43.085,
+"end": 43.519
+},
+{
+"word": "it",
+"start": 43.519,
+"end": 43.669
+},
+{
+"word": "the",
+"start": 43.669,
+"end": 43.785
+},
+{
+"word": "Temple",
+"start": 43.785,
+"end": 44.185
+},
+{
+"word": "of",
+"start": 44.185,
+"end": 44.269
+},
+{
+"word": "Reason",
+"start": 44.269,
+"end": 44.669
+},
+{
+"word": "The",
+"start": 45.002,
+"end": 45.069
+},
+{
+"word": "mob",
+"start": 45.069,
+"end": 45.394
+},
+{
+"word": "put",
+"start": 45.394,
+"end": 45.536
+},
+{
+"word": "their",
+"start": 45.536,
+"end": 45.644
+},
+{
+"word": "torches",
+"start": 45.644,
+"end": 46.027
+},
+{
+"word": "down",
+"start": 46.027,
+"end": 46.369
+},
+{
+"word": "Today",
+"start": 46.844,
+"end": 47.327
+},
+{
+"word": "it's",
+"start": 47.461,
+"end": 47.636
+},
+{
+"word": "still",
+"start": 47.636,
+"end": 47.844
+},
+{
+"word": "standing",
+"start": 47.844,
+"end": 48.369
+},
+{
+"word": "propped",
+"start": 48.577,
+"end": 48.902
+},
+{
+"word": "up",
+"start": 48.902,
+"end": 49.061
+},
+{
+"word": "with",
+"start": 49.061,
+"end": 49.169
+},
+{
+"word": "wooden",
+"start": 49.169,
+"end": 49.427
+},
+{
+"word": "supports",
+"start": 49.427,
+"end": 49.986
+},
+{
+"word": "People",
+"start": 50.319,
+"end": 50.586
+},
+{
+"word": "still",
+"start": 50.586,
+"end": 50.844
+},
+{
+"word": "climb",
+"start": 50.844,
+"end": 51.102
+},
+{
+"word": "the",
+"start": 51.102,
+"end": 51.161
+},
+{
+"word": "stairs",
+"start": 51.161,
+"end": 51.669
+},
+{
+"word": "and",
+"start": 51.828,
+"end": 51.969
+},
+{
+"word": "mass",
+"start": 51.969,
+"end": 52.353
+},
+{
+"word": "is",
+"start": 52.353,
+"end": 52.419
+},
+{
+"word": "still",
+"start": 52.419,
+"end": 52.678
+},
+{
+"word": "held",
+"start": 52.678,
+"end": 52.878
+},
+{
+"word": "inside",
+"start": 52.878,
+"end": 53.328
+},
+{
+"word": "Struck",
+"start": 53.778,
+"end": 54.144
+},
+{
+"word": "by",
+"start": 54.144,
+"end": 54.278
+},
+{
+"word": "lightning",
+"start": 54.278,
+"end": 54.769
+},
+{
+"word": "almost",
+"start": 55.019,
+"end": 55.336
+},
+{
+"word": "burned",
+"start": 55.336,
+"end": 55.603
+},
+{
+"word": "by",
+"start": 55.603,
+"end": 55.753
+},
+{
+"word": "a",
+"start": 55.753,
+"end": 55.794
+},
+{
+"word": "mob",
+"start": 55.794,
+"end": 56.194
+},
+{
+"word": "and",
+"start": 56.444,
+"end": 56.553
+},
+{
+"word": "it's",
+"start": 56.553,
+"end": 56.744
+},
+{
+"word": "still",
+"start": 56.744,
+"end": 56.969
+},
+{
+"word": "alive",
+"start": 56.969,
+"end": 57.42
+},
+{
+"word": "Because",
+"start": 57.74,
+"end": 58.079
+},
+{
+"word": "there's",
+"start": 58.079,
+"end": 58.226
+},
+{
+"word": "a",
+"start": 58.226,
+"end": 58.287
+},
+{
+"word": "tree",
+"start": 58.287,
+"end": 58.549
+},
+{
+"word": "in",
+"start": 58.549,
+"end": 58.649
+},
+{
+"word": "France",
+"start": 58.649,
+"end": 59.15
+}
+]
