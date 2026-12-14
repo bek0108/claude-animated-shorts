@@ -38,12 +38,14 @@ def hh(i, s=0):
 
 
 # cut times (seconds) mirroring story.ts CUT_T; S[k] = the span of picture shot k (1..23)
-CUT_T = [0, La(2), wt(2, "met"), wt(2, "they"), wt(2, "named"), La(3), wt(3, "wrestled"), wt(3, "rode"), wt(3, "copied"), wt(3, "he", 1),
-         La(4), wt(4, "one"), wt(4, "so"), wt(4, "they"), wt(4, "private"), wt(5, "at"), wt(5, "his"), wt(5, "wojtek"), wt(5, "then"),
-         La(6), wt(6, "and"), La(7), wt(7, "because")]
+CUT_T = [0, La(2), wt(2, "then"), wt(2, "a", 0), wt(2, "and", 0), La(3), wt(3, "but"), wt(3, "legend"), wt(3, "forty"), La(4), wt(4, "turned"),
+         wt(4, "then"), wt(4, "and", 0), La(5), wt(5, "it", 1), wt(5, "then"), wt(5, "renamed"), wt(5, "the", 4), La(6), wt(6, "people"),
+         wt(6, "and", 0), La(7), wt(7, "because")]
 _B = [0] + [max(0, F(t, 3)) / FPS for t in CUT_T[1:]] + [DUR]
 S = {i + 1: (_B[i], _B[i + 1]) for i in range(len(CUT_T))}
 T0 = {k: v[0] for k, v in S.items()}
+STRIKE_T = T0[3] + 0.45
+NAIL_T = T0[17] + 0.55
 
 
 def speech_spans(merge=0.3):

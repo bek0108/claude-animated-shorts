@@ -1,4 +1,4 @@
-"""Original score + synthesized sound effects for "Private Wojtek" (the soldier bear). Writes
+"""Original score + synthesized sound effects for "The Chapel Oak" (Allouville-Bellefosse). Writes
 audio/stem_music_raw.wav and audio/stem_sfx_raw.wav (48 kHz stereo, exact video length). All synthesis is our own
 (dsp / instruments / sfx_gen): the series' shuffling work song, an uneasy descent into the shaft, a slow-motion fall into
 a long echoing clang, a comic stab for "HEY!", a bright resolve for the circle, the round cover wobbling and rolling."""
@@ -640,51 +640,45 @@ def sfx():
     s = Track()
     r = R
     S = T.S
-    camp = lambda a, b, g=0.2: (s.add(G.breeze(b - a, r, 0.8), a, g, 0.2), s.add(G.flag_flutter(b - a, r) * 0.4, a, g * 0.5, -0.4))
-    # 1: the camp; boots shuffle; a contented huff from the bear as the pan reaches him
-    camp(0, S[2][0]); s.add(growl(r, 0.6, 120), T.wt(1, "bear") + 0.2, 0.25)
-    # 2: the column marching on gravel, mountain wind
-    s.add(G.breeze(S[3][0] - S[2][0], r, 1.2), S[2][0], 0.25)
-    for k in range(int((S[3][0] - S[2][0]) / 0.27)): s.add(crunch(r, 0.6, 0.18), S[2][0] + k * 0.27, 0.25, r.uniform(-0.4, 0.4))
-    # 3-5: the cub squeaks; tins clink; the heart pops
-    s.add(G.breeze(S[6][0] - S[3][0], r, 0.6), S[3][0], 0.15)
-    s.add(squeak(r, 0.35, 950), S[3][0] + 0.3, 0.3); s.add(squeak(r, 0.3, 1100), S[3][0] + 1.3, 0.25)
-    for k in range(4): s.add(G.clink(r, r.uniform(1600, 2400), 0.15, 1.0) * 0.5, S[4][0] + 0.1 + k * 0.12, 0.3, 0.3)
-    s.add(squeak(r, 0.45, 800), S[4][0] + 0.9, 0.25); s.add(poof(r), S[5][0] + 0.3, 0.15); s.add(squeak(r, 0.5, 700), S[5][0] + 0.6, 0.2)
-    # 6: growing up: a rising boing and a growl that drops in pitch
-    camp(S[6][0], S[11][0], 0.15)
-    s.add(squeak(r, 0.3, 1000), S[6][0] + 0.2, 0.2); s.add(growl(r, 0.8, 150), S[6][0] + 1.0, 0.25)
-    # 7: wrestling: thuds, a cheer, a playful growl
-    for k in range(3): s.add(thud(r), S[7][0] + 0.1 + k * 0.28, 0.35, r.uniform(-0.3, 0.3))
-    s.add(G.hurrah(r, 150, 1.0) * 0.5, S[7][0] + 0.1, 0.2); s.add(growl(r, 0.5, 130), S[7][0] + 0.2, 0.3)
-    # 8: the truck: the engine, a toot of the horn
-    s.add(engine(S[9][0] - S[8][0] + 0.2, r), S[8][0], 0.22); s.add(horn(0.35, r, 1.0), S[8][0] + 0.3, 0.18)
-    # 9-10: stretch whooshes; two salute snaps
-    for k in range(3): s.add(G.whoosh(0.3, r, peak=0.4, f_lo=500, f_hi=2500), S[9][0] + 0.1 + k * 0.5, 0.2)
-    s.add(G.whoosh(0.2, r, peak=0.3, f_lo=800, f_hi=3000), S[10][0] + 0.15, 0.25); s.add(G.whoosh(0.25, r, peak=0.3, f_lo=600, f_hi=2600), S[10][0] + 0.75, 0.3)
-    # 11-15: the port: gulls, water, the ship's horn; whispers; the stamp; boots and claws on the gangway
-    s.add(sea_bed(S[16][0] - S[11][0], r), S[11][0], 0.2)
-    for k in range(5): s.add(gull(r), S[11][0] + 0.3 + k * 1.6 + r.uniform(0, 0.5), 0.12, r.uniform(-0.7, 0.7))
-    s.add(horn(1.6, r, 1.0, far=True), S[11][0] + 0.4, 0.25)
-    s.add(G.babble(S[14][0] - S[13][0], r, 140, 1.0, rate=5.5) * 0.35, S[13][0], 0.18)
-    s.add(thud(r), S[14][0] + 0.55, 0.5); s.add(click(r), S[14][0] + 0.55, 0.3); s.add(rustle(0.4, r), S[14][0] + 0.1, 0.2)
-    for k in range(7): s.add(knock(r, 0.5), S[15][0] + 0.15 + k * 0.3, 0.25, 0.2)
-    s.add(horn(1.2, r, 1.0, far=True), S[15][0] + 1.0, 0.18)
-    # 16-19: the hillside: wind, far booms (the guns), crates handed along, the bear's grunt as he lifts one
-    s.add(G.breeze(S[20][0] - S[16][0], r, 1.0), S[16][0], 0.2)
-    for k in range(10): s.add(boom(r, 0.6, muffled=True), S[16][0] + 0.3 + k * 0.85 + r.uniform(0, 0.3), 0.3, r.uniform(-0.6, 0.6))
-    for k in range(int((S[20][0] - S[17][0]) / 0.62)): s.add(thud(r) * 0.6, S[17][0] + 0.3 + k * 0.62, 0.2, r.uniform(-0.3, 0.3))
-    s.add(growl(r, 0.6, 105), S[19][0] + 0.95, 0.35); s.add(thud(r), S[19][0] + 1.0, 0.3)
-    s.add(G.whoa(r, 140) * 0.5, S[19][0] + 1.4, 0.25)
-    # 20: the stripes pinned on: a click, cheers
-    camp(S[20][0], S[21][0], 0.15); s.add(click(r), S[20][0] + 0.85, 0.35); s.add(G.hurrah(r, 140, 1.0) * 0.6, S[20][0] + 1.0, 0.25)
-    # 21: the badge: a shimmer
-    s.add(shimmer(r), S[21][0] + 0.2, 0.3)
-    # 22: the zoo: birds, distant visitors, the bear's huff
-    s.add(G.bird_chirps(S[23][0] - S[22][0], r, 0.6), S[22][0], 0.12, 0.3); s.add(G.babble(S[23][0] - S[22][0], r, 200, 0.9) * 0.3, S[22][0], 0.1, -0.4)
-    s.add(G.breeze(S[23][0] - S[22][0], r, 0.6), S[22][0], 0.15); s.add(growl(r, 0.5, 125), S[22][0] + 1.4, 0.2)
-    # 23: the camp again
-    camp(S[23][0], T.DUR + 1); s.add(growl(r, 0.5, 120), S[23][0] + 0.8, 0.15)
+    square = lambda a, b, g=0.15: (s.add(G.bird_chirps(b - a, r, 0.6), a, g * 0.6, 0.3), s.add(G.breeze(b - a, r, 0.5), a, g, -0.2))
+    # 1: the square: birds, a breeze, the tourist's camera click
+    square(0, S[2][0]); s.add(shutter(r), 2.4, 0.3, 0.3)
+    # 2: leaves rustling, a peasant's steps
+    square(S[2][0], S[3][0], 0.12); s.add(rustle(S[3][0] - S[2][0], r), S[2][0], 0.12)
+    # 3: the storm: rain, wind, the lightning crack and the thunder
+    s.add(rain(S[5][0] - S[3][0], r), S[3][0], 0.3); s.add(howl(S[5][0] - S[3][0], r, 0.6), S[3][0], 0.15)
+    s.add(thunder(r, near=True), T.STRIKE_T, 0.6); s.add(shatter(r, 0.6), T.STRIKE_T, 0.25)
+    # 4: the slow fire: a low crackle
+    s.add(fire_bed(S[5][0] - S[4][0], r), S[4][0], 0.3)
+    # 5: dawn: birds, a last drip of smoke
+    square(S[5][0], S[6][0], 0.12)
+    # 6-9: the square again; children's laughter and steps as they squeeze in; a cheer for forty
+    square(S[6][0], S[10][0], 0.12)
+    for k in range(int((S[9][0] - S[8][0]) / 0.22)): s.add(G.stroll_step(r, 0.3) * 0.5, S[8][0] + k * 0.22, 0.18, r.uniform(-0.3, 0.3))
+    s.add(G.babble(S[9][0] - S[8][0], r, 280, 0.8, rate=6) * 0.4, S[8][0], 0.15)
+    s.add(G.hurrah(r, 300, 0.8, kid=True) * 0.6, S[9][0] + 0.1, 0.3)
+    # 10-13: hammering, sawing, the bustle of the build
+    for sh_, rate in [(10, 0.32), (12, 0.4), (13, 0.25)]:
+        a, b = S[sh_]
+        for k in range(int((b - a) / rate)): s.add(G.hammer_hit(r, 0.7), a + 0.1 + k * rate, 0.25, r.uniform(-0.4, 0.4))
+    s.add(scrape(0.8, r), S[13][0] + 0.4, 0.2)
+    # 11: inside: a match struck, the candles
+    s.add(fizz(0.4, r), S[11][0] + 0.35, 0.3)
+    # 14-18: night: the mob's tramping feet and angry murmur, torches crackling; the run; the nail; quiet
+    s.add(fire_bed(S[19][0] - S[14][0], r) * 0.5, S[14][0], 0.15, 0.3)
+    s.add(G.babble(S[16][0] - S[14][0], r, 140, 1.1, rate=5.5) * 0.6, S[14][0], 0.22)
+    for k in range(int((S[16][0] - S[14][0]) / 0.3)): s.add(G.boot(r, 0.6), S[14][0] + k * 0.3, 0.15, r.uniform(-0.4, 0.4))
+    for k in range(4): s.add(G.stroll_step(r, 0.6), S[16][0] + k * 0.2, 0.3, -0.3)
+    s.add(G.whoa(r, 150) * 0.5, S[16][0] + 0.8, 0.3)
+    for k in range(3): s.add(G.hammer_hit(r, 1.0), T.NAIL_T - 0.4 + k * 0.2, 0.35, 0.1)
+    s.add(G.babble(S[19][0] - S[18][0], r, 140, 1.0, rate=3.5) * 0.3, S[18][0], 0.12)
+    # 19-20: today: birds, visitors' steps on the wooden stair
+    square(S[19][0], S[21][0], 0.14)
+    for k in range(int((S[21][0] - S[20][0]) / 0.28)): s.add(knock(r, 0.5), S[20][0] + k * 0.28, 0.18, 0.2)
+    # 21: inside: a hush, a small bell
+    s.add(ding(r, 1568), S[21][0] + 0.3, 0.25); s.add(ding(r, 1568), S[21][0] + 1.0, 0.18)
+    # 22-23: the square
+    square(S[22][0], T.DUR + 1)
     return s.b
 
 
@@ -755,42 +749,37 @@ def engine(dur, r, g=1.0):
 def music():
     m = Track()
     S = T.S
-    # 1: the line-up: a snare roll into a proud brass march; a comic tuba slide on "He was also a bear"
-    for k in range(16): m.add(I.snare(0.25 + 0.02 * k, R, 0.1), 0.05 + k * 0.06, 0.35, 0.1)
-    march(m, 1.0, S[2][0], 0.42, 0.6)
-    m.add(I.brass(m2f(nm("G2")), 0.9, 0.8, R, "tuba", fall=-7), T.wt(1, "bear") - 0.05, 0.75)
-    # 2-5: Iran: a gentle pad, plucks, a music-box "aww" for the cub, a heart on the glock
-    pad(m, S[2][0], S[6][0], ["D2", "A2", "D3", "F#3"], 0.35, 0.45, 1300)
-    arp(m, S[2][0], S[3][0], ["D4", "A4", "F#4", "A4"], 0.3, "pluck", 0.45, 0.3, -0.1)
-    arp(m, S[3][0], S[6][0], ["F#5", "A5", "D6", "A5", "E5", "G5"], 0.27, "box", 0.45, 0.3, 0.2)
-    gliss(m, S[5][0] + 0.3, ["D6", "F#6", "A6"], 0.08, "glock", 0.45, 0.35)
-    # 6-10: growing up: a bouncy mazurka-ish waltz, a boing as he grows, stabs for the wrestle, a toot for the truck
-    waltz(m, S[6][0], S[11][0], 0.3, 0.55, True, 0, 1.0, 0.3)
-    gliss(m, S[6][0] + 0.25, ["G4", "B4", "D5", "G5", "B5", "D6"], 0.12, "glock", 0.5, 0.35)
-    stab(m, S[7][0] + 0.05, ["C3", "E3", "G3"], 0.8, 0.18, "stab", 0.6)
-    stab(m, S[10][0] + 0.75, ["C4", "E4", "G4", "C5"], 0.8, 0.3, "horn", 0.6)
-    # 11-15: the port: the march again; it stops dead at "One problem"; a sneaky huddle; a stamp and a triumphant tag
-    march(m, S[11][0], S[12][0], 0.42, 0.55)
-    stab(m, S[12][0] + 0.05, ["B2", "F3", "B3"], 0.9, 0.3, "stab", 0.8)
-    pad(m, S[12][0], S[13][0], ["B1", "F2", "B2"], 0.35, 0.4, 700)
-    sneak(m, S[13][0], S[14][0], 0.28, 0.45, 0.8)
-    stab(m, S[14][0] + 0.55, ["C3", "G3", "C4", "E4"], 1.0, 0.5, "stab", 0.8)
-    march(m, S[15][0], S[16][0], 0.4, 0.6)
-    # 16-19: Monte Cassino: low drums, a dark pad; the bear lifts the crate: a big heroic swell
-    pad(m, S[16][0], S[19][0], ["D2", "A2", "D3", "F3"], 0.45, 0.55, 700)
-    drums(m, S[16][0], S[19][0] + 1.0, 0.42, 0.7, 0.45, "D2")
-    m.add(I.cymbal(0.4, R, 2.0, 0.7), S[19][0] + 0.7, 0.22)
-    pad(m, S[19][0] + 0.9, S[20][0], ["D2", "A2", "D3", "F#3", "A3"], 0.5, 0.6, 1600)
-    for k, (q, d) in enumerate([("A3", 0.4), ("D4", 0.4), ("F#4", 0.4), ("A4", 1.2)]): m.add(I.brass(m2f(nm(q)), d, 0.7, R, "horn"), S[19][0] + 1.0 + [0, 0.4, 0.8, 1.2][k], 0.55)
-    # 20: the stripes: a fanfare; 21: the badge shimmers
-    for k, q in enumerate([["C4", "E4", "G4"], ["C4", "E4", "G4"], ["C4", "F4", "A4"], ["E4", "G4", "C5"]]): stab(m, S[20][0] + 0.85 + [0, 0.18, 0.36, 0.6][k], q, 0.85, 0.16 if k < 3 else 0.6, "horn", 0.65)
-    shimmer_chord(m, S[21][0], S[22][0] - S[21][0])
-    # 22: the zoo: a quiet hymn on the music box over a warm pad
-    pad(m, S[22][0], S[23][0], ["G2", "D3", "G3", "B3"], 0.35, 0.45, 1200)
-    hymn(m, S[22][0] + 0.1, S[23][0], 0.36, "box")
-    # 23: the line-up again: the snare roll and the march, on into the loop
-    for k in range(16): m.add(I.snare(0.25 + 0.02 * k, R, 0.1), S[23][0] + k * 0.06, 0.35, 0.1)
-    march(m, S[23][0] + 0.95, T.DUR, 0.42, 0.6)
+    # 1: wonder: a soft pad, a music-box line climbing with the tilt up the tree
+    pad(m, 0.0, S[2][0], ["D3", "A3", "D4", "F#4"], 0.32, 0.45, 1500)
+    arp(m, 0.2, S[2][0], ["D5", "F#5", "A5", "D6", "A5", "F#5"], 0.3, "box", 0.45, 0.32, 0.1)
+    # 2: centuries back: a warm old-world hymn on plucked strings
+    pad(m, S[2][0], S[3][0], ["G2", "D3", "G3", "B3"], 0.35, 0.45, 1200)
+    hymn(m, S[2][0] + 0.1, S[3][0], 0.33, "box")
+    # 3-5: the storm: a low dark drone; a cymbal swell into the strike; a slow burn; a pale dawn chord
+    pad(m, S[3][0], S[5][0], ["D2", "A2", "Eb3"], 0.45, 0.55, 600)
+    m.add(I.cymbal(0.5, R, 2.0, 0.8), T.STRIKE_T - 0.3, 0.3)
+    stab(m, T.STRIKE_T, ["D2", "D3", "A3"], 1.0, 0.5, "stab", 0.9)
+    pad(m, S[5][0], S[6][0], ["F2", "C3", "F3", "A3"], 0.35, 0.45, 1400)
+    # 6-9: the priest's idea: a light, playful pizzicato; a glock tick for every child; a fanfare for forty
+    sneak(m, S[6][0], S[10][0], 0.3, 0.45, 0.8)
+    for k in range(39): m.add(I.glock(m2f(nm(["C6", "D6", "E6", "G6"][k % 4])), 0.35, R, 0.4), S[8][0] + k * (S[9][0] - S[8][0]) / 39, 0.18, 0.2)
+    for k, q in enumerate([["C4", "E4", "G4"], ["C4", "E4", "G4"], ["F4", "A4", "C5"], ["E4", "G4", "C5"]]): stab(m, S[9][0] + 0.05 + [0, 0.15, 0.3, 0.5][k], q, 0.85, 0.15 if k < 3 else 0.5, "horn", 0.6)
+    # 10-13: the build: a bustling waltz, sparkles as the pieces appear, a rising gliss as the roof goes on
+    waltz(m, S[10][0], S[14][0], 0.27, 0.55, True, 0, 1.0, 0.3)
+    gliss(m, S[13][1] - 0.5, ["C5", "E5", "G5", "C6", "E6", "G6"], 0.06, "glock", 0.5, 0.4)
+    # 14-18: the mob: drums and a dark pad; a stab as the man steps in; the nail; the tension lets go
+    pad(m, S[14][0], S[18][0], ["D2", "A2", "D3", "F3"], 0.45, 0.55, 700)
+    drums(m, S[14][0], S[16][0] + 0.3, 0.42, 0.75, 0.45, "D2")
+    stab(m, S[16][0] + 0.75, ["D3", "F3", "Ab3", "D4"], 1.0, 0.35, "stab", 0.8)
+    pad(m, S[18][0], S[19][0], ["F2", "C3", "F3", "A3"], 0.35, 0.45, 1300)
+    for k, q in enumerate(["A4", "G4", "F4", "C4"]): m.add(I.vibes(m2f(nm(q)), 0.5, R, 1.4), S[18][0] + 0.45 + k * 0.18, 0.3)
+    # 19-21: today: the warm theme back, a soft organ-like pad in the chapel
+    pad(m, S[19][0], S[22][0], ["D3", "A3", "D4", "F#4", "A4"], 0.4, 0.5, 1700)
+    arp(m, S[19][0], S[21][0], ["D5", "A5", "F#5", "A5"], 0.25, "glock", 0.38, 0.25, 0.1)
+    hymn(m, S[21][0], S[22][0], 0.3, "box")
+    # 22-23: the tourist: the wonder pad again, on into the loop
+    pad(m, S[22][0], T.DUR, ["D3", "A3", "D4", "F#4"], 0.32, 0.45, 1500)
+    arp(m, S[22][0] + 0.2, T.DUR, ["D5", "F#5", "A5", "D6", "A5", "F#5"], 0.3, "box", 0.45, 0.32, 0.1)
     return m.b
 
 

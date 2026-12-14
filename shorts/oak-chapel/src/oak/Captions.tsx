@@ -24,9 +24,10 @@ const CHUNKS: Chunk[] = (() => {
 })();
 // the script's punctuation: line ends get a full stop (the last line trails off), plus the commas and the colon
 const MARK: Record<number, Record<string, string>> = {
-  1: { Two: ",", rank: ",", paybook: "." }, 2: { "1942": ",", cub: "." }, 3: { soldiers: ".", them: ",", did: "." },
-  4: { Italy: ".", problem: ":", ship: ".", crazy: "." }, 5: { "1944": ",", Cassino: ",", guns: ".", crates: "." },
-  6: { corporal: "." }, 7: { war: ",", zoo: ",", visit: ".", Two: "," },
+  1: { "it#0": ",", "it#1": "," }, 2: { France: ",", old: ".", Then: ",", ago: ",", "it#0": "." },
+  3: { down: ".", idea: ".", "inside#1": "." }, 4: { "1600s": ",", chapel: ".", Then: ",", second: ",", it: ",", Room: "," },
+  5: { Revolution: ",", down: ".", rulers: ".", Reason: "." }, 6: { Today: ",", standing: ",", supports: ".", stairs: "," },
+  7: { lightning: ",", mob: ",", alive: "." },
 };
 const PUNCT: Record<string, string> = {};
 LINES.forEach((L, i) => {

@@ -1,10 +1,10 @@
 // The whole place as one three.js scene, every set far from the others.
-// The camp: a sandy plain, rows of canvas ridge tents, parked trucks, stacked jerrycans and crates, a flagpole, low
-// dusty hills. The mountain road in Iran: a dirt road under rocky ochre mountains, a parked truck. The desert road for
-// the truck ride (telegraph poles, dunes). The port: a concrete quay, a grey troopship with its gangway, the
-// NO ANIMALS sign, a table. Monte Cassino: a rocky hillside with scrub and olive trees, ammunition crates stacked,
-// a truck, a field gun under netting, the monastery on its mountain far off. The badge plate. The Scottish zoo: grass,
-// rocks, a pool, a stone wall, iron railings. One moving truck (shot 8).
+// The village square: grass and a gravel path, the old oak in the middle, the stone church behind it, old stone and
+// half-timbered houses round the square. The oak: a vast, twisted, gnarled trunk on spreading roots, heavy limbs and
+// leaf crowns; its states: intact (before the lightning), burnt hollow, the chapel being built (the door, the altar, a
+// window, the spiral stair step by step, the little pointed roof), the chapel in the 1790s, and today (wooden props,
+// oak shingles on the dead wood, thinner leaves). The chapel inside the trunk: a tiny round room, the altar, the
+// Madonna, candles.
 import * as THREE from "three";
 import { Batch, boxGeo, V, lam, Kit, setSight } from "./build";
 import { ctex, cloudHD } from "./paint";
@@ -14,70 +14,53 @@ import { TONE, CHAR, untone } from "./shade";
 import { NOINK } from "./ink";
 import { Pool, Actor, Fx } from "./cards";
 import { stage } from "./cast";
-import {
-  FPS, SHOTS, camAt, ShotDef, V3, clamp01, segAt, hh, alias, T1,
-  LINE_X0, IRAN, ROAD, PORT, CASSINO, BADGE, ZOO, RAMP_X0, RAMP_X1, DECK_Y, RAMP_Z, STACK, LORRY, truckX,
-} from "./story";
+import { FPS, SHOTS, camAt, ShotDef, V3, clamp01, segAt, hh, alias, T1, CHAPEL, oakAt, trunkR, STEP_N, stepAt, UPPER_TH, DOOR_TH, TRUNK_H, STEP_RISE } from "./story";
 
 export const loadKit = () => Promise.resolve({} as Kit);
 
 // ---------------- textures ----------------
 const rep = (t: THREE.Texture) => { t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; };
-const sandTex = (key: string, base: string) => rep(ctex(key, 512, 512, (g, r) => {
+const barkTex = () => rep(ctex("oakBark", 512, 1024, (g, r) => {
+  g.fillStyle = "#a08a6c"; g.fillRect(0, 0, 512, 1024);
+  // deep vertical furrows, ridged plates between them
+  for (let i = 0; i < 34; i++) { const x0 = r() * 512; g.strokeStyle = `rgba(40,30,22,${(0.45 + r() * 0.3).toFixed(2)})`; g.lineWidth = 4 + r() * 7; g.beginPath(); let x = x0; g.moveTo(x, 0); for (let y = 0; y <= 1024; y += 64) { x += (r() - 0.5) * 22; g.lineTo(x, y); } g.stroke(); }
+  for (let i = 0; i < 300; i++) { g.fillStyle = `rgba(${r() < 0.5 ? "150,136,116" : "60,50,40"},0.25)`; g.fillRect(r() * 512, r() * 1024, 8 + r() * 18, 3 + r() * 4); }
+  for (let i = 0; i < 14; i++) { g.fillStyle = "rgba(90,120,60,0.22)"; g.beginPath(); g.ellipse(r() * 512, r() * 1024, 20 + r() * 40, 40 + r() * 80, 0, 0, 7); g.fill(); }
+}));
+const shingleTex = () => rep(ctex("oakShingles", 512, 512, (g, r) => {
+  g.fillStyle = "#8a7660"; g.fillRect(0, 0, 512, 512);
+  for (let y = 0; y < 512; y += 32) for (let x = -((y / 32) % 2) * 20; x < 512; x += 40) { const c = 110 + Math.floor(r() * 40); g.fillStyle = `rgb(${c},${c - 14},${c - 30})`; g.fillRect(x + 2, y + 2, 36, 30); g.strokeStyle = "rgba(50,40,30,0.6)"; g.lineWidth = 2; g.strokeRect(x + 2, y + 2, 36, 30); g.fillStyle = "rgba(40,30,20,0.35)"; g.fillRect(x + 2, y + 26, 36, 6); }
+}));
+const grassTex = () => rep(ctex("squareGrass", 512, 512, (g, r) => {
+  g.fillStyle = "#6a9a48"; g.fillRect(0, 0, 512, 512);
+  for (let i = 0; i < 9000; i++) { g.strokeStyle = `rgba(${r() < 0.5 ? "50,90,36" : "150,196,100"},0.35)`; g.lineWidth = 1.5; const x = r() * 512, y = r() * 512; g.beginPath(); g.moveTo(x, y); g.lineTo(x + (r() - 0.5) * 4, y - 5 - r() * 5); g.stroke(); }
+  for (let i = 0; i < 40; i++) { g.fillStyle = r() < 0.5 ? "rgba(255,250,240,0.8)" : "rgba(250,220,80,0.8)"; g.beginPath(); g.arc(r() * 512, r() * 512, 2.5, 0, 7); g.fill(); }
+}));
+const gravelTex = () => rep(ctex("gravel", 512, 512, (g, r) => {
+  g.fillStyle = "#c4b8a0"; g.fillRect(0, 0, 512, 512);
+  for (let i = 0; i < 6000; i++) { const c = 140 + Math.floor(r() * 90); g.fillStyle = `rgb(${c},${c - 8},${c - 22})`; g.beginPath(); g.arc(r() * 512, r() * 512, 1.5 + r() * 2.5, 0, 7); g.fill(); }
+}));
+const stoneTex = (key: string, base: string) => rep(ctex(key, 512, 512, (g, r) => {
   g.fillStyle = base; g.fillRect(0, 0, 512, 512);
-  for (let i = 0; i < 9000; i++) { g.fillStyle = `rgba(${r() < 0.5 ? "120,96,60" : "250,236,200"},${(0.08 + r() * 0.14).toFixed(2)})`; g.fillRect(r() * 512, r() * 512, 2, 2); }
-  for (let i = 0; i < 14; i++) { g.fillStyle = "rgba(150,120,80,0.12)"; g.beginPath(); g.ellipse(r() * 512, r() * 512, 40 + r() * 80, 12 + r() * 20, r() * 3, 0, 7); g.fill(); }
-  for (let i = 0; i < 30; i++) { g.fillStyle = "rgba(110,96,80,0.5)"; g.beginPath(); g.ellipse(r() * 512, r() * 512, 3 + r() * 5, 2 + r() * 3, 0, 0, 7); g.fill(); }
+  for (let y = 0; y < 512; y += 42) for (let x = -((y / 42) % 2) * 34; x < 512; x += 68) { const c = r(); g.fillStyle = `rgba(${c < 0.5 ? "255,248,230" : "110,100,84"},${(0.1 + r() * 0.15).toFixed(2)})`; g.fillRect(x + 3, y + 3, 62, 36); g.strokeStyle = "rgba(90,80,66,0.6)"; g.lineWidth = 3; g.strokeRect(x + 3, y + 3, 62, 36); }
+  for (let i = 0; i < 12; i++) { g.fillStyle = "rgba(80,100,60,0.15)"; g.beginPath(); g.ellipse(r() * 512, 380 + r() * 130, 30 + r() * 50, 12 + r() * 20, 0, 0, 7); g.fill(); }
 }));
-const rockTex = (key: string, base: string) => rep(ctex(key, 512, 512, (g, r) => {
-  g.fillStyle = base; g.fillRect(0, 0, 512, 512);
-  for (let i = 0; i < 60; i++) { g.strokeStyle = "rgba(70,50,36,0.35)"; g.lineWidth = 2 + r() * 3; g.beginPath(); let x = r() * 512, y = r() * 512; g.moveTo(x, y); for (let k = 0; k < 4; k++) { x += (r() - 0.5) * 90; y += r() * 50; g.lineTo(x, y); } g.stroke(); }
-  for (let i = 0; i < 4000; i++) { g.fillStyle = `rgba(${r() < 0.5 ? "90,70,50" : "240,220,190"},0.12)`; g.fillRect(r() * 512, r() * 512, 3, 3); }
+const timberTex = () => rep(ctex("halfTimber", 512, 512, (g) => {
+  g.fillStyle = "#efe6d2"; g.fillRect(0, 0, 512, 512);
+  g.fillStyle = "#5a3a24";
+  for (const x of [0, 120, 250, 380, 500]) g.fillRect(x, 0, 14, 512);
+  for (const y of [0, 250, 498]) g.fillRect(0, y, 512, 14);
+  g.save(); for (const [x0, x1] of [[14, 120], [264, 380]]) { g.beginPath(); g.moveTo(x0, 250); g.lineTo(x1, 14); g.lineTo(x1, 34); g.lineTo(x0 + 16, 250); g.fill(); } g.restore();
 }));
-const canvasTex = () => rep(ctex("tentCanvas", 256, 256, (g, r) => {
-  g.fillStyle = "#b8a878"; g.fillRect(0, 0, 256, 256);
-  for (let i = 0; i < 40; i++) { g.strokeStyle = "rgba(120,100,60,0.18)"; g.lineWidth = 2; const x = r() * 256; g.beginPath(); g.moveTo(x, 0); g.lineTo(x + (r() - 0.5) * 30, 256); g.stroke(); }
-  g.fillStyle = "rgba(120,96,60,0.25)"; for (let i = 0; i < 6; i++) { g.beginPath(); g.ellipse(r() * 256, 200 + r() * 56, 30, 10, 0, 0, 7); g.fill(); }
+const roofTileTex = (key: string, base: string) => rep(ctex(key, 256, 256, (g, r) => {
+  g.fillStyle = base; g.fillRect(0, 0, 256, 256);
+  for (let y = 0; y < 256; y += 16) { g.fillStyle = "rgba(30,24,20,0.35)"; g.fillRect(0, y + 13, 256, 3); for (let x = -((y / 16) % 2) * 8; x < 256; x += 16) { g.fillStyle = `rgba(${r() < 0.5 ? "255,240,220" : "40,30,26"},0.1)`; g.fillRect(x + 1, y, 14, 13); } }
 }));
-const grassTex = () => rep(ctex("zooGrass", 512, 512, (g, r) => {
-  g.fillStyle = "#5e8a3e"; g.fillRect(0, 0, 512, 512);
-  for (let i = 0; i < 9000; i++) { g.strokeStyle = `rgba(${r() < 0.5 ? "40,80,30" : "150,190,90"},0.35)`; g.lineWidth = 1.5; const x = r() * 512, y = r() * 512; g.beginPath(); g.moveTo(x, y); g.lineTo(x + (r() - 0.5) * 4, y - 6 - r() * 6); g.stroke(); }
+const panelTex = () => rep(ctex("chapelWood", 512, 512, (g, r) => {
+  g.fillStyle = "#8a5a32"; g.fillRect(0, 0, 512, 512);
+  for (let x = 0; x < 512; x += 64) { g.fillStyle = `rgba(${r() < 0.5 ? "255,220,170" : "40,24,12"},0.08)`; g.fillRect(x, 0, 62, 512); g.fillStyle = "rgba(40,24,12,0.5)"; g.fillRect(x + 62, 0, 2, 512); }
+  for (let i = 0; i < 80; i++) { g.strokeStyle = "rgba(60,36,18,0.2)"; g.lineWidth = 1; const x = r() * 512; g.beginPath(); g.moveTo(x, 0); g.bezierCurveTo(x + 6, 170, x - 6, 340, x, 512); g.stroke(); }
 }));
-const concreteTex = () => rep(ctex("quayConcrete", 512, 512, (g, r) => {
-  g.fillStyle = "#a8a498"; g.fillRect(0, 0, 512, 512);
-  g.strokeStyle = "rgba(80,76,68,0.6)"; g.lineWidth = 3; for (let k = 0; k <= 512; k += 128) { g.beginPath(); g.moveTo(k, 0); g.lineTo(k, 512); g.stroke(); g.beginPath(); g.moveTo(0, k); g.lineTo(512, k); g.stroke(); }
-  for (let i = 0; i < 5000; i++) { g.fillStyle = `rgba(${r() < 0.5 ? "70,66,60" : "220,216,206"},0.15)`; g.fillRect(r() * 512, r() * 512, 2, 2); }
-  for (let i = 0; i < 6; i++) { g.fillStyle = "rgba(60,56,50,0.15)"; g.beginPath(); g.ellipse(r() * 512, r() * 512, 30 + r() * 50, 20 + r() * 30, 0, 0, 7); g.fill(); }
-}));
-const hullTex = () => rep(ctex("shipHull", 1024, 512, (g, r) => {
-  g.fillStyle = "#5a6068"; g.fillRect(0, 0, 1024, 512);
-  g.fillStyle = "#8a2a22"; g.fillRect(0, 430, 1024, 82);
-  for (let x = 0; x < 1024; x += 64) { g.fillStyle = "rgba(40,44,50,0.4)"; g.fillRect(x, 0, 3, 430); }
-  for (let x = 32; x < 1024; x += 90) { g.fillStyle = "#2a2e34"; g.beginPath(); g.arc(x, 140, 13, 0, 7); g.fill(); g.strokeStyle = "#a8acb0"; g.lineWidth = 4; g.stroke(); }
-  for (let i = 0; i < 30; i++) { g.fillStyle = "rgba(120,70,40,0.3)"; g.fillRect(r() * 1024, 160 + r() * 260, 4, 30 + r() * 60); }
-}));
-const signTex = () => ctex("noAnimals", 512, 340, (g) => {
-  g.fillStyle = "#f4f0e4"; g.fillRect(0, 0, 512, 340); g.strokeStyle = "#b8281e"; g.lineWidth = 18; g.strokeRect(9, 9, 494, 322);
-  // a paw print under a red bar
-  g.fillStyle = "#2a2226"; g.beginPath(); g.ellipse(256, 150, 46, 38, 0, 0, 7); g.fill(); for (const [x, y] of [[200, 92], [236, 74], [276, 74], [312, 92]]) { g.beginPath(); g.ellipse(x, y, 15, 19, 0, 0, 7); g.fill(); }
-  g.strokeStyle = "#b8281e"; g.lineWidth = 16; g.beginPath(); g.arc(256, 128, 92, 0, 7); g.stroke(); g.beginPath(); g.moveTo(192, 64); g.lineTo(320, 192); g.stroke();
-  g.fillStyle = "#1e1a1c"; g.font = "900 66px Montserrat, Arial Black, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("NO ANIMALS", 256, 280);
-});
-const monasteryTex = () => ctex("monastery", 512, 256, (g, r) => {
-  g.fillStyle = "#e8dcc4"; g.fillRect(0, 0, 512, 256);
-  for (let row = 0; row < 3; row++) for (let x = 14; x < 512; x += 26) { g.fillStyle = "#3a3430"; g.fillRect(x, 50 + row * 60, 10, 22); }
-  g.fillStyle = "rgba(120,100,80,0.25)"; for (let i = 0; i < 40; i++) g.fillRect(r() * 512, r() * 256, 20, 4);
-});
-const woolTex = () => ctex("badgeWool", 1024, 1024, (g, r) => {
-  g.fillStyle = "#6a6040"; g.fillRect(0, 0, 1024, 1024);
-  for (let i = 0; i < 60000; i++) { g.fillStyle = `rgba(${r() < 0.5 ? "40,36,22" : "150,140,100"},0.15)`; g.fillRect(r() * 1024, r() * 1024, 2, 2); }
-  const vg = g.createRadialGradient(512, 512, 200, 512, 512, 760); vg.addColorStop(0, "rgba(255,240,200,0.08)"); vg.addColorStop(1, "rgba(0,0,0,0.5)"); g.fillStyle = vg; g.fillRect(0, 0, 1024, 1024);
-});
-const stoneWallTex = () => rep(ctex("zooStone", 512, 512, (g, r) => {
-  g.fillStyle = "#8a8478"; g.fillRect(0, 0, 512, 512);
-  for (let y = 0; y < 512; y += 48) for (let x = -((y / 48) % 2) * 40; x < 512; x += 80) { const c = 110 + Math.floor(r() * 50); g.fillStyle = `rgb(${c},${c - 6},${c - 16})`; g.beginPath(); g.ellipse(x + 40, y + 24, 36, 20, 0, 0, 7); g.fill(); g.strokeStyle = "rgba(50,46,40,0.6)"; g.lineWidth = 3; g.stroke(); }
-}));
-
 const rod = (a: V3, b: V3, r0: number, r1 = r0, seg = 8) => {
   const A = V(...a), Bv = V(...b), g = new THREE.CylinderGeometry(r1, r0, Math.max(1e-3, A.distanceTo(Bv)), seg, 1, true);
   return g.applyMatrix4(new THREE.Matrix4().compose(A.clone().add(Bv).multiplyScalar(0.5), new THREE.Quaternion().setFromUnitVectors(V(0, 1, 0), Bv.clone().sub(A).normalize()), V(1, 1, 1)));
@@ -124,63 +107,68 @@ const frameGeo = (w: number, h: number, bar: number, d: number) => {
 const ceil = (x0: number, x1: number, z0: number, z1: number, y: number) => new THREE.PlaneGeometry(x1 - x0, z1 - z0).rotateX(Math.PI / 2).translate((x0 + x1) / 2, y, (z0 + z1) / 2);
 const glowMat = (r: number, g: number, b: number) => new THREE.MeshBasicMaterial({ color: new THREE.Color(r, g, b), fog: false, toneMapped: true });
 const place = (g: THREE.BufferGeometry, x: number, y: number, z: number, ry = 0) => g.rotateY(ry).translate(x, y, z);
-
-/** a WWII 3-ton truck along +x (cab at +x): sand-painted body, a flat windscreen, round fenders, a canvas tilt over
- *  the bed, six wheels. Adds static pieces to `b`; with `wheels` it returns the wheel meshes separately (moving) */
-const PAINT = "#9a8a5a";
-const truckParts = (add: (g: THREE.BufferGeometry, m: THREE.Material) => void, wheel: (g: THREE.BufferGeometry, m: THREE.Material) => void) => {
-  const body = lam("truckPaint", () => ({ color: PAINT })), dark = lam("truckDark", () => ({ color: "#3a3630" })), tilt = lam("tentCanvas", () => ({ map: canvasTex() }));
-  const glass = lam("truckGlass", () => ({ color: "#3a4a58" })), tyre = lam("tyre", () => ({ color: "#1e1e20" })), hub = lam("hub", () => ({ color: "#6a6250" }));
-  add(boxGeo(V(-2.6, 0.55, -0.95), V(2.2, 0.8, 0.95)), dark);                       // chassis
-  add(boxGeo(V(-2.6, 0.8, -1.05), V(0.6, 1.25, 1.05)), body);                       // bed sides
-  add(new THREE.CylinderGeometry(1.05, 1.05, 3.2, 20, 1, false, 0, Math.PI).rotateZ(Math.PI / 2).rotateX(Math.PI / 2).translate(-1.0, 1.25, 0).scale(1, 1, 1), tilt);
-  // the cab: a lower body, a roof, a back wall, corner pillars; the side windows are open (we see who rides in it)
-  add(boxGeo(V(0.7, 0.8, -0.95), V(1.7, 1.42, 0.95)), body); add(boxGeo(V(0.66, 1.9, -0.98), V(1.74, 2.04, 0.98)), body);
-  add(boxGeo(V(0.7, 1.42, -0.95), V(0.8, 1.9, 0.95)), body);
-  for (const s of [-1, 1]) add(boxGeo(V(1.6, 1.42, s * 0.95 - 0.07), V(1.7, 1.9, s * 0.95 + 0.07)), body);
-  add(boxGeo(V(0.8, 1.0, -0.9), V(1.0, 1.65, 0.9)), dark);                           // the seat back
-  add(boxGeo(V(1.7, 0.8, -0.7), V(2.6, 1.45, 0.7)), body);                          // bonnet
-  add(boxGeo(V(1.69, 1.5, -0.85), V(1.72, 1.95, 0.85)), glass);                     // windscreen
-  for (const s of [-1, 1]) {
-    add(new THREE.CylinderGeometry(0.5, 0.5, 0.3, 16, 1, false, 0, Math.PI).rotateX(Math.PI / 2).translate(2.05, 0.75, s * 0.85), body); // fender
-  }
-  add(boxGeo(V(2.6, 0.9, -0.6), V(2.65, 1.35, 0.6)), lam("grille", () => ({ color: "#2a2a26" })));
-  for (const s of [-1, 1]) add(new THREE.CylinderGeometry(0.12, 0.12, 0.08, 14).rotateZ(Math.PI / 2).translate(2.66, 1.2, s * 0.5), lam("lamp", () => ({ color: "#e8e0c0" })));
-  for (const x of [-2.0, -1.1, 2.0]) for (const s of [-1, 1]) { wheel(new THREE.CylinderGeometry(0.45, 0.45, 0.32, 20).rotateX(Math.PI / 2).translate(x, 0.45, s * 0.92), tyre); wheel(new THREE.CylinderGeometry(0.2, 0.2, 0.34, 10).rotateX(Math.PI / 2).translate(x, 0.45, s * 0.92), hub); }
-};
-const staticTruck = (b: Batch, x: number, z: number, yaw: number) => {
-  const m = new THREE.Matrix4().makeRotationY(yaw).setPosition(x, 0, z);
-  const f = (g: THREE.BufferGeometry, mt: THREE.Material) => b.add(g, mt, m);
-  truckParts(f, f);
-};
-/** a ridge tent: two pitched canvas planes, end walls, a pole */
-const tent = (b: Batch, x: number, z: number, w = 3.0, d = 4.0, h = 2.2) => {
-  const c = lam("tentCanvas", () => ({ map: canvasTex(), side: THREE.DoubleSide }));
-  const g = new THREE.BufferGeometry();
-  const P = [[-w / 2, 0, -d / 2], [0, h, -d / 2], [-w / 2, 0, d / 2], [0, h, -d / 2], [0, h, d / 2], [-w / 2, 0, d / 2], [w / 2, 0, -d / 2], [w / 2, 0, d / 2], [0, h, -d / 2], [0, h, -d / 2], [w / 2, 0, d / 2], [0, h, d / 2],
-    [-w / 2, 0, d / 2], [0, h, d / 2], [w / 2, 0, d / 2], [-w / 2, 0, -d / 2], [w / 2, 0, -d / 2], [0, h, -d / 2]].flat();
-  g.setAttribute("position", new THREE.Float32BufferAttribute(P, 3)); g.computeVertexNormals();
-  g.setAttribute("uv", new THREE.Float32BufferAttribute(P.map((v, i) => (i % 3 === 0 ? v * 0.3 : i % 3 === 1 ? v * 0.3 : 0)).filter((_, i) => i % 3 !== 2), 2));
-  b.add(g.translate(x, 0, z), c);
-  b.add(new THREE.PlaneGeometry(0.7, 1.5).translate(x, 0.75, z + d / 2 + 0.01), lam("tentDoor", () => ({ color: "#3a3424" })));
-};
 const hill = (b: Batch, m: THREE.Material, x: number, z: number, r: number, h: number, seed: number) => {
   const g = new THREE.SphereGeometry(r, 18, 10, 0, Math.PI * 2, 0, Math.PI / 2);
   const pos = g.attributes.position as THREE.BufferAttribute;
   for (let k = 0; k < pos.count; k++) { const y = pos.getY(k); pos.setY(k, (y / r) * h * (1 + 0.15 * Math.sin(pos.getX(k) * 0.3 + seed) * (y / r))); }
   g.computeVertexNormals(); b.add(g.translate(x, 0, z), m);
 };
-const crateStack = (b: Batch, x: number, z: number, nx: number, nz: number, ny: number) => {
-  const w = lam("crateWood", () => ({ color: "#8a6a3a" })), dk = lam("crateEdge", () => ({ color: "#5a4222" }));
-  for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) for (let k = 0; k < ny - ((i + j) % 2); k++) {
-    const x0 = x + i * 0.62, z0 = z + j * 0.42, y0 = k * 0.36;
-    b.add(boxGeo(V(x0, y0, z0), V(x0 + 0.58, y0 + 0.34, z0 + 0.38)), w);
-    b.add(boxGeo(V(x0 - 0.005, y0 + 0.14, z0 - 0.005), V(x0 + 0.585, y0 + 0.17, z0 + 0.385)), dk);
+
+/** a gnarled, twisting tube (branches, roots): rods between points with a tapering radius */
+const limb = (b: Batch | THREE.Group, m: THREE.Material, pts: V3[], r0: number, r1: number) => {
+  for (let i = 0; i + 1 < pts.length; i++) {
+    const ra = r0 + (r1 - r0) * (i / (pts.length - 1)), rb = r0 + (r1 - r0) * ((i + 1) / (pts.length - 1));
+    const g = rod(pts[i], pts[i + 1], ra, rb, 12);
+    if (b instanceof Batch) b.add(g, m); else { const me = new THREE.Mesh(g, m); me.castShadow = true; b.add(me); }
+    const j = new THREE.SphereGeometry(rb * 1.02, 12, 8).translate(...pts[i + 1]);
+    if (b instanceof Batch) b.add(j, m); else b.add(new THREE.Mesh(j, m));
   }
 };
-const tree = (b: Batch, x: number, z: number, s: number, leafCol: string, key: string) => {
-  b.add(rod([x, 0, z], [x + 0.1 * s, 1.6 * s, z], 0.12 * s, 0.08 * s), lam("treeTrunk", () => ({ color: "#6a4a32" })));
-  for (let k = 0; k < 3; k++) b.add(new THREE.IcosahedronGeometry(0.9 * s, 1).translate(x + (k - 1) * 0.5 * s, 2.0 * s + (k % 2) * 0.4 * s, z + (k - 1) * 0.2 * s), lam(key, () => ({ color: leafCol })));
+/** the trunk: a lobed, twisted cylinder on the trunkR profile; `hollow` darkens the burnt opening at the front */
+const trunkGeo = (hollow: boolean) => {
+  const g = new THREE.CylinderGeometry(1, 1, TRUNK_H, 128, 60, true).translate(0, TRUNK_H / 2, 0);
+  const pos = g.attributes.position as THREE.BufferAttribute, uv = g.attributes.uv as THREE.BufferAttribute;
+  const col = new Float32Array(pos.count * 3);
+  for (let k = 0; k < pos.count; k++) {
+    const x = pos.getX(k), y = pos.getY(k), z = pos.getZ(k), th = Math.atan2(z, x), r = trunkR(y, th);
+    pos.setXYZ(k, Math.cos(th) * r, y, Math.sin(th) * r);
+    uv.setXY(k, (th / (Math.PI * 2)) * 6, y / 2.2);
+    // the hollow: an arched opening about the door direction, charred round its edge
+    let d = th - DOOR_TH; while (d > Math.PI) d -= Math.PI * 2; while (d < -Math.PI) d += Math.PI * 2;
+    const hw = 0.44 * Math.sqrt(Math.max(0, 1 - Math.max(0, (y - 1.55) / 0.85) ** 2)), ad = Math.abs(d);
+    let c = 1;
+    if (hollow && y < 2.4) { if (ad < hw) c = 0.03; else if (ad < hw + 0.12) c = 0.3; }
+    col[k * 3] = c; col[k * 3 + 1] = c * (c < 0.5 ? 0.85 : 1); col[k * 3 + 2] = c * (c < 0.5 ? 0.75 : 1);
+  }
+  g.setAttribute("color", new THREE.BufferAttribute(col, 3));
+  g.computeVertexNormals();
+  return g;
+};
+/** a point on the trunk surface (slightly out), for fixtures */
+const onTrunk = (y: number, th: number, out = 0.03): V3 => { const r = trunkR(y, th) + out; return [Math.cos(th) * r, y, Math.sin(th) * r]; };
+/** an arched panel (door / window) w x h, standing at p, facing direction th (outward) */
+const arch = (w: number, h: number) => { const s = new THREE.Shape(); s.moveTo(-w / 2, 0); s.lineTo(w / 2, 0); s.lineTo(w / 2, h - w / 2); s.absarc(0, h - w / 2, w / 2, 0, Math.PI, false); s.closePath(); return new THREE.ShapeGeometry(s, 16); };
+const facing = (g: THREE.BufferGeometry, p: V3, th: number) => g.rotateY(Math.PI / 2 - th).translate(...p);
+
+/** a village house: stone or half-timbered walls, a steep tiled roof, windows with shutters, a door */
+const house = (b: Batch, x: number, z: number, w: number, d: number, h: number, yaw: number, k: number) => {
+  const m = new THREE.Matrix4().makeRotationY(yaw).setPosition(x, 0, z);
+  const wall = k % 3 === 2 ? lam("halfTimber", () => ({ map: timberTex() })) : lam("stoneWall" + (k % 2), () => ({ map: stoneTex("stoneWall" + (k % 2), k % 2 ? "#c8b898" : "#b8a888") }));
+  b.add(boxGeo(V(-w / 2, 0, -d / 2), V(w / 2, h, d / 2), 2.5), wall, m);
+  const roofG = new THREE.BufferGeometry(), rh = 0.75 * d;
+  const P = [-w / 2 - 0.2, h, -d / 2 - 0.3, w / 2 + 0.2, h, -d / 2 - 0.3, w / 2 + 0.2, h + rh, 0, -w / 2 - 0.2, h, -d / 2 - 0.3, w / 2 + 0.2, h + rh, 0, -w / 2 - 0.2, h + rh, 0,
+    -w / 2 - 0.2, h, d / 2 + 0.3, -w / 2 - 0.2, h + rh, 0, w / 2 + 0.2, h + rh, 0, -w / 2 - 0.2, h, d / 2 + 0.3, w / 2 + 0.2, h + rh, 0, w / 2 + 0.2, h, d / 2 + 0.3];
+  roofG.setAttribute("position", new THREE.Float32BufferAttribute(P, 3)); roofG.setAttribute("uv", new THREE.Float32BufferAttribute([0, 0, w, 0, w, 2, 0, 0, w, 2, 0, 2, 0, 0, 0, 2, w, 2, 0, 0, w, 2, w, 0].map((v) => v * 0.5), 2)); roofG.computeVertexNormals();
+  b.add(roofG, lam(k % 2 ? "roofTile" : "roofSlate", () => ({ map: k % 2 ? roofTileTex("roofTile", "#a8543a") : roofTileTex("roofSlate", "#4a5058"), side: THREE.DoubleSide })), m);
+  for (const s of [-1, 1]) { const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute([s * w / 2, h, -d / 2, s * w / 2, h, d / 2, s * w / 2, h + rh, 0], 3)); g.computeVertexNormals(); g.setAttribute("uv", new THREE.Float32BufferAttribute([0, 0, 1, 0, 0.5, 1], 2)); b.add(g, wall, m); }
+  const glass = lam("houseGlass", () => ({ color: "#3a4a5a" })), shut = lam("shutter" + (k % 3), () => ({ color: ["#3a6a4a", "#4a5a7a", "#8a4a3a"][k % 3] }));
+  const n = Math.max(2, Math.floor(w / 2.2));
+  for (let i = 0; i < n; i++) for (const yy of h > 4 ? [1.2, 3.6] : [1.2]) {
+    const wx = -w / 2 + (i + 0.5) * (w / n);
+    if (yy === 1.2 && i === Math.floor(n / 2)) { b.add(boxGeo(V(wx - 0.5, 0, d / 2), V(wx + 0.5, 2.1, d / 2 + 0.05)), lam("houseDoor", () => ({ color: "#5a3a24" })), m); continue; }
+    b.add(boxGeo(V(wx - 0.45, yy, d / 2), V(wx + 0.45, yy + 1.2, d / 2 + 0.04)), glass, m);
+    for (const s of [-1, 1]) b.add(boxGeo(V(wx + s * 0.45 + (s < 0 ? -0.45 : 0), yy, d / 2), V(wx + s * 0.45 + (s < 0 ? 0 : 0.45), yy + 1.2, d / 2 + 0.06)), shut, m);
+  }
 };
 
 // ---------------- the world ----------------
@@ -195,7 +183,11 @@ export class World {
   private sunCache = new Map<number, THREE.Vector3>();
   private cloudMaps: Record<LightName, THREE.Texture[]>;
   private clouds: THREE.Mesh[] = [];
-  private movTruck = new THREE.Group(); private wheels: THREE.Mesh[] = []; private dust = new THREE.Group();
+  private trunkIntact = new THREE.Group(); private trunkHollow = new THREE.Group();
+  private door = new THREE.Group(); private altar = new THREE.Group(); private window = new THREE.Group(); private steps: THREE.Group[] = [];
+  private rail = new THREE.Group(); private upper = new THREE.Group(); private roof = new THREE.Group(); private supports = new THREE.Group();
+  private shingles = new THREE.Group(); private sign = new THREE.Group(); private leavesFull = new THREE.Group(); private leavesToday = new THREE.Group();
+  private char = new THREE.Group(); private rain = new THREE.Group();
   private frustum = new THREE.Frustum();
   private m4 = new THREE.Matrix4(); private v = new THREE.Vector3(); private sph = new THREE.Sphere();
 
@@ -226,128 +218,136 @@ export class World {
       m.layers.set(NOINK); this.clouds.push(m); R.add(m);
     }
     const ob = new Batch(), nb = new Batch();
-    const sand = lam("sand", () => ({ map: sandTex("sand", "#d2b882") })), ochre = lam("ochreHill", () => ({ map: rockTex("ochreRock", "#b88a5a") })), dune = lam("dune", () => ({ color: "#dcc08a" }));
-    const iron = lam("iron", () => ({ color: "#2e2e34" })), wood = lam("plank", () => ({ color: "#7a5a3a" }));
+    const bark = lam("oakBark", () => ({ map: barkTex() })), barkV = lam("oakBarkV", () => ({ map: barkTex(), vertexColors: true }));
+    const wood = lam("stairWood", () => ({ color: "#8a6440" })), woodD = lam("darkWood", () => ({ color: "#5a3a22" })), iron = lam("iron", () => ({ color: "#2e2e34" }));
+    const leaf = lam("oakLeaf", () => ({ color: "#4e7a34" })), leafL = lam("oakLeafL", () => ({ color: "#6a9a44" }));
+    const add = (gr: THREE.Group, g: THREE.BufferGeometry, m: THREE.Material) => { const me = new THREE.Mesh(g, m); me.castShadow = true; me.receiveShadow = true; gr.add(me); return me; };
 
-    // ================= the camp =================
+    // ================= the village square =================
     {
-      tiles(nb, sand, -40, 40, -20, 12, 4, 0.25);
-      for (let x = -36; x <= 36; x += 6) tent(ob, x + (Math.abs(x) % 12 ? 1 : 0), -8.5, 3.0, 4.0, 2.2);
-      for (let x = -33; x <= 33; x += 6) tent(ob, x, -14, 3.2, 4.2, 2.4);
-      staticTruck(ob, -16, -4.2, 0.3); staticTruck(ob, 6.5, -4.6, -0.2); staticTruck(ob, 28.5, -4.0, 0.1);
-      // the flagpole (a plain red-and-white Polish flag), jerrycans, a crate stack, a water tank on stands
-      ob.add(rod([2.8, 0, -3.2], [2.8, 6.5, -3.2], 0.05), lam("pole", () => ({ color: "#e8e4dc" })));
-      const flag = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 0.9, 8, 1), lam("flagPL", () => ({ map: ctex("flagPL", 64, 40, (g) => { g.fillStyle = "#f4f2ee"; g.fillRect(0, 0, 64, 20); g.fillStyle = "#d4213d"; g.fillRect(0, 20, 64, 20); }), side: THREE.DoubleSide })));
-      const fp = flag.geometry.attributes.position as THREE.BufferAttribute; for (let k = 0; k < fp.count; k++) fp.setZ(k, 0.08 * Math.sin((fp.getX(k) + 0.7) * 4));
-      flag.geometry.computeVertexNormals(); flag.position.set(3.52, 6.0, -3.2); flag.castShadow = true; R.add(flag);
-      for (let k = 0; k < 8; k++) ob.add(boxGeo(V(9.5 + (k % 4) * 0.4, 0, -2.4 + Math.floor(k / 4) * 0.25), V(9.85 + (k % 4) * 0.4, 0.5, -2.2 + Math.floor(k / 4) * 0.25)), lam("jerry", () => ({ color: "#6a6a3a" })));
-      crateStack(ob, 13.5, -3.0, 3, 2, 3); crateStack(ob, 22.0, -3.2, 2, 2, 2);
-      ob.add(new THREE.CylinderGeometry(0.7, 0.7, 1.4, 18).rotateZ(Math.PI / 2).translate(-21, 1.6, -3.0), lam("tank", () => ({ color: "#7a7a52" })));
-      for (const dx of [-0.5, 0.5]) ob.add(boxGeo(V(-21 + dx - 0.05, 0, -3.3), V(-21 + dx + 0.05, 0.9, -2.7)), wood);
-      // low dusty hills all round
-      for (let k = 0; k < 14; k++) hill(nb, k % 2 ? dune : ochre, -60 + k * 10 + hh(k, 1) * 6, -40 - hh(k, 2) * 30, 14 + hh(k, 3) * 12, 5 + hh(k, 4) * 6, k);
+      tiles(nb, lam("squareGrass", () => ({ map: grassTex() })), -36, 36, -30, 30, 3, 0.3);
+      // a gravel path to the chapel door, a ring of gravel round the tree
+      tiles(nb, lam("gravel", () => ({ map: gravelTex() })), -1.2, 1.2, 3.0, 30, 2, 0.5, 0.012);
+      nb.add(new THREE.RingGeometry(2.9, 4.4, 64).rotateX(-Math.PI / 2).translate(0, 0.011, 0), lam("gravel", () => ({ map: gravelTex() })));
+      // the church behind: a stone nave with a slate roof, a tower and spire at its west end
+      const cs = lam("churchStone", () => ({ map: stoneTex("churchStone", "#c8bca4") }));
+      const cx = -6, cz = -17;
+      ob.add(boxGeo(V(cx - 5, 0, cz - 9), V(cx + 5, 7, cz + 5), 3), cs);
+      const nave = new THREE.BufferGeometry(); nave.setAttribute("position", new THREE.Float32BufferAttribute([cx - 5.3, 7, cz - 9, cx - 5.3, 7, cz + 5, cx, 11, cz + 5, cx - 5.3, 7, cz - 9, cx, 11, cz + 5, cx, 11, cz - 9, cx + 5.3, 7, cz + 5, cx + 5.3, 7, cz - 9, cx, 11, cz - 9, cx + 5.3, 7, cz + 5, cx, 11, cz - 9, cx, 11, cz + 5], 3)); nave.computeVertexNormals(); nave.setAttribute("uv", new THREE.Float32BufferAttribute(Array(24).fill(0).map((_, i) => (i % 2 ? (i % 4 < 2 ? 0 : 3) : (i % 6 < 3 ? 0 : 4))), 2));
+      ob.add(nave, lam("roofSlate", () => ({ map: roofTileTex("roofSlate", "#4a5058"), side: THREE.DoubleSide })));
+      ob.add(boxGeo(V(cx - 2.2, 0, cz + 5), V(cx + 2.2, 14, cz + 9.4), 3), cs);
+      ob.add(new THREE.ConeGeometry(3.0, 9, 8).rotateY(Math.PI / 8).translate(cx, 18.5, cz + 7.2), lam("roofSlate", () => ({ map: roofTileTex("roofSlate", "#4a5058") })));
+      ob.add(rod([cx, 23, cz + 7.2], [cx, 24.6, cz + 7.2], 0.06), iron); ob.add(rod([cx - 0.5, 24.1, cz + 7.2], [cx + 0.5, 24.1, cz + 7.2], 0.05), iron);
+      ob.add(new THREE.PlaneGeometry(2.0, 3.6).translate(cx, 1.8, cz + 9.42), lam("churchDoor", () => ({ color: "#4a2e1c" })));
+      ob.add(arch(1.4, 3.0).translate(cx, 8.5, cz + 9.42), lam("belfry", () => ({ color: "#2a2420" })));
+      // houses round the square (no shop names)
+      const H: [number, number, number, number, number, number][] = [[-16, 6, 9, 7, 6, Math.PI / 2], [-16, -4, 8, 7, 5, Math.PI / 2], [-17, 15, 8, 7, 6.5, Math.PI / 2], [16, 4, 9, 7, 6, -Math.PI / 2], [16, -6, 8, 7, 5.5, -Math.PI / 2], [17, 14, 8, 7, 6, -Math.PI / 2], [-6, 24, 9, 7, 6, Math.PI], [5, 24, 8, 7, 5, Math.PI], [14, 23, 7, 7, 6.5, Math.PI], [-15, 24, 7, 7, 5.5, Math.PI], [9, -16, 9, 7, 6, 0]];
+      H.forEach(([x, z, w, d, h, yaw], k) => house(ob, x, z, w, d, h, yaw, k));
+      for (const [x, z, s] of [[-10, 12, 1.2], [11, 11, 1.1], [-11, -10, 1.3], [12, -12, 1.2], [-24, 2, 1.6], [24, -2, 1.5]] as const) { ob.add(rod([x, 0, z], [x + 0.1, 2.6 * s, z], 0.18 * s, 0.12 * s), lam("treeTrunk", () => ({ color: "#6a4a32" }))); for (let k = 0; k < 4; k++) ob.add(new THREE.IcosahedronGeometry(1.2 * s, 1).translate(x + (k - 1.5) * 0.7 * s, 3.4 * s + (k % 2) * 0.6 * s, z + (k % 2 - 0.5) * 0.6 * s), k % 2 ? leaf : leafL); }
+      for (const [x, z, yaw] of [[-4.5, 6.5, 0.4], [4.6, 7.0, -0.4]] as const) { const m = new THREE.Matrix4().makeRotationY(yaw).setPosition(x, 0, z); for (const g of [boxGeo(V(-0.9, 0.42, -0.2), V(0.9, 0.48, 0.2)), boxGeo(V(-0.9, 0.48, -0.22), V(0.9, 0.9, -0.18)), ...[-0.8, 0.8].map((dx) => boxGeo(V(dx - 0.04, 0, -0.2), V(dx + 0.04, 0.42, 0.2)))]) add(this.supports, g.applyMatrix4(m), woodD); }
+      for (let k = 0; k < 14; k++) hill(nb, lam("farField", () => ({ color: "#7a9a58" })), -80 + k * 13, -70 - hh(k, 2) * 20, 16 + hh(k, 3) * 10, 4 + hh(k, 4) * 4, k);
     }
-    // ================= the mountain road in Iran =================
+
+    // ================= the oak =================
     {
-      const [ix, , iz] = IRAN;
-      tiles(nb, lam("iranGround", () => ({ map: sandTex("iranGround", "#c4a476") })), ix - 30, ix + 30, iz - 14, iz + 12, 4, 0.25);
-      tiles(nb, lam("dirtRoad", () => ({ map: sandTex("dirtRoad", "#a8885e") })), ix - 30, ix + 30, iz - 0.6, iz + 2.2, 4, 0.5, 0.01);
-      const rock = lam("iranRock", () => ({ map: rockTex("iranRock", "#a87a52") }));
-      for (let k = 0; k < 10; k++) hill(nb, rock, ix - 50 + k * 11, iz - 28 - hh(k, 7) * 14, 12 + hh(k, 8) * 8, 14 + hh(k, 9) * 14, k + 3);
-      for (let k = 0; k < 8; k++) hill(nb, lam("snowCap", () => ({ color: "#e8e4dc" })), ix - 40 + k * 12, iz - 70, 16, 26 + hh(k, 2) * 10, k);
-      for (let k = 0; k < 14; k++) ob.add(new THREE.DodecahedronGeometry(0.3 + hh(k, 3) * 0.5, 0).translate(ix - 12 + k * 2.1, 0.2, iz - 2.5 - hh(k, 4) * 3), rock);
-      staticTruck(ob, ix + 3.6, iz - 1.8, 0.05);
-      for (let k = 0; k < 6; k++) ob.add(boxGeo(V(ix - 3.2 + k * 0.3, 0, iz - 1.6), V(ix - 3.0 + k * 0.3, 0.3, iz - 1.4)), lam("kitbag", () => ({ color: "#7a6a42" })));
+      add(this.trunkIntact, trunkGeo(false), bark);
+      add(this.trunkHollow, trunkGeo(true), barkV);
+      // the top of the trunk, roots, the great limbs
+      for (const g of [this.trunkIntact, this.trunkHollow]) add(g, new THREE.CircleGeometry(1.5, 32).rotateX(-Math.PI / 2).translate(0, TRUNK_H - 0.02, 0), bark);
+      const og = new THREE.Group(); R.add(og);
+      for (let k = 0; k < 9; k++) { const th = (k / 9) * Math.PI * 2 + 0.3, len = 0.7 + hh(k, 2) * 0.7; if (Math.sin(th) > 0.7) continue; limb(og, bark, [[Math.cos(th) * 2.3, 0.22, Math.sin(th) * 2.3], [Math.cos(th + 0.08) * (2.6 + len * 0.5), 0.08, Math.sin(th + 0.08) * (2.6 + len * 0.5)], [Math.cos(th + 0.12) * (2.6 + len), -0.05, Math.sin(th + 0.12) * (2.6 + len)]], 0.38, 0.1); }
+      const L: V3[][] = [
+        [[0.6, 5.0, 0.4], [2.2, 6.6, 1.0], [3.8, 7.4, 1.6], [5.2, 8.4, 1.4]],
+        [[-0.6, 5.2, 0.2], [-2.4, 6.8, 0.6], [-4.0, 7.6, 1.4], [-5.0, 8.8, 1.0]],
+        [[0.2, 5.4, -0.6], [0.8, 7.2, -2.4], [1.4, 8.4, -3.8], [1.0, 9.6, -4.6]],
+        [[-0.3, 5.6, -0.2], [-0.8, 7.6, -1.2], [-1.6, 9.0, -1.8], [-2.0, 10.4, -2.4]],
+        [[0.4, 5.3, 0.5], [1.0, 7.0, 2.4], [0.6, 8.2, 3.6], [0.2, 9.0, 4.4]],
+      ];
+      for (const pts of L) limb(og, bark, pts, 0.62, 0.22);
+      og.traverse((c) => ((c as THREE.Mesh).castShadow = false));
+      // leaf crowns: full in the past, thinner today
+      const crowns: [number, number, number, number][] = [[5.2, 8.8, 1.4, 2.3], [-5.0, 9.2, 1.0, 2.4], [1.0, 10.0, -4.6, 2.2], [-2.0, 10.8, -2.4, 2.5], [0.2, 9.6, 4.4, 2.0], [2.4, 9.6, 0.6, 2.2], [-2.6, 9.4, 1.6, 2.0], [0.0, 11.2, 0.0, 2.6]];
+      crowns.forEach(([x, y, z, r], k) => { for (let j = 0; j < 4; j++) add(this.leavesFull, new THREE.IcosahedronGeometry(r * (0.75 + 0.2 * j % 2), 1).translate(x + (j - 1.5) * r * 0.5, y + (j % 2) * r * 0.35, z + ((j % 3) - 1) * r * 0.4), (k + j) % 2 ? leaf : leafL); });
+      this.leavesFull.traverse((c) => ((c as THREE.Mesh).castShadow = false));
+      crowns.forEach(([x, y, z, r], k) => { if (k % 3 === 2) return; for (let j = 0; j < 2; j++) add(this.leavesToday, new THREE.IcosahedronGeometry(r * 0.6, 1).translate(x + (j - 0.5) * r * 0.6, y + j * r * 0.3, z), (k + j) % 2 ? leaf : leafL); });
+      // the chapel door in the hollow: an arched plank door, iron straps, a small cross over it
+      const dp = onTrunk(0.0, DOOR_TH, 0.08);
+      add(this.door, facing(arch(0.92, 2.0), [0, 0.02, dp[2]], DOOR_TH), lam("chapelDoor", () => ({ map: ctex("chapelDoorTex", 128, 256, (g) => { g.fillStyle = "#6a4428"; g.fillRect(0, 0, 128, 256); g.fillStyle = "rgba(30,18,8,0.6)"; for (let x = 0; x < 128; x += 21) g.fillRect(x, 0, 2, 256); g.fillStyle = "#2a2622"; for (const y of [60, 180]) g.fillRect(0, y, 128, 8); g.fillStyle = "#c8a040"; g.beginPath(); g.arc(100, 140, 6, 0, 7); g.fill(); }), side: THREE.DoubleSide })));
+      add(this.door, facing(arch(1.08, 2.14), [0, 0.0, dp[2] - 0.01], DOOR_TH), woodD);
+      add(this.door, boxGeo(V(-0.03, 2.25, dp[2] - 0.05), V(0.03, 2.65, dp[2] + 0.01)), woodD); add(this.door, boxGeo(V(-0.14, 2.48, dp[2] - 0.05), V(0.14, 2.53, dp[2] + 0.01)), woodD);
+      // the chapel window and the Hermit's Room window / door high on the trunk
+      const wp = onTrunk(2.4, DOOR_TH + 0.62, 0.06);
+      add(this.window, facing(arch(0.36, 0.6), wp, DOOR_TH + 0.62), lam("leadedGlass", () => ({ map: ctex("leaded", 64, 128, (g) => { g.fillStyle = "#e8d890"; g.fillRect(0, 0, 64, 128); g.strokeStyle = "#2a2a2a"; g.lineWidth = 3; for (let k = -128; k < 128; k += 16) { g.beginPath(); g.moveTo(k, 0); g.lineTo(k + 128, 128); g.stroke(); g.beginPath(); g.moveTo(k + 128, 0); g.lineTo(k, 128); g.stroke(); } }), side: THREE.DoubleSide })));
+      const up = onTrunk(4.25, UPPER_TH, 0.06);
+      add(this.upper, facing(arch(0.62, 1.35), up, UPPER_TH), lam("chapelDoor", () => ({})));
+      add(this.upper, facing(arch(0.74, 1.45), [up[0] - Math.cos(UPPER_TH) * 0.01, up[1] - 0.04, up[2] - Math.sin(UPPER_TH) * 0.01], UPPER_TH), woodD);
+      const uw = onTrunk(4.9, UPPER_TH + 0.55, 0.06);
+      add(this.upper, facing(arch(0.3, 0.45), uw, UPPER_TH + 0.55), lam("leadedGlass", () => ({})));
+      // the spiral stair: each tread its own piece (it is built step by step), a stringer post under the outer edge
+      for (let i = 0; i < STEP_N; i++) {
+        const s = stepAt(i), gr = new THREE.Group(), w2 = 0.16;
+        const a0 = s.th + 0.06, a1 = s.th - 0.06;
+        const P: [number, number][] = [[Math.cos(a0) * s.r0, Math.sin(a0) * s.r0], [Math.cos(a0) * s.r1, Math.sin(a0) * s.r1], [Math.cos(a1) * s.r1, Math.sin(a1) * s.r1], [Math.cos(a1) * s.r0, Math.sin(a1) * s.r0]];
+        const sh2 = new THREE.Shape(P.map(([x, z]) => new THREE.Vector2(x, -z)));
+        add(gr, new THREE.ExtrudeGeometry(sh2, { depth: 0.07, bevelEnabled: false }).rotateX(-Math.PI / 2).translate(0, s.y - 0.07, 0), wood);
+        const ox = Math.cos(s.th) * (s.r1 - 0.05), oz = Math.sin(s.th) * (s.r1 - 0.05);
+        add(gr, rod([ox, 0, oz], [ox, s.y - 0.07, oz], 0.045), woodD);
+        add(gr, rod([ox, s.y, oz], [ox, s.y + 0.95, oz], 0.03), woodD);
+        void w2;
+        R.add(gr); this.steps.push(gr);
+      }
+      // the handrail along the post tops, the landing at the top
+      const railPts: V3[] = []; for (let i = 0; i < STEP_N; i++) { const s = stepAt(i); railPts.push([Math.cos(s.th) * (s.r1 - 0.05), s.y + 0.95, Math.sin(s.th) * (s.r1 - 0.05)]); }
+      for (let i = 0; i + 1 < railPts.length; i++) add(this.rail, rod(railPts[i], railPts[i + 1], 0.035), wood);
+      const ls = stepAt(STEP_N - 1);
+      add(this.rail, boxGeo(V(-0.5, ls.y - 0.07, -0.5), V(0.5, ls.y, 0.5)).translate(Math.cos(UPPER_TH) * (ls.mid - 0.1), 0, Math.sin(UPPER_TH) * (ls.mid - 0.1)), wood);
+      // the little pointed roof: an octagonal drum and a shingled spire with a cross
+      add(this.roof, new THREE.CylinderGeometry(1.35, 1.5, 0.5, 8).translate(0, TRUNK_H + 0.2, 0), lam("oakShingles", () => ({ map: shingleTex() })));
+      add(this.roof, new THREE.ConeGeometry(1.45, 2.4, 8).translate(0, TRUNK_H + 1.65, 0), lam("oakShingles", () => ({ map: shingleTex() })));
+      add(this.roof, rod([0, TRUNK_H + 2.8, 0], [0, TRUNK_H + 3.5, 0], 0.04), iron); add(this.roof, rod([-0.22, TRUNK_H + 3.25, 0], [0.22, TRUNK_H + 3.25, 0], 0.035), iron);
+      // today: oak shingles over the dead wood (sides and back, above the door), the props under the great limbs
+      const sg = new THREE.CylinderGeometry(1, 1, 3.0, 64, 16, true, 0, Math.PI * 2 - 1.5).translate(0, 4.2, 0);
+      const sp = sg.attributes.position as THREE.BufferAttribute;
+      for (let k = 0; k < sp.count; k++) { const x = sp.getX(k), y = sp.getY(k), z = sp.getZ(k); let th = Math.atan2(z, x); th += DOOR_TH + 0.75 - Math.atan2(Math.sin(0), Math.cos(0)); const r = trunkR(y, th) + 0.04; sp.setXYZ(k, Math.cos(th) * r, y, Math.sin(th) * r); }
+      sg.computeVertexNormals(); add(this.shingles, sg, lam("oakShinglesD", () => { const tx = shingleTex().clone(); tx.repeat.set(10, 5); tx.needsUpdate = true; return { map: tx, side: THREE.DoubleSide }; }));
+      this.leavesToday.traverse((c) => ((c as THREE.Mesh).castShadow = false));
+      for (const [a, b] of [[[4.2, 0, 1.6], [3.0, 6.9, 1.2]], [[-4.4, 0, 1.0], [-3.2, 7.1, 0.9]], [[1.2, 0, -4.6], [1.0, 7.9, -3.0]]] as [V3, V3][]) { add(this.supports, rod(a, b, 0.12), woodD); add(this.supports, boxGeo(V(a[0] - 0.3, 0, a[2] - 0.3), V(a[0] + 0.3, 0.12, a[2] + 0.3)), lam("plinth", () => ({ color: "#9a9488" }))); }
+      // the Revolution's sign
+      const sgp = onTrunk(2.55, DOOR_TH, 0.1);
+      add(this.sign, boxGeo(V(-0.85, -0.18, -0.03), V(0.85, 0.18, 0.03)).translate(sgp[0], sgp[1], sgp[2]), lam("signBoard", () => ({ map: ctex("templeSign", 512, 112, (g) => { g.fillStyle = "#d8c8a0"; g.fillRect(0, 0, 512, 112); g.strokeStyle = "#5a4028"; g.lineWidth = 8; g.strokeRect(4, 4, 504, 104); g.fillStyle = "#1e1a16"; g.font = "bold 50px Georgia, serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("TEMPLE DE LA RAISON", 256, 58); }) })));
+      // the charred inside glimpsed through the hollow (shot 4)
+      add(this.char, new THREE.SphereGeometry(0.3, 8, 6).translate(0, -5, 0), woodD);
+      for (const g of [this.trunkIntact, this.trunkHollow, this.door, this.altar, this.window, this.rail, this.upper, this.roof, this.supports, this.shingles, this.sign, this.leavesFull, this.leavesToday, this.char]) R.add(g);
+      // rain (storm only)
+      const rm = new THREE.MeshBasicMaterial({ color: new THREE.Color(0.7, 0.78, 0.95), transparent: true, opacity: 0.45, fog: false });
+      for (let k = 0; k < 260; k++) { const m = new THREE.Mesh(new THREE.PlaneGeometry(0.015, 0.7), rm); m.position.set(-8 + hh(k, 1) * 18, 6, -2 + hh(k, 2) * 16); m.layers.set(NOINK); this.rain.add(m); }
+      R.add(this.rain);
     }
-    // ================= the desert road (the truck ride) =================
+
+    // ================= the chapel inside the trunk =================
     {
-      const [rx, , rz] = ROAD;
-      tiles(nb, sand, rx - 20, rx + 60, rz - 30, rz + 20, 4, 0.25);
-      tiles(nb, lam("dirtRoad", () => ({ map: sandTex("dirtRoad", "#a8885e") })), rx - 20, rx + 60, rz - 1.6, rz + 1.6, 4, 0.5, 0.01);
-      for (let x = rx - 16; x < rx + 60; x += 9) { ob.add(rod([x, 0, rz + 3.2], [x, 5.5, rz + 3.2], 0.08), wood); ob.add(boxGeo(V(x - 0.6, 5.1, rz + 3.15), V(x + 0.6, 5.2, rz + 3.25)), wood); }
-      for (let k = 0; k < 12; k++) hill(nb, dune, rx - 20 + k * 8, rz + 18 + hh(k, 5) * 8, 8 + hh(k, 6) * 6, 2 + hh(k, 7) * 3, k);
-      for (let k = 0; k < 12; k++) hill(nb, ochre, rx - 30 + k * 9, rz + 40, 12, 6 + hh(k, 2) * 5, k);
-      // the moving truck: built once, posed each frame
-      const add = (g: THREE.BufferGeometry, m: THREE.Material) => { const me = new THREE.Mesh(g, m); me.castShadow = true; me.receiveShadow = true; this.movTruck.add(me); };
-      const wh = (g: THREE.BufferGeometry, m: THREE.Material) => { g.computeBoundingBox(); const c = new THREE.Vector3(); g.boundingBox!.getCenter(c); g.translate(-c.x, -c.y, -c.z); const me = new THREE.Mesh(g, m); me.position.copy(c); me.castShadow = true; this.movTruck.add(me); this.wheels.push(me); };
-      truckParts(add, wh); R.add(this.movTruck, this.dust);
-    }
-    // ================= the port =================
-    {
-      const [px, , pz] = PORT;
-      tiles(nb, lam("quay", () => ({ map: concreteTex() })), px - 20, px + 20, pz - 2.0, pz + 14, 4, 0.25);
-      nb.add(new THREE.PlaneGeometry(200, 60).rotateX(-Math.PI / 2).translate(px, -1.2, pz - 32), lam("harbour", () => ({ color: "#3a5a6a" })));
-      ob.add(boxGeo(V(px - 20, -1.2, pz - 2.2), V(px + 20, 0, pz - 2.0)), lam("quayEdge", () => ({ color: "#7a766c" })));
-      for (let x = px - 16; x < px + 18; x += 6) ob.add(new THREE.CylinderGeometry(0.16, 0.2, 0.5, 12).translate(x, 0.25, pz - 1.75), iron);
-      // the troopship: a long grey hull, a white superstructure, a funnel, masts
-      const hull = lam("shipHull", () => ({ map: hullTex() })), white = lam("shipWhite", () => ({ color: "#e8e6de" }));
-      ob.add(boxGeo(V(px - 16, -1.2, pz - 10), V(px + 22, 4.6, pz - 2.4)), hull);
-      ob.add(boxGeo(V(px - 6, 4.6, pz - 9), V(px + 10, 8.0, pz - 3.4)), white);
-      for (let k = 0; k < 14; k++) ob.add(boxGeo(V(px - 5.5 + k * 1.1, 6.6, pz - 3.42), V(px - 5.0 + k * 1.1, 7.2, pz - 3.38)), lam("shipWin", () => ({ color: "#2a3440" })));
-      ob.add(new THREE.CylinderGeometry(1.1, 1.3, 4.0, 18).translate(px + 2, 10, pz - 6.2), lam("funnel", () => ({ color: "#2a2a2e" })));
-      ob.add(new THREE.CylinderGeometry(1.12, 1.12, 0.8, 18).translate(px + 2, 10.6, pz - 6.2), lam("funnelBand", () => ({ color: "#c8a040" })));
-      for (const x of [px - 12, px + 17]) ob.add(rod([x, 4.6, pz - 6], [x, 14, pz - 6], 0.12), iron);
-      ob.add(boxGeo(V(px - 16, 4.6, pz - 2.5), V(px + 22, 5.6, pz - 2.4)), white);
-      // the gangway: an inclined walkway with rails, a landing platform at the top against the hull
-      const len = Math.hypot(RAMP_X1 - RAMP_X0, DECK_Y), ang = Math.atan2(DECK_Y, RAMP_X1 - RAMP_X0);
-      const gw = new THREE.Group(); gw.add(new THREE.Mesh(boxGeo(V(0, -0.06, -0.45), V(len, 0, 0.45)), wood));
-      for (let k = 0; k < 14; k++) gw.add(new THREE.Mesh(boxGeo(V(k * len / 14, 0, -0.44), V(k * len / 14 + 0.05, 0.03, 0.44)), lam("cleat", () => ({ color: "#5a4028" }))));
-      for (const s of [-1, 1]) { gw.add(new THREE.Mesh(rod([0, 0.95, s * 0.45], [len, 0.95, s * 0.45], 0.025), iron)); for (let k = 0; k <= 6; k++) gw.add(new THREE.Mesh(rod([k * len / 6, 0, s * 0.45], [k * len / 6, 0.95, s * 0.45], 0.02), iron)); }
-      gw.rotation.z = ang; gw.position.set(RAMP_X0, 0.02, RAMP_Z); gw.updateMatrixWorld(true);
-      ob.addObject(gw, new THREE.Matrix4());
-      ob.add(boxGeo(V(RAMP_X1, DECK_Y - 0.08, RAMP_Z - 0.6), V(RAMP_X1 + 1.2, DECK_Y, pz - 2.4)), wood);
-      ob.add(boxGeo(V(RAMP_X1 + 0.1, DECK_Y, pz - 2.42), V(RAMP_X1 + 1.1, DECK_Y + 2.0, pz - 2.38)), lam("hullDoor", () => ({ color: "#1e2226" })));
-      // the sign on its post, the table
-      ob.add(rod([px + 0.35, 0, pz - 0.75], [px + 0.35, 1.9, pz - 0.75], 0.04), wood);
-      const sign = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 0.66), lam("noAnimals", () => ({ map: signTex() }))); sign.position.set(px + 0.35, 2.05, pz - 0.72); sign.castShadow = true; R.add(sign);
-      ob.add(boxGeo(V(px - 0.9, 0.72, pz - 0.5), V(px - 0.1, 0.76, pz + 0.05)), wood);
-      for (const [dx, dz] of [[-0.85, -0.45], [-0.15, -0.45], [-0.85, 0.0], [-0.15, 0.0]]) ob.add(boxGeo(V(px + dx - 0.025, 0, pz + dz - 0.025), V(px + dx + 0.025, 0.72, pz + dz + 0.025)), wood);
-      ob.add(boxGeo(V(px - 0.7, 0.76, pz - 0.35), V(px - 0.35, 0.77, pz - 0.1)), lam("paper", () => ({ color: "#f2ecdc" })));
-      // crates and kitbags waiting on the quay, a crane
-      crateStack(ob, px - 8, pz - 1.4, 3, 2, 2);
-      for (let k = 0; k < 10; k++) ob.add(new THREE.CapsuleGeometry(0.18, 0.4, 4, 8).rotateZ(Math.PI / 2).translate(px - 4.4 + (k % 5) * 0.45, 0.18 + Math.floor(k / 5) * 0.3, pz - 1.3), lam("kitbag", () => ({ color: "#7a6a42" })));
-      ob.add(rod([px - 13, 0, pz - 1.0], [px - 13, 9, pz - 1.0], 0.25), lam("crane", () => ({ color: "#c8902a" }))); ob.add(rod([px - 13, 9, pz - 1.0], [px - 8, 11, pz - 5], 0.18), lam("crane", () => ({ color: "#c8902a" })));
-      for (let k = 0; k < 6; k++) ob.add(boxGeo(V(px - 22 + k * 8, 0, pz + 9), V(px - 16 + k * 8, 5 + hh(k, 2) * 4, pz + 14)), lam("warehouse", () => ({ color: "#b8a888" })));
-    }
-    // ================= Monte Cassino: the hillside supply line =================
-    {
-      const [cx, , cz] = CASSINO, rock = lam("cassRock", () => ({ map: rockTex("cassRock", "#a89878") }));
-      tiles(nb, lam("cassGround", () => ({ map: sandTex("cassGround", "#a89a72") })), cx - 30, cx + 30, cz - 16, cz + 12, 4, 0.25);
-      for (let k = 0; k < 16; k++) ob.add(new THREE.DodecahedronGeometry(0.25 + hh(k, 3) * 0.6, 0).translate(cx - 14 + k * 1.9, 0.15, cz - 3.5 - hh(k, 4) * 4), rock);
-      for (let k = 0; k < 7; k++) tree(ob, cx - 13 + k * 4.5, cz - 6 - hh(k, 1) * 4, 0.9 + hh(k, 2) * 0.4, "#7a8a52", "olive");
-      crateStack(ob, STACK[0] - 0.9, STACK[2] - 0.6, 3, 2, 3);
-      staticTruck(ob, LORRY[0], LORRY[2], 0);
-      // a field gun under camouflage netting off to the right (its flashes are effects)
-      const gx = cx + 8, gz = cz - 5;
-      ob.add(rod([gx, 1.0, gz], [gx + 2.6, 1.9, gz - 0.3], 0.09), lam("gun", () => ({ color: "#5a5a3a" })));
-      ob.add(boxGeo(V(gx - 0.4, 0.6, gz - 0.7), V(gx + 0.1, 1.5, gz + 0.7)), lam("gun", () => ({ color: "#5a5a3a" })));
-      for (const s of [-1, 1]) ob.add(new THREE.CylinderGeometry(0.55, 0.55, 0.2, 16).rotateX(Math.PI / 2).translate(gx - 0.2, 0.55, gz + s * 0.85), lam("tyre", () => ({ color: "#1e1e20" })));
-      ob.add(rod([gx - 0.3, 0.4, gz], [gx - 2.4, 0.1, gz + 0.8], 0.06), lam("gun", () => ({ color: "#5a5a3a" })));
-      // the slopes behind, the mountain with the monastery on top far away
-      for (let k = 0; k < 10; k++) hill(nb, rock, cx - 45 + k * 10, cz - 22 - hh(k, 5) * 10, 10 + hh(k, 6) * 8, 6 + hh(k, 7) * 6, k);
-      hill(nb, lam("farMount", () => ({ color: "#8a8a7a" })), cx - 3, cz - 90, 40, 38, 2);
-      const mon = new THREE.Mesh(new THREE.BoxGeometry(22, 5, 8), lam("monastery", () => ({ map: monasteryTex() }))); mon.position.set(cx - 3, 40, cz - 86); R.add(mon);
-    }
-    // ================= the badge plate =================
-    { const [bx, by, bz] = BADGE; const bp = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.MeshBasicMaterial({ map: woolTex(), fog: false })); bp.position.set(bx, by, bz - 3); bp.layers.set(NOINK); R.add(bp); }
-    // ================= the Scottish zoo =================
-    {
-      const [zx, , zz] = ZOO;
-      tiles(nb, lam("zooGrass", () => ({ map: grassTex() })), zx - 20, zx + 20, zz - 12, zz + 0.9, 2, 0.4);
-      tiles(nb, lam("zooPath", () => ({ map: sandTex("zooPath", "#b8b0a0") })), zx - 20, zx + 20, zz + 0.9, zz + 10, 2, 0.4);
-      const stone = lam("zooStone", () => ({ map: stoneWallTex() }));
-      ob.add(boxGeo(V(zx - 20, 0, zz - 6.0), V(zx + 20, 2.6, zz - 5.4), 1), stone);
-      for (let k = 0; k < 6; k++) ob.add(new THREE.DodecahedronGeometry(0.7 + hh(k, 2) * 0.8, 0).translate(zx - 5 + k * 2.1, 0.4, zz - 3.5 - hh(k, 3) * 1.5), lam("zooRock", () => ({ map: rockTex("zooRock", "#8a8678") })));
-      nb.add(new THREE.CircleGeometry(1.4, 32).rotateX(-Math.PI / 2).translate(zx + 2.6, 0.01, zz - 2.2), lam("pool", () => ({ color: "#4a6a7a" })));
-      // the low wall and iron railings between the bear and the visitors
-      ob.add(boxGeo(V(zx - 20, 0, zz + 0.8), V(zx + 20, 0.45, zz + 1.1)), stone);
-      for (let x = zx - 20; x <= zx + 20; x += 0.16) ob.add(rod([x, 0.45, zz + 0.95], [x, 1.55, zz + 0.95], 0.012), iron);
-      for (const y of [0.6, 1.45]) ob.add(rod([zx - 20, y, zz + 0.95], [zx + 20, y, zz + 0.95], 0.018), iron);
-      for (let k = 0; k < 8; k++) tree(ob, zx - 18 + k * 5, zz - 8 - hh(k, 1) * 2, 1.4 + hh(k, 3) * 0.5, "#3e6a32", "zooTree");
-      for (let k = 0; k < 6; k++) ob.add(boxGeo(V(zx - 14 + k * 5, 0, zz + 6), V(zx - 13 + k * 5, 0.45, zz + 6.5)), wood);
+      const [hx, , hz] = CHAPEL, rr = 1.35;
+      const wall = new THREE.CylinderGeometry(rr, rr, 2.4, 40, 1, true).translate(hx, 1.2, hz);
+      nb.add(wall, lam("chapelWood", () => ({ map: panelTex(), side: THREE.BackSide })));
+      nb.add(new THREE.CircleGeometry(rr, 40).rotateX(-Math.PI / 2).translate(hx, 0.01, hz), lam("chapelFloor", () => ({ map: stoneTex("chapelFloor", "#a89a88") })));
+      nb.add(new THREE.CircleGeometry(rr, 40).rotateX(Math.PI / 2).translate(hx, 2.4, hz), lam("chapelCeil", () => ({ color: "#4a2e1c" })));
+      // the doorway glowing with daylight behind the camera, a little round window
+      const dl = new THREE.Mesh(arch(0.8, 1.9).rotateY(Math.PI).translate(hx, 0, hz + rr - 0.02), new THREE.MeshBasicMaterial({ color: new THREE.Color(1.6, 1.5, 1.3), fog: false, side: THREE.DoubleSide })); dl.layers.set(NOINK); R.add(dl);
+      const win = new THREE.Mesh(new THREE.CircleGeometry(0.18, 20).rotateY(-Math.PI / 2).translate(hx + rr - 0.02, 1.7, hz - 0.4), new THREE.MeshBasicMaterial({ color: new THREE.Color(1.8, 1.6, 1.0), fog: false })); win.layers.set(NOINK); R.add(win);
+      // the altar (built in shot 11): a stone table with a white cloth, the Madonna in a niche, candlesticks
+      add(this.altar, boxGeo(V(hx - 0.5, 0, hz - 1.3), V(hx + 0.5, 0.9, hz - 0.85)), lam("altarStone", () => ({ map: stoneTex("altarStone", "#d8ccb4") })));
+      add(this.altar, boxGeo(V(hx - 0.52, 0.9, hz - 1.32), V(hx + 0.52, 0.94, hz - 0.83)), lam("altarCloth", () => ({ color: "#f4f0e6" })));
+      add(this.altar, new THREE.ConeGeometry(0.16, 0.55, 16).translate(hx, 1.22, hz - 1.15), lam("madonnaBlue", () => ({ color: "#3a5a9a" })));
+      add(this.altar, new THREE.SphereGeometry(0.075, 14, 10).translate(hx, 1.56, hz - 1.15), lam("madonnaFace", () => ({ color: "#f0d8b8" })));
+      add(this.altar, new THREE.TorusGeometry(0.11, 0.012, 6, 20).translate(hx, 1.62, hz - 1.2), lam("halo", () => ({ color: "#e8c040" })));
+      for (const dx of [-0.32, 0.32]) { add(this.altar, new THREE.CylinderGeometry(0.035, 0.05, 0.12, 10).translate(hx + dx, 1.0, hz - 1.0), lam("brass", () => ({ color: "#c8a040" }))); add(this.altar, new THREE.CylinderGeometry(0.022, 0.022, 0.22, 10).translate(hx + dx, 1.17, hz - 1.0), lam("candle", () => ({ color: "#f4f0e0" }))); }
+      R.add(this.altar);
+      // ex-voto plaques on the wall, a little bench
+      for (let k = 0; k < 8; k++) { const a = -Math.PI / 2 + (k - 3.5) * 0.32, r2 = rr - 0.02; ob.add(new THREE.PlaneGeometry(0.16, 0.11).rotateY(-a - Math.PI / 2).translate(hx + Math.cos(a) * r2, 1.55 + (k % 2) * 0.22, hz + Math.sin(a) * r2), lam("exvoto", () => ({ color: "#ece4d0" }))); }
+      ob.add(boxGeo(V(hx - 0.6, 0.42, hz + 0.3), V(hx + 0.6, 0.47, hz + 0.6)), woodD);
     }
     ob.build(R); nb.build(R, false);
-    void T1; void FPS; void LINE_X0;
+    void T1; void FPS; void STEP_RISE;
   }
 
   private shotSun(id: number, s: ShotDef, L: LightPreset, f0: number) {
@@ -360,7 +360,7 @@ export class World {
       fx += x / n; fz += z / n;
     }
     const n = Math.hypot(fx, fz) || 1; fx /= n; fz /= n;
-    const az = THREE.MathUtils.degToRad(L.az), el = THREE.MathUtils.degToRad(L.el);
+    const az = THREE.MathUtils.degToRad(s.light === "inside" ? L.az : 155), el = THREE.MathUtils.degToRad(s.light === "inside" ? L.el : Math.max(L.el, 38));
     const hx = fx * Math.cos(az) - fz * Math.sin(az), hz = fz * Math.cos(az) + fx * Math.sin(az);
     v = new THREE.Vector3(hx * Math.cos(el), Math.sin(el), hz * Math.cos(el)).normalize();
     void s;
@@ -402,12 +402,20 @@ export class World {
       (m.material as THREE.MeshBasicMaterial).map = this.cloudMaps[s.light][i % 4];
     }
     untone(L.fog, this.fog.color);
-    this.fog.near = s.light === "winter" ? 30 : 60; this.fog.far = s.light === "winter" ? 220 : 520;
+    this.fog.near = s.light === "storm" || s.light === "night" ? 20 : 50; this.fog.far = s.light === "storm" || s.light === "night" ? 160 : 400;
     scene.fog = this.fog; scene.background = null;
 
-    // ---- moving pieces ----
-    this.movTruck.visible = id === 8; if (id === 8) { this.movTruck.position.set(truckX(t), 0.04 * Math.abs(Math.sin(t * 17)), ROAD[2]); this.wheels.forEach((w) => (w.rotation.z = -(truckX(t) - ROAD[0]) / 0.45)); }
-    this.dust.visible = false; void clamp01;
+    // ---- the oak's state in this shot ----
+    const o = oakAt(id, t);
+    this.trunkIntact.visible = !o.hollow; this.trunkHollow.visible = o.hollow;
+    this.door.visible = o.door; this.altar.visible = o.altar; this.window.visible = o.window;
+    this.steps.forEach((m, i) => (m.visible = i < o.steps));
+    this.rail.visible = o.steps >= this.steps.length; this.upper.visible = o.upper;
+    this.roof.visible = o.roof; this.supports.visible = o.today; this.shingles.visible = o.today; this.sign.visible = o.sign;
+    this.leavesFull.visible = !o.today; this.leavesToday.visible = o.today; this.char.visible = o.char;
+    this.rain.visible = s.light === "storm";
+    if (this.rain.visible) this.rain.children.forEach((r, i) => { r.position.y = 12 - ((t * 14 + hh(i, 3) * 12) % 12); });
+    this.clouds.forEach((m) => (m.visible = !o.inside));
 
     // ---- cast + effects ----
     const right = V(0, 0, 0).setFromMatrixColumn(cam.matrixWorld, 0);

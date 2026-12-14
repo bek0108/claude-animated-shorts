@@ -1,9 +1,9 @@
-// Timeline of "Private Wojtek" (the soldier bear). Shots cut on the voice words (timing.ts, from voice/words.json).
-// Sets, each far from the others: the desert army camp (tents, trucks, the line-up), the mountain road in Iran, the desert
-// road for the truck ride, the port (the ship, the gangway, the sign), the hillside supply line at Monte Cassino (distant
-// smoke and flashes only), the badge plate, the Scottish zoo. Everything is a pure function of (shot id, frame). The
-// opening is a slow pan down the line-up stopping on the saluting bear; the last shot is the same pan, ending one frame
-// before the first, so the loop is seamless.
+// Timeline of "The Chapel Oak" (Allouville-Bellefosse). Shots cut on the voice words (timing.ts, from
+// voice/words.json). One village square with the oak in the middle; the chapel inside the trunk is its own small set.
+// The oak changes with the story (oakAt): intact (before the lightning), burnt hollow, being built into a chapel,
+// the chapel in the 1790s, and today. Everything is a pure function of (shot id, frame). The opening is a slow tilt up
+// from the stairs to the little roof with a tourist gaping; the last shot pushes back onto the opening frame, so the
+// loop is seamless.
 import { LINES, TOTAL } from "./timing";
 import type { LightName } from "./lights";
 export { TOTAL };
@@ -37,52 +37,62 @@ export const Lb = (line: number) => LINES[line - 1][LINES[line - 1].length - 1][
 export const F = (t: number, lead = 0) => Math.round(t * FPS) - lead;
 export { LINES };
 
-// ---------------- places ----------------
-/** the camp: the line-up along x at z 0 (soldiers every LINE_DX from LINE_X0, the bear last), tents behind, trucks */
-export const LINE_DX = 0.9, LINE_N = 13, LINE_X0 = -10.8, BEAR_X = LINE_X0 + LINE_N * LINE_DX + 0.15;
-export const IRAN: V3 = [2000, 0, 0];
-export const ROAD: V3 = [4000, 0, 0];
-export const PORT: V3 = [6000, 0, 0];
-export const CASSINO: V3 = [8000, 0, 0];
-export const BADGE: V3 = [9000, 20, 0];
-export const ZOO: V3 = [10000, 0, 0];
-/** the port: the quay edge at z = -2, the ship beyond; the gangway rises from (RAMP_X0, quay) east to the deck */
-export const RAMP_X0 = PORT[0] + 0.5, RAMP_X1 = PORT[0] + 4.3, DECK_Y = 2.2, RAMP_Z = PORT[2] - 1.6;
-/** Monte Cassino: the crate stack, the line of men, the truck */
-export const STACK: V3 = [CASSINO[0] - 2.4, 0, CASSINO[2] - 0.4], LORRY: V3 = [CASSINO[0] + 5.4, 0, CASSINO[2] - 1.8];
+// ---------------- the oak ----------------
+/** trunk radius at height y (m) and angle th (rad, x = r cos th, z = r sin th; the chapel door faces +z, th = pi/2):
+ *  a wide flared base, a twisted, lobed, gnarled section */
+const BASE: [number, number][] = [[0, 2.85], [0.35, 2.35], [0.9, 2.12], [2.0, 2.0], [3.2, 1.9], [4.4, 1.78], [5.4, 1.62], [6.0, 1.5]];
+export const TRUNK_H = 6.0;
+export const trunkR = (y: number, th: number) => {
+  const t = th - 0.16 * y;
+  return lin(BASE, y) * (1 + 0.085 * Math.sin(3 * t + 0.9 * y) + 0.05 * Math.sin(5 * t - 1.3 * y + 1) + 0.03 * Math.sin(11 * t + 2 * y));
+};
+export const DOOR_TH = Math.PI / 2;
+/** the spiral stair: STEP_N steps from the front right, climbing clockwise (seen from above) round the right side */
+export const STEP_N = 24, STEP_RISE = 0.17, STEP_TH0 = Math.PI / 2 - 0.72, STEP_DTH = 0.118, STEP_W = 0.85;
+export const stepAt = (i: number) => {
+  const th = STEP_TH0 - i * STEP_DTH, y = STEP_RISE * (i + 1), r0 = trunkR(Math.min(y, TRUNK_H), th) + 0.06;
+  return { th, y, r0, r1: r0 + STEP_W, mid: r0 + STEP_W / 2 };
+};
+export const UPPER_TH = STEP_TH0 - STEP_N * STEP_DTH - 0.18;
+/** where someone stands on step i (a fraction allowed) */
+export const onStep = (s: number): V3 => {
+  const i = Math.max(0, Math.min(STEP_N - 1, s)), th = STEP_TH0 - i * STEP_DTH, y = STEP_RISE * (i + 1), r = trunkR(y, th) + 0.06 + STEP_W * 0.55;
+  return [Math.cos(th) * r, y, Math.sin(th) * r];
+};
+export const CHAPEL: V3 = [3000, 0, 0];
 
 // ---------------- shots ----------------
 export type ShotDef = { id: number; a: number; b: number; light: LightName; what: string };
 const cutAt = (t: number) => Math.max(0, F(t, 3));
 export const CUT_T: number[] = [
-  0,                        // 1  the line-up: a slow pan down the row of soldiers, stopping on the bear saluting
-  La(2),                    // 2  1942, Iran: soldiers marching along a mountain road past a parked truck
-  wt(2, "met"),             // 3  a boy holds up a tiny bear cub
-  wt(2, "they"),            // 4  a soldier hands him tins; the cub goes into the soldier's arms
-  wt(2, "named"),           // 5  "...named the cub Wojtek": the cub snuggles in
-  La(3),                    // 6  growing up: the cub sits among the soldiers and grows
-  wt(3, "wrestled"),        // 7  wrestling a laughing soldier
-  wt(3, "rode"),            // 8  riding in the passenger seat of a truck
-  wt(3, "copied"),          // 9  copying a soldier's stretches
-  wt(3, "he", 1),           // 10 "He even learned to salute"
-  La(4),                    // 11 the port: the ship, men filing to the gangway
-  wt(4, "one"),             // 12 the officer points at the NO ANIMALS sign
-  wt(4, "so"),              // 13 the soldiers huddle; the bear peeks in
-  wt(4, "they"),            // 14 the papers: the officer stamps them
-  wt(4, "private"),         // 15 the bear walks up the gangway, proud
-  wt(5, "at"),              // 16 Monte Cassino: the hillside, smoke and flashes far off
-  wt(5, "his"),             // 17 the line of men passing ammunition crates to the guns
-  wt(5, "wojtek"),          // 18 the bear watches, head on one side
-  wt(5, "then"),            // 19 he walks over, lifts a crate and carries it; the men stop and stare
-  La(6),                    // 20 promoted: a corporal's stripes pinned on
-  wt(6, "and"),             // 21 the badge: a bear carrying a shell
-  La(7),                    // 22 the Scottish zoo: an old soldier waves through the railings; the bear salutes back
-  wt(7, "because"),         // 23 the opening pan again, ending on the first frame
+  0,                        // 1  today: a slow tilt up from the stairs to the little roof; the tourist gapes
+  La(2),                    // 2  centuries back: the great oak whole, in full leaf
+  wt(2, "then"),            // 3  a night storm: lightning strikes it
+  wt(2, "a", 0),            // 4  a slow fire glows inside the trunk
+  wt(2, "and", 0),          // 5  dawn: still standing, a dark hollow at its foot
+  La(3),                    // 6  villagers: cut it down
+  wt(3, "but"),             // 7  the priest peers into the hollow
+  wt(3, "legend"),          // 8  children squeeze in one after another, the count ticking up
+  wt(3, "forty"),           // 9  forty! faces packed inside; the priest laughs
+  La(4),                    // 10 carpenters fit a door to the hollow
+  wt(4, "turned"),          // 11 inside: the altar, the Madonna, candles
+  wt(4, "then"),            // 12 the Hermit's Room: its little door and window high on the trunk
+  wt(4, "and", 0),          // 13 the stair spirals up step by step, the pointed roof goes on
+  La(5),                    // 14 night, the Revolution: a mob marches on the tree with torches
+  wt(5, "it", 1),           // 15 "a symbol of the old rulers": they shout and point
+  wt(5, "then"),            // 16 one man runs in front of it, arms out
+  wt(5, "renamed"),         // 17 he nails up a sign: TEMPLE DE LA RAISON
+  wt(5, "the", 4),          // 18 the mob looks at each other and lowers the torches
+  La(6),                    // 19 today: still standing, propped on wooden posts
+  wt(6, "people"),          // 20 visitors climbing the stair
+  wt(6, "and", 0),          // 21 mass inside the chapel, by candlelight
+  La(7),                    // 22 the tourist, still staring up
+  wt(7, "because"),         // 23 the push back onto the opening frame
 ];
 const B = CUT_T.map((t, i) => (i === 0 ? 0 : cutAt(t)));
 B.push(TOTAL);
-const LIGHT_OF: Record<number, LightName> = { 11: "day", 12: "day", 13: "day", 14: "day", 15: "day", 22: "winter" };
-export const SHOTS: ShotDef[] = CUT_T.map((_, i) => ({ id: i + 1, a: B[i], b: B[i + 1], light: LIGHT_OF[i + 1] ?? "summer", what: "" }));
+const LIGHT_OF: Record<number, LightName> = { 2: "golden", 3: "storm", 4: "night", 5: "golden", 11: "inside", 14: "night", 15: "night", 16: "night", 17: "night", 18: "night", 21: "inside" };
+export const SHOTS: ShotDef[] = CUT_T.map((_, i) => ({ id: i + 1, a: B[i], b: B[i + 1], light: LIGHT_OF[i + 1] ?? "day", what: "" }));
 export const alias = (id: number): { id: number; df: number } => ({ id, df: 0 });
 export const XFADE: Record<number, number> = {};
 export const sh = (id: number) => SHOTS[id - 1];
@@ -90,7 +100,9 @@ export const T0 = (id: number) => sh(id).a / FPS;
 export const T1 = (id: number) => sh(id).b / FPS;
 export const TEND = TOTAL / FPS;
 export const CUTS = B;
-export const whiteAt = (_f: number) => 0;
+/** the lightning: a white flash as it strikes */
+export const STRIKE_T = () => T0(3) + 0.45;
+export const whiteAt = (f: number) => { const d = f / FPS - STRIKE_T(); return d >= 0 && d < 0.25 ? 0.55 * (1 - d / 0.25) : d >= 0.35 && d < 0.45 ? 0.25 : 0; };
 export const darkAt = (_f: number) => 0;
 export type Layer = { id: number; alpha: number; pane?: "L" | "R" };
 export const layersAt = (f: number): Layer[] => {
@@ -98,32 +110,23 @@ export const layersAt = (f: number): Layer[] => {
   return [{ id: s.id, alpha: 1 }];
 };
 
-// ---------------- the pan (shots 1, 23) ----------------
-/** pan time: shot 1 from 0; shot 23 counts up to 0 at the very end. Before 0 the camera glides at PAN_V; from 0 it
- *  eases (Hermite, matching that speed) to a stop on the bear at PAN_T, then a slow push in. */
-export const PAN_V = 1.3, PAN_T = 5.6, PAN_X0 = -6.3, PAN_X1 = BEAR_X - 0.1;
-export const panW = (id: number, t: number) => (id === 23 ? t - TEND : t);
-export const panX = (w: number) => {
-  if (w <= 0) return PAN_X0 + PAN_V * w;
-  if (w >= PAN_T) return PAN_X1;
-  const u = w / PAN_T, m0 = PAN_V * PAN_T;
-  return (2 * u ** 3 - 3 * u ** 2 + 1) * PAN_X0 + (u ** 3 - 2 * u ** 2 + u) * m0 + (-2 * u ** 3 + 3 * u ** 2) * PAN_X1;
-};
-
-// ---------------- moving things ----------------
-export type Pose = { pos: V3; yaw: number; tilt: number; roll: number; on: boolean };
-/** shot 8: the truck driving east along the desert road */
-export const truckX = (t: number) => ROAD[0] - 3 + 4.2 * (t - T0(8));
-/** the bear's size while growing up (shot 6), as a card scale */
-export const growAt = (t: number) => 0.38 + 0.77 * smooth((t - T0(6) - 0.2) / 1.2);
-/** the gangway walk (shot 15): x along the ramp, y on it */
-export const rampAt = (t: number) => { const u = clamp01((t - T0(15) - 0.1) / 2.0), x = RAMP_X0 - 0.4 + (RAMP_X1 - RAMP_X0 + 0.2) * u; return { x, y: clamp01((x - RAMP_X0) / (RAMP_X1 - RAMP_X0)) * DECK_Y, moving: u > 0 && u < 1 }; };
-/** shot 19: the bear walks to the stack, lifts a crate, carries it to the truck */
-export const BEAR19 = (t: number) => {
-  const u = t - T0(19);
-  if (u < 0.7) return { p: mix3([CASSINO[0] - 0.6, 0, CASSINO[2] + 0.9], [STACK[0] + 0.7, 0, STACK[2] + 0.6], smooth(u / 0.7)), carry: false, walk: true };
-  if (u < 1.2) return { p: [STACK[0] + 0.7, 0, STACK[2] + 0.6] as V3, carry: u > 0.95, walk: false };
-  return { p: mix3([STACK[0] + 0.7, 0, STACK[2] + 0.6], [LORRY[0] - 2.9, 0, LORRY[2] + 2.6], smooth((u - 1.2) / 1.8)), carry: true, walk: u < 3.0 };
+// ---------------- the oak's state ----------------
+export type OakState = { hollow: boolean; char: boolean; door: boolean; altar: boolean; window: boolean; steps: number; upper: boolean; roof: boolean; today: boolean; sign: boolean; inside: boolean };
+const BARE: OakState = { hollow: false, char: false, door: false, altar: false, window: false, steps: 0, upper: false, roof: false, today: false, sign: false, inside: false };
+const CHAPEL1790: OakState = { ...BARE, hollow: true, door: true, altar: true, window: true, steps: STEP_N, upper: true, roof: true };
+const TODAY: OakState = { ...CHAPEL1790, today: true };
+/** the nail goes in (shot 17) */
+export const NAIL_T = () => T0(17) + 0.55;
+export const oakAt = (id: number, t: number): OakState => {
+  if (id === 2 || id === 3) return BARE;
+  if (id === 4) return { ...BARE, hollow: true, char: true };
+  if (id >= 5 && id <= 9) return { ...BARE, hollow: true };
+  if (id === 10) return { ...BARE, hollow: true, door: t - T0(10) > 0.55 };
+  if (id === 11 || id === 21) return { ...(id === 11 ? { ...BARE, hollow: true, door: true, altar: t - T0(11) > 0.35 } : TODAY), inside: true };
+  if (id === 12) { const u = t - T0(12); return { ...BARE, hollow: true, door: true, window: u > 0.3, upper: u > 0.75 }; }
+  if (id === 13) { const u = clamp01((t - T0(13) - 0.1) / (T1(13) - T0(13) - 0.7)); return { ...BARE, hollow: true, door: true, window: true, upper: true, steps: Math.floor(u * STEP_N + 0.001), roof: t > T1(13) - 0.5 }; }
+  if (id >= 14 && id <= 18) return { ...CHAPEL1790, sign: id === 18 || (id === 17 && t > NAIL_T()) };
+  return TODAY;
 };
 
 // ---------------- walkers ----------------
@@ -141,6 +144,11 @@ export const along = (path: Path, t: number) => {
   const e = path[path.length - 1];
   return { x: e[1], z: e[2], dx: 0, dz: 0, dist, moving: false };
 };
+/** the tourist (shots 1, 22, 23), out on the square looking up at the tree */
+export const TOURIST: V3 = [2.6, 0, 6.4];
+/** the mob's march (shot 14): from the lane to the east toward the tree */
+export const MOB0: V3 = [9.0, 0, 7.5], MOB1: V3 = [3.4, 0, 5.4];
+export const mobAt = (k: number, u: number): V3 => { const row = Math.floor(k / 3), col = k % 3; return add(mix3(MOB0, MOB1, u), [row * 0.9 + col * 0.25, 0, (col - 1) * 0.75 + row * 0.3]); };
 
 // ---------------- camera ----------------
 export type Cam = { pos: V3; look: V3; fov: number; roll: number };
@@ -153,51 +161,39 @@ const push = (id: number, f: number, p0: V3, p1: V3, l0: V3, l1: V3, fov = 40, r
   const u = glide(st(id, f) / sd(id)) * 0.85 + 0.15 * clamp01(st(id, f) / sd(id));
   return { pos: mix3(p0, p1, u), look: mix3(l0, l1, u), fov, roll };
 };
-const A = (b: V3, d: V3): V3 => add(b, d);
-/** the pan down the line: just in front, a touch high, looking along the row; at the end a slow push in on the bear */
-const pan = (w: number): Shot => {
-  const x = panX(w), k = smooth((w - PAN_T) / 1.6);
-  return { pos: [x + 0.15 - 0.1 * k, 1.62 - 0.05 * k, 3.4 - 0.75 * k], look: [x - 0.1, 1.28 + 0.12 * k, 0], fov: 40 };
-};
+/** the opening frame: low by the tourist, on the foot of the stair; shot 1 tilts up to the roof */
+export const OPEN_P: V3 = [4.4, 1.45, 10.2], OPEN_L: V3 = [1.3, 1.2, 1.6];
 const CAMS: Record<number, (f: number) => Shot> = {
-  1: (f) => pan(panW(1, T(f))),
-  // 2: the mountain road, the column marching past the parked truck
-  2: (f) => push(2, f, A(IRAN, [-1.5, 1.7, 7.5]), A(IRAN, [-0.8, 1.6, 6.8]), A(IRAN, [-0.5, 1.4, 0]), A(IRAN, [0.2, 1.4, 0]), 46),
-  // 3-5: the boy with the cub, the trade, the cub snuggling
-  3: (f) => push(3, f, A(IRAN, [0.1, 1.1, 2.4]), A(IRAN, [0.05, 1.05, 2.0]), A(IRAN, [0.0, 0.95, 0.2]), A(IRAN, [0.0, 0.95, 0.2]), 40),
-  4: (f) => push(4, f, A(IRAN, [0.55, 1.35, 3.4]), A(IRAN, [0.5, 1.3, 3.1]), A(IRAN, [0.45, 1.0, 0.2]), A(IRAN, [0.5, 1.0, 0.2]), 42),
-  5: (f) => push(5, f, A(IRAN, [0.95, 1.2, 2.9]), A(IRAN, [0.95, 1.18, 2.6]), A(IRAN, [0.9, 1.05, 0.3]), A(IRAN, [0.9, 1.05, 0.3]), 40),
-  // 6-7, 9-10: the camp
-  6: (f) => push(6, f, [12.0, 1.55, 5.0], [12.0, 1.5, 4.6], [12.0, 1.0, 0.6], [12.0, 1.1, 0.6], 46),
-  7: (f) => push(7, f, [16.4, 1.5, 4.0], [16.2, 1.45, 3.6], [16.0, 1.0, 0.5], [16.0, 1.05, 0.5], 44),
-  // 8: tracking the truck along the road from its passenger side
-  8: (f) => { const x = truckX(T(f)); return { pos: [x + 1.5, 1.65, ROAD[2] - 3.6], look: [x + 1.2, 1.45, ROAD[2]], fov: 42 }; },
-  9: (f) => push(9, f, [20.2, 1.5, 4.0], [20.1, 1.48, 3.6], [20.0, 1.2, 0.3], [20.0, 1.2, 0.3], 44),
-  10: (f) => push(10, f, [20.15, 1.55, 3.9], [20.1, 1.55, 3.5], [20.15, 1.45, 0.3], [20.15, 1.5, 0.3], 44),
-  // 11-15: the port
-  11: (f) => push(11, f, A(PORT, [-3.6, 2.6, 8.6]), A(PORT, [-3.2, 2.5, 8.0]), A(PORT, [-1.8, 1.3, -1.0]), A(PORT, [-1.4, 1.3, -1.0]), 48),
-  12: (f) => push(12, f, A(PORT, [-1.1, 1.5, 4.3]), A(PORT, [-1.1, 1.5, 4.0]), A(PORT, [-1.0, 1.25, -0.2]), A(PORT, [-1.0, 1.25, -0.2]), 50),
-  13: (f) => push(13, f, A(PORT, [-3.5, 1.55, 3.5]), A(PORT, [-3.5, 1.5, 3.2]), A(PORT, [-3.5, 1.2, 0.0]), A(PORT, [-3.5, 1.2, 0.0]), 44),
-  14: (f) => push(14, f, A(PORT, [-0.9, 1.6, 3.4]), A(PORT, [-0.95, 1.55, 3.1]), A(PORT, [-0.95, 1.0, -0.2]), A(PORT, [-0.95, 0.98, -0.2]), 48),
-  15: (f) => { const r = rampAt(T(f)); return { pos: [r.x - 0.6, 1.6 + r.y * 0.7, PORT[2] + 4.6], look: [r.x + 0.4, 1.0 + r.y * 0.9, RAMP_Z], fov: 46 }; },
-  // 16-19: Monte Cassino
-  16: (f) => push(16, f, A(CASSINO, [-1.0, 2.6, 7.5]), A(CASSINO, [-0.6, 2.5, 6.8]), A(CASSINO, [-3.0, 13.5, -40]), A(CASSINO, [-3.0, 12.5, -40]), 44),
-  17: (f) => push(17, f, A(CASSINO, [-1.2, 1.6, 4.8]), A(CASSINO, [-0.6, 1.55, 4.5]), A(CASSINO, [-0.8, 1.1, -0.2]), A(CASSINO, [-0.2, 1.1, -0.2]), 46),
-  18: (f) => push(18, f, A(CASSINO, [-0.4, 1.6, 4.6]), A(CASSINO, [-0.45, 1.6, 4.2]), A(CASSINO, [-0.6, 1.4, 0.9]), A(CASSINO, [-0.6, 1.45, 0.9]), 42),
-  19: (f) => { const b = BEAR19(T(f)).p; return { pos: [b[0] + 0.3, 1.7, b[2] + 4.6], look: [b[0] + 0.2, 1.15, b[2] - 0.6], fov: 48 }; },
-  // 20: the camp again: the stripes pinned on
-  20: (f) => push(20, f, [24.0, 1.6, 4.0], [24.0, 1.6, 3.6], [24.0, 1.4, 0.3], [24.0, 1.45, 0.3], 46),
-  // 21: the badge, a push in
-  21: (f) => push(21, f, A(BADGE, [0, 0, 14]), A(BADGE, [0, 0, 11]), BADGE, BADGE, 40),
-  // 22: the zoo, from outside the railings
-  22: (f) => push(22, f, A(ZOO, [0.6, 1.6, 4.6]), A(ZOO, [0.5, 1.6, 4.2]), A(ZOO, [0.0, 1.3, -0.6]), A(ZOO, [0.0, 1.35, -0.6]), 44),
-  23: (f) => pan(panW(23, T(f))),
+  1: (f) => { const u = glide(clamp01(st(1, f) / (sd(1) - 0.2))); return { pos: mix3(OPEN_P, [4.0, 2.4, 10.6], u), look: mix3(OPEN_L, [0.2, 6.6, 0.2], u), fov: 46 }; },
+  2: (f) => push(2, f, [8.5, 2.2, 15.5], [7.6, 2.4, 14.2], [0, 4.8, 0], [0, 5.0, 0], 50),
+  3: (f) => push(3, f, [5.0, 1.2, 14.0], [4.6, 1.2, 13.2], [0, 6.5, 0], [0, 6.0, 0], 54),
+  4: (f) => push(4, f, [1.6, 1.4, 7.2], [1.3, 1.35, 6.6], [0, 1.3, 1.8], [0, 1.3, 1.9], 44),
+  5: (f) => push(5, f, [3.0, 1.9, 10.0], [1.8, 1.6, 7.6], [0, 2.2, 0], [0, 1.3, 1.8], 46),
+  6: (f) => push(6, f, [-1.4, 1.65, 9.6], [-1.2, 1.6, 9.0], [-0.5, 2.0, 0], [-0.5, 2.1, 0], 46),
+  7: (f) => push(7, f, [1.9, 1.5, 6.0], [1.7, 1.45, 5.6], [0.2, 1.25, 2.2], [0.15, 1.25, 2.2], 42),
+  8: (f) => push(8, f, [2.9, 1.6, 7.6], [2.7, 1.55, 7.2], [0.5, 1.15, 2.4], [0.4, 1.15, 2.4], 46),
+  9: (f) => push(9, f, [0.4, 1.35, 5.6], [0.35, 1.3, 5.0], [0, 1.15, 2.3], [0, 1.15, 2.3], 40),
+  10: (f) => push(10, f, [1.9, 1.5, 6.4], [1.7, 1.45, 6.0], [0, 1.25, 2.3], [0, 1.25, 2.3], 44),
+  11: (f) => push(11, f, [CHAPEL[0], 1.45, CHAPEL[2] + 1.25], [CHAPEL[0], 1.42, CHAPEL[2] + 1.15], [CHAPEL[0], 1.0, CHAPEL[2] - 1.1], [CHAPEL[0], 1.05, CHAPEL[2] - 1.1], 66),
+  12: (f) => { const th = UPPER_TH + 0.35; return push(12, f, [Math.cos(th) * 7.5, 3.4, Math.sin(th) * 7.5], [Math.cos(th) * 7.0, 3.6, Math.sin(th) * 7.0], [0, 3.6, 0], [0, 3.9, 0], 46); },
+  13: (f) => { const u = clamp01(st(13, f) / sd(13)), th = Math.PI / 2 - 0.2 - 1.3 * u, r = 10.5; return { pos: [Math.cos(th) * r, 2.6 + 1.6 * u, Math.sin(th) * r], look: [0, 2.6 + 1.8 * u, 0], fov: 50 }; },
+  14: (f) => push(14, f, [-2.2, 1.6, 3.6], [-2.0, 1.6, 3.7], [5.0, 1.4, 6.6], [4.4, 1.4, 6.2], 50),
+  15: (f) => push(15, f, [1.2, 1.55, 9.2], [1.4, 1.55, 8.8], [4.4, 1.6, 5.6], [4.3, 1.65, 5.6], 44),
+  16: (f) => push(16, f, [6.6, 1.6, 9.8], [6.4, 1.6, 9.4], [0.8, 1.5, 2.8], [0.8, 1.5, 2.8], 48),
+  17: (f) => push(17, f, [1.3, 1.8, 6.4], [1.15, 1.8, 6.1], [0.1, 1.75, 2.2], [0.12, 1.8, 2.2], 48),
+  18: (f) => push(18, f, [1.0, 1.6, 8.4], [1.2, 1.6, 8.0], [4.2, 1.4, 5.4], [4.1, 1.35, 5.4], 46),
+  19: (f) => push(19, f, [9.5, 2.8, 15.0], [8.6, 2.6, 13.6], [0, 3.8, 0], [0, 3.6, 0], 50),
+  20: (f) => push(20, f, [5.6, 2.4, 6.8], [5.2, 2.6, 6.4], [1.6, 2.3, -0.6], [1.4, 2.8, -0.8], 50),
+  21: (f) => push(21, f, [CHAPEL[0], 1.5, CHAPEL[2] + 1.25], [CHAPEL[0], 1.48, CHAPEL[2] + 1.15], [CHAPEL[0], 1.05, CHAPEL[2] - 1.1], [CHAPEL[0], 1.05, CHAPEL[2] - 1.1], 70),
+  22: (f) => push(22, f, [TOURIST[0] + 1.3, 1.35, TOURIST[2] + 2.6], [TOURIST[0] + 1.1, 1.3, TOURIST[2] + 2.2], [TOURIST[0] - 0.5, 1.6, TOURIST[2] - 1.0], [TOURIST[0] - 0.6, 1.75, TOURIST[2] - 1.0], 42),
+  // 23: pushing in from a little further back onto the exact opening frame (its last frame is shot 1's first)
+  23: (f) => { const u = clamp01(st(23, f) / sd(23)), g = 1 - (1 - u) ** 2; return { pos: mix3([5.4, 1.6, 12.4], OPEN_P, g), look: mix3([1.6, 1.5, 1.8], OPEN_L, g), fov: 46 }; },
 };
 export const camAt = (id0: number, f0: number): Cam => full(CAMS[id0](f0));
 export const segAt = (id: number, f: number): [number, number] => { const s = SHOTS[id - 1]; void f; return [s.a, s.b]; };
 
 // ---------------- lens ----------------
-const DOF_SHOT: Record<number, number> = { 1: 5, 23: 5, 3: 6, 4: 5, 5: 7, 6: 4, 7: 4, 10: 5, 12: 5, 13: 5, 14: 6, 18: 6, 19: 3, 20: 5, 22: 5 };
+const DOF_SHOT: Record<number, number> = { 1: 3, 23: 3, 4: 4, 7: 5, 8: 4, 9: 5, 10: 4, 11: 4, 15: 4, 17: 5, 20: 3, 21: 4, 22: 6 };
 export type Dof = { f: number; dur?: number; cInf: number; focus?: (f: number) => V3 };
 export const dofAt = (f: number) => {
   const s = SHOTS.find((x) => f >= x.a && f < x.b) ?? SHOTS[SHOTS.length - 1];
