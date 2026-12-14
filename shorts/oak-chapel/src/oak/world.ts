@@ -360,7 +360,7 @@ export class World {
       fx += x / n; fz += z / n;
     }
     const n = Math.hypot(fx, fz) || 1; fx /= n; fz /= n;
-    const az = THREE.MathUtils.degToRad(s.light === "inside" ? L.az : 155), el = THREE.MathUtils.degToRad(s.light === "inside" ? L.el : Math.max(L.el, 58));
+    const az = THREE.MathUtils.degToRad(s.light === "inside" ? L.az : id === 12 ? 200 : 155), el = THREE.MathUtils.degToRad(s.light === "inside" ? L.el : Math.max(L.el, 58));
     const hx = fx * Math.cos(az) - fz * Math.sin(az), hz = fz * Math.cos(az) + fx * Math.sin(az);
     v = new THREE.Vector3(hx * Math.cos(el), Math.sin(el), hz * Math.cos(el)).normalize();
     void s;
