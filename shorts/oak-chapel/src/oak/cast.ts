@@ -7,7 +7,7 @@ import { Pen, Outfit, FrontOpts, SideOpts, SKINS, fxNote } from "./toon";
 import { CamInfo, Stage, Who, person, blob, q, lidAt, findSun, SUN, setLight, viewOf } from "./cards";
 import {
   FPS, V3, smooth, clamp01, hh, T0, T1, SHOTS, wt, Path, along, mix3,
-  TOURIST, CHAPEL, DOOR_TH, trunkR, onStep, STEP_N, UPPER_TH, STRIKE_T, NAIL_T, mobAt,
+  TOURIST, CHAPEL, DOOR_TH, trunkR, onStep, STEP_N, UPPER_TH, STRIKE_T, NAIL_T, mobAt, ladderAt,
 } from "./story";
 
 // ---------------- outfits ----------------
@@ -191,7 +191,7 @@ const shot16 = (cam: CamInfo, t: number, out: Stage) => {
 };
 const shot17 = (cam: CamInfo, t: number, out: Stage) => {
   const u = t - T0(17), hit = t < NAIL_T() + 0.3;
-  actor(out, cam, master, [DOOR[0] + 0.65, 0, DOOR[2] + 0.45], t, { prop: ["hammer", q(hit ? 0.5 + 0.5 * Math.sin(u * 14) : 1, 4)], expr: hit ? "stern" : "grin", look: -1 }, true);
+  actor(out, cam, master, ladderAt(1.15, 0.12), t, { prop: ["hammer", q(hit ? 0.5 + 0.5 * Math.sin(u * 14) : 1, 4)], expr: hit ? "stern" : "grin", look: -1 }, true);
   if (Math.abs(t - NAIL_T()) < 0.15) out.fx.push({ key: "spark", cw: 128, ch: 128, draw: sparkleDraw, x: DOOR[0] + 0.8, y: 3.05, z: DOOR[2] + 0.35, w: 0.2, h: 0.2, additive: true, glow: 1.5 });
 };
 const shot18 = (cam: CamInfo, t: number, out: Stage) => {

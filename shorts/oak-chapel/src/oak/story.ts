@@ -59,6 +59,12 @@ export const onStep = (s: number): V3 => {
   const i = Math.max(0, Math.min(STEP_N - 1, s)), th = STEP_TH0 - i * STEP_DTH, y = STEP_RISE * (i + 1), r = trunkR(y, th) + 0.06 + STEP_W * 0.55;
   return [Math.cos(th) * r, y, Math.sin(th) * r];
 };
+/** the ladder the man climbs to nail up the Revolution's sign (shot 17): leaning on the trunk right of the door */
+export const LADDER_TH = DOOR_TH - 0.5, LADDER_H = 3.1;
+export const ladderAt = (y: number, out = 0): V3 => {
+  const k = y / LADDER_H, th = LADDER_TH, r = trunkR(Math.min(y, TRUNK_H), th) + 0.85 * (1 - k) + 0.12 * k + out;
+  return [Math.cos(th) * r, y, Math.sin(th) * r];
+};
 export const CHAPEL: V3 = [3000, 0, 0];
 
 // ---------------- shots ----------------
@@ -111,8 +117,8 @@ export const layersAt = (f: number): Layer[] => {
 };
 
 // ---------------- the oak's state ----------------
-export type OakState = { hollow: boolean; char: boolean; door: boolean; altar: boolean; window: boolean; steps: number; upper: boolean; roof: boolean; today: boolean; sign: boolean; inside: boolean };
-const BARE: OakState = { hollow: false, char: false, door: false, altar: false, window: false, steps: 0, upper: false, roof: false, today: false, sign: false, inside: false };
+export type OakState = { hollow: boolean; char: boolean; door: boolean; altar: boolean; window: boolean; steps: number; upper: boolean; roof: boolean; today: boolean; sign: boolean; ladder: boolean; inside: boolean };
+const BARE: OakState = { hollow: false, char: false, door: false, altar: false, window: false, steps: 0, upper: false, roof: false, today: false, sign: false, ladder: false, inside: false };
 const CHAPEL1790: OakState = { ...BARE, hollow: true, door: true, altar: true, window: true, steps: STEP_N, upper: true, roof: true };
 const TODAY: OakState = { ...CHAPEL1790, today: true };
 /** the nail goes in (shot 17) */
@@ -125,7 +131,7 @@ export const oakAt = (id: number, t: number): OakState => {
   if (id === 11 || id === 21) return { ...(id === 11 ? { ...BARE, hollow: true, door: true, altar: t - T0(11) > 0.35 } : TODAY), inside: true };
   if (id === 12) { const u = t - T0(12); return { ...BARE, hollow: true, door: true, window: u > 0.3, upper: u > 0.75 }; }
   if (id === 13) { const u = clamp01((t - T0(13) - 0.1) / (T1(13) - T0(13) - 0.7)); return { ...BARE, hollow: true, door: true, window: true, upper: true, steps: Math.floor(u * STEP_N + 0.001), roof: t > T1(13) - 0.5 }; }
-  if (id >= 14 && id <= 18) return { ...CHAPEL1790, sign: id === 18 || (id === 17 && t > NAIL_T()) };
+  if (id >= 14 && id <= 18) return { ...CHAPEL1790, sign: id === 18 || (id === 17 && t > NAIL_T()), ladder: id === 17 };
   return TODAY;
 };
 
@@ -180,7 +186,7 @@ const CAMS: Record<number, (f: number) => Shot> = {
   14: (f) => push(14, f, [-2.2, 1.6, 3.6], [-2.0, 1.6, 3.7], [5.0, 1.4, 6.6], [4.4, 1.4, 6.2], 50),
   15: (f) => push(15, f, [1.2, 1.55, 9.2], [1.4, 1.55, 8.8], [4.4, 1.6, 5.6], [4.3, 1.65, 5.6], 44),
   16: (f) => push(16, f, [6.6, 1.6, 9.8], [6.4, 1.6, 9.4], [0.8, 1.5, 2.8], [0.8, 1.5, 2.8], 48),
-  17: (f) => push(17, f, [1.5, 2.0, 7.0], [1.35, 2.0, 6.7], [0.35, 2.1, 2.2], [0.35, 2.15, 2.2], 48),
+  17: (f) => push(17, f, [1.7, 2.1, 7.0], [1.55, 2.1, 6.7], [0.5, 2.2, 2.2], [0.5, 2.25, 2.2], 48),
   18: (f) => push(18, f, [1.0, 1.6, 8.4], [1.2, 1.6, 8.0], [4.2, 1.4, 5.4], [4.1, 1.35, 5.4], 46),
   19: (f) => push(19, f, [9.5, 2.8, 15.0], [8.6, 2.6, 13.6], [0, 3.8, 0], [0, 3.6, 0], 50),
   20: (f) => push(20, f, [5.6, 2.4, 6.8], [5.2, 2.6, 6.4], [1.6, 2.3, -0.6], [1.4, 2.8, -0.8], 50),

@@ -14,7 +14,7 @@ import { TONE, CHAR, untone } from "./shade";
 import { NOINK } from "./ink";
 import { Pool, Actor, Fx } from "./cards";
 import { stage } from "./cast";
-import { FPS, SHOTS, camAt, ShotDef, V3, clamp01, segAt, hh, alias, T1, CHAPEL, oakAt, trunkR, STEP_N, stepAt, UPPER_TH, DOOR_TH, TRUNK_H, STEP_RISE } from "./story";
+import { FPS, SHOTS, camAt, ShotDef, V3, clamp01, segAt, hh, alias, T1, CHAPEL, oakAt, trunkR, STEP_N, stepAt, UPPER_TH, DOOR_TH, TRUNK_H, STEP_RISE, LADDER_TH, LADDER_H, ladderAt } from "./story";
 
 export const loadKit = () => Promise.resolve({} as Kit);
 
@@ -186,7 +186,7 @@ export class World {
   private trunkIntact = new THREE.Group(); private trunkHollow = new THREE.Group();
   private door = new THREE.Group(); private altar = new THREE.Group(); private window = new THREE.Group(); private steps: THREE.Group[] = [];
   private rail = new THREE.Group(); private upper = new THREE.Group(); private roof = new THREE.Group(); private supports = new THREE.Group();
-  private shingles = new THREE.Group(); private sign = new THREE.Group(); private leavesFull = new THREE.Group(); private leavesToday = new THREE.Group();
+  private shingles = new THREE.Group(); private sign = new THREE.Group(); private ladder = new THREE.Group(); private leavesFull = new THREE.Group(); private leavesToday = new THREE.Group();
   private char = new THREE.Group(); private rain = new THREE.Group();
   private frustum = new THREE.Frustum();
   private m4 = new THREE.Matrix4(); private v = new THREE.Vector3(); private sph = new THREE.Sphere();
@@ -315,9 +315,13 @@ export class World {
       // the Revolution's sign
       const sgp = onTrunk(3.05, DOOR_TH, 0.38);
       add(this.sign, boxGeo(V(-0.85, -0.18, -0.03), V(0.85, 0.18, 0.03)).translate(sgp[0], sgp[1], sgp[2]), lam("signBoard", () => ({ map: ctex("templeSign2", 840, 160, (g) => { g.fillStyle = "#d8c8a0"; g.fillRect(0, 0, 840, 160); g.strokeStyle = "#5a4028"; g.lineWidth = 10; g.strokeRect(5, 5, 830, 150); g.fillStyle = "#1e1a16"; g.font = "bold 62px Georgia, serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("TEMPLE DE LA RAISON", 420, 84); }) })));
+      // the ladder he climbs to nail it up: two rails and rungs, leaning on the trunk right of the door
+      { const tg: V3 = [-Math.sin(LADDER_TH), 0, Math.cos(LADDER_TH)], sh = (p: V3, d: number): V3 => [p[0] + tg[0] * d, p[1], p[2] + tg[2] * d];
+        for (const d of [-0.22, 0.22]) add(this.ladder, rod(sh(ladderAt(0), d), sh(ladderAt(LADDER_H), d), 0.035), woodD);
+        for (let y = 0.3; y < LADDER_H - 0.1; y += 0.32) add(this.ladder, rod(sh(ladderAt(y), -0.22), sh(ladderAt(y), 0.22), 0.025), woodD); }
       // the charred inside glimpsed through the hollow (shot 4)
       add(this.char, new THREE.SphereGeometry(0.3, 8, 6).translate(0, -5, 0), woodD);
-      for (const g of [this.trunkIntact, this.trunkHollow, this.door, this.altar, this.window, this.rail, this.upper, this.roof, this.supports, this.shingles, this.sign, this.leavesFull, this.leavesToday, this.char]) R.add(g);
+      for (const g of [this.trunkIntact, this.trunkHollow, this.door, this.altar, this.window, this.rail, this.upper, this.roof, this.supports, this.shingles, this.sign, this.ladder, this.leavesFull, this.leavesToday, this.char]) R.add(g);
       // rain (storm only)
       const rm = new THREE.MeshBasicMaterial({ color: new THREE.Color(0.7, 0.78, 0.95), transparent: true, opacity: 0.45, fog: false });
       for (let k = 0; k < 260; k++) { const m = new THREE.Mesh(new THREE.PlaneGeometry(0.015, 0.7), rm); m.position.set(-8 + hh(k, 1) * 18, 6, -2 + hh(k, 2) * 16); m.layers.set(NOINK); this.rain.add(m); }
@@ -411,7 +415,7 @@ export class World {
     this.door.visible = o.door; this.altar.visible = o.altar; this.window.visible = o.window;
     this.steps.forEach((m, i) => (m.visible = i < o.steps));
     this.rail.visible = o.steps >= this.steps.length; this.upper.visible = o.upper;
-    this.roof.visible = o.roof; this.supports.visible = o.today; this.shingles.visible = o.today; this.sign.visible = o.sign;
+    this.roof.visible = o.roof; this.supports.visible = o.today; this.shingles.visible = o.today; this.sign.visible = o.sign; this.ladder.visible = o.ladder;
     this.leavesFull.visible = !o.today; this.leavesToday.visible = o.today; this.char.visible = o.char;
     this.rain.visible = s.light === "storm";
     if (this.rain.visible) this.rain.children.forEach((r, i) => { r.position.y = 12 - ((t * 14 + hh(i, 3) * 12) % 12); });
