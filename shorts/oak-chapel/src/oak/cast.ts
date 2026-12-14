@@ -172,13 +172,12 @@ const mobber = (out: Stage, cam: CamInfo, k: number, p: V3, t: number, fo: Front
   const fl = q((t * 2.2 + k * 0.37) % 1, 6);
   actor(out, cam, W(50 + k, MOB(k), "mob" + k), p, t, { prop: [down ? "torchdown" : "torch", fl], ...fo }, mirror);
   const up = !down, h = up ? 2.35 : 1.0;
-  out.fx.push({ key: "torchGlow", cw: 256, ch: 256, draw: glowDraw("rgba(255,170,70,0.6)"), x: p[0] + 0.32, y: h, z: p[2] + 0.05, w: 0.5, h: 0.5, additive: true, soft: true, glow: 1.3 });
+  void h;
 };
 const shot14 = (cam: CamInfo, t: number, out: Stage) => {
   const u = clamp01((t - T0(14)) / (T1(14) - T0(14) + 1.5));
   for (let k = 0; k < 8; k++) { const p = mobAt(k, u), ph = q((u * 10 + k * 0.3) % 1, 24), fl = q((t * 2.2 + k * 0.37) % 1, 6);
-    out.places.push(person(cam, W(50 + k, MOB(k), "mob" + k), p[0], 0, p[2], front, { mode: "stroll", phase: ph, expr: k % 2 ? "stern" : "shock", prop: ["torch", fl], blink: lidAt(t, 50 + k) }, {})); blob(out, p[0], 0.01, p[2]);
-    out.fx.push({ key: "torchGlow", cw: 256, ch: 256, draw: glowDraw("rgba(255,170,70,0.6)"), x: p[0] + 0.32, y: 2.35, z: p[2] + 0.05, w: 0.5, h: 0.5, additive: true, soft: true, glow: 1.3 }); }
+    out.places.push(person(cam, W(50 + k, MOB(k), "mob" + k), p[0], 0, p[2], front, { mode: "stroll", phase: ph, expr: k % 2 ? "stern" : "shock", prop: ["torch", fl], blink: lidAt(t, 50 + k) }, {})); blob(out, p[0], 0.01, p[2]); }
 };
 const shot15 = (cam: CamInfo, t: number, out: Stage) => {
   for (let k = 0; k < 6; k++) { const p = mobAt(k, 1); mobber(out, cam, k, p, t, { expr: talk(t, T0(15) + k * 0.15, T1(15), "stern", "shock"), look: -1, tilt: q(3 * Math.sin(t * 3 + k), 2) }, false, k === 0); }
@@ -193,7 +192,7 @@ const shot16 = (cam: CamInfo, t: number, out: Stage) => {
 const shot17 = (cam: CamInfo, t: number, out: Stage) => {
   const u = t - T0(17), hit = t < NAIL_T() + 0.3;
   actor(out, cam, master, [DOOR[0] + 0.65, 0, DOOR[2] + 0.45], t, { prop: ["hammer", q(hit ? 0.5 + 0.5 * Math.sin(u * 14) : 1, 4)], expr: hit ? "stern" : "grin", look: -1 }, true);
-  if (Math.abs(t - NAIL_T()) < 0.15) out.fx.push({ key: "spark", cw: 128, ch: 128, draw: sparkleDraw, x: DOOR[0] + 0.8, y: 2.6, z: DOOR[2] + 0.35, w: 0.2, h: 0.2, additive: true, glow: 1.5 });
+  if (Math.abs(t - NAIL_T()) < 0.15) out.fx.push({ key: "spark", cw: 128, ch: 128, draw: sparkleDraw, x: DOOR[0] + 0.8, y: 3.05, z: DOOR[2] + 0.35, w: 0.2, h: 0.2, additive: true, glow: 1.5 });
 };
 const shot18 = (cam: CamInfo, t: number, out: Stage) => {
   const u = t - T0(18);

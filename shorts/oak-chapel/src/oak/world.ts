@@ -220,7 +220,7 @@ export class World {
     const ob = new Batch(), nb = new Batch();
     const bark = lam("oakBark", () => ({ map: barkTex() })), barkV = lam("oakBarkV", () => ({ map: barkTex(), vertexColors: true }));
     const wood = lam("stairWood", () => ({ color: "#8a6440" })), woodD = lam("darkWood", () => ({ color: "#5a3a22" })), iron = lam("iron", () => ({ color: "#2e2e34" }));
-    const leaf = lam("oakLeaf", () => ({ color: "#4e7a34" })), leafL = lam("oakLeafL", () => ({ color: "#6a9a44" }));
+    const leaf = lam("oakLeaf", () => ({ color: "#6a9e3c" })), leafL = lam("oakLeafL", () => ({ color: "#8cbc4c" }));
     const add = (gr: THREE.Group, g: THREE.BufferGeometry, m: THREE.Material) => { const me = new THREE.Mesh(g, m); me.castShadow = true; me.receiveShadow = true; gr.add(me); return me; };
 
     // ================= the village square =================
@@ -313,8 +313,8 @@ export class World {
       this.leavesToday.traverse((c) => ((c as THREE.Mesh).castShadow = false));
       for (const [a, b] of [[[4.2, 0, 1.6], [3.0, 6.9, 1.2]], [[-4.4, 0, 1.0], [-3.2, 7.1, 0.9]], [[1.2, 0, -4.6], [1.0, 7.9, -3.0]]] as [V3, V3][]) { add(this.supports, rod(a, b, 0.12), woodD); add(this.supports, boxGeo(V(a[0] - 0.3, 0, a[2] - 0.3), V(a[0] + 0.3, 0.12, a[2] + 0.3)), lam("plinth", () => ({ color: "#9a9488" }))); }
       // the Revolution's sign
-      const sgp = onTrunk(2.55, DOOR_TH, 0.1);
-      add(this.sign, boxGeo(V(-0.85, -0.18, -0.03), V(0.85, 0.18, 0.03)).translate(sgp[0], sgp[1], sgp[2]), lam("signBoard", () => ({ map: ctex("templeSign", 512, 112, (g) => { g.fillStyle = "#d8c8a0"; g.fillRect(0, 0, 512, 112); g.strokeStyle = "#5a4028"; g.lineWidth = 8; g.strokeRect(4, 4, 504, 104); g.fillStyle = "#1e1a16"; g.font = "bold 50px Georgia, serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("TEMPLE DE LA RAISON", 256, 58); }) })));
+      const sgp = onTrunk(3.05, DOOR_TH, 0.38);
+      add(this.sign, boxGeo(V(-0.85, -0.18, -0.03), V(0.85, 0.18, 0.03)).translate(sgp[0], sgp[1], sgp[2]), lam("signBoard", () => ({ map: ctex("templeSign2", 840, 160, (g) => { g.fillStyle = "#d8c8a0"; g.fillRect(0, 0, 840, 160); g.strokeStyle = "#5a4028"; g.lineWidth = 10; g.strokeRect(5, 5, 830, 150); g.fillStyle = "#1e1a16"; g.font = "bold 62px Georgia, serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("TEMPLE DE LA RAISON", 420, 84); }) })));
       // the charred inside glimpsed through the hollow (shot 4)
       add(this.char, new THREE.SphereGeometry(0.3, 8, 6).translate(0, -5, 0), woodD);
       for (const g of [this.trunkIntact, this.trunkHollow, this.door, this.altar, this.window, this.rail, this.upper, this.roof, this.supports, this.shingles, this.sign, this.leavesFull, this.leavesToday, this.char]) R.add(g);
@@ -360,7 +360,7 @@ export class World {
       fx += x / n; fz += z / n;
     }
     const n = Math.hypot(fx, fz) || 1; fx /= n; fz /= n;
-    const az = THREE.MathUtils.degToRad(s.light === "inside" ? L.az : 155), el = THREE.MathUtils.degToRad(s.light === "inside" ? L.el : Math.max(L.el, 38));
+    const az = THREE.MathUtils.degToRad(s.light === "inside" ? L.az : 155), el = THREE.MathUtils.degToRad(s.light === "inside" ? L.el : Math.max(L.el, 58));
     const hx = fx * Math.cos(az) - fz * Math.sin(az), hz = fz * Math.cos(az) + fx * Math.sin(az);
     v = new THREE.Vector3(hx * Math.cos(el), Math.sin(el), hz * Math.cos(el)).normalize();
     void s;
