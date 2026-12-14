@@ -77,7 +77,7 @@ const countDraw = (n: number) => (p: Pen) => {
 const packedDraw = (p: Pen) => {
   const g = p.g;
   for (let row = 0; row < 7; row++) for (let c = 0; c < 4; c++) {
-    const x = 40 + c * 58 + (row % 2) * 24, y = 470 - row * 64, r = 26, k = row * 4 + c;
+    const x = 34 + c * 56 + (row % 2) * 22, y = 470 - row * 64, r = 26, k = row * 4 + c;
     p.ell(x, y, r, r * 0.95, ["#f5c9a0", "#ecd0b6", "#c99067", "#f0d0a8"][k % 4], 5);
     p.dot(x - 8, y - 2, 3.5); p.dot(x + 8, y - 2, 3.5); p.arc(x, y + 7, 8, 5, 20, 160, 3);
     if (k % 3 === 0) p.ell(x, y - 18, r * 0.9, 10, ["#6a4426", "#5a4a3a"][k % 2], 4, 180, 360);
@@ -134,8 +134,8 @@ const shot8 = (cam: CamInfo, t: number, out: Stage) => {
   out.fx.push({ key: "count" + n, cw: 256, ch: 256, draw: countDraw(n), x: DOOR[0] + 0.9, y: 2.7, z: DOOR[2] + 0.3, w: 0.62, h: 0.62 });
 };
 const shot9 = (cam: CamInfo, t: number, out: Stage) => {
-  out.fx.push({ key: "packed", cw: 256, ch: 512, draw: packedDraw, x: DOOR[0], y: 1.0, z: DOOR[2] + 0.02, w: 0.7, h: 1.4 });
-  const k = pop(t, T0(9) + 0.05, 0.3); out.fx.push({ key: "count40", cw: 256, ch: 256, draw: countDraw(40), x: DOOR[0] + 0.55, y: 2.35, z: DOOR[2] + 0.4, w: 0.55 * k, h: 0.55 * k, rot: 0.1 * Math.sin(t * 6) });
+  out.fx.push({ key: "packed", cw: 256, ch: 512, draw: packedDraw, x: DOOR[0], y: 1.08, z: DOOR[2] + 0.12, w: 0.62, h: 1.24 });
+  const k = pop(t, T0(9) + 0.05, 0.3); out.fx.push({ key: "count40", cw: 256, ch: 256, draw: countDraw(40), x: DOOR[0] + 0.3, y: 1.85, z: DOOR[2] + 0.5, w: 0.4 * k, h: 0.4 * k, rot: 0.1 * Math.sin(t * 6) });
   actor(out, cam, priest, [DOOR[0] - 0.75, 0, DOOR[2] + 0.4], t, { expr: "laugh", look: 1, gesture: "up", gk: q(t * 2, 8) });
 };
 const hammerer = (out: Stage, cam: CamInfo, k: number, p: V3, t: number, mirror = false) => actor(out, cam, W(40 + k, CARP(k), "carp" + k), p, t, { prop: ["hammer", q(0.5 + 0.5 * Math.sin(t * 9 + k), 4)], expr: "stern", look: mirror ? -1 : 1 }, mirror);
