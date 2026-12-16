@@ -1,0 +1,707 @@
+[
+{
+"word": "Every",
+"start": 0.0,
+"end": 0.32
+},
+{
+"word": "sidewalk",
+"start": 0.32,
+"end": 0.99
+},
+{
+"word": "has",
+"start": 0.99,
+"end": 1.21
+},
+{
+"word": "lines",
+"start": 1.21,
+"end": 1.63
+},
+{
+"word": "cut",
+"start": 1.63,
+"end": 1.82
+},
+{
+"word": "into",
+"start": 1.82,
+"end": 2.13
+},
+{
+"word": "it",
+"start": 2.13,
+"end": 2.26
+},
+{
+"word": "Tom",
+"start": 2.68,
+"end": 2.97
+},
+{
+"word": "thought",
+"start": 2.97,
+"end": 3.21
+},
+{
+"word": "they",
+"start": 3.21,
+"end": 3.28
+},
+{
+"word": "were",
+"start": 3.28,
+"end": 3.43
+},
+{
+"word": "pointless",
+"start": 3.43,
+"end": 4.11
+},
+{
+"word": "His",
+"start": 4.62,
+"end": 4.84
+},
+{
+"word": "job",
+"start": 4.84,
+"end": 5.27
+},
+{
+"word": "pour",
+"start": 5.56,
+"end": 5.91
+},
+{
+"word": "a",
+"start": 5.91,
+"end": 5.95
+},
+{
+"word": "brand-new",
+"start": 5.95,
+"end": 6.56
+},
+{
+"word": "sidewalk",
+"start": 6.56,
+"end": 7.28
+},
+{
+"word": "Tom",
+"start": 7.73,
+"end": 8.07
+},
+{
+"word": "made",
+"start": 8.07,
+"end": 8.25
+},
+{
+"word": "it",
+"start": 8.25,
+"end": 8.4
+},
+{
+"word": "perfect",
+"start": 8.4,
+"end": 9.05
+},
+{
+"word": "One",
+"start": 9.4,
+"end": 9.7
+},
+{
+"word": "smooth",
+"start": 9.7,
+"end": 10.08
+},
+{
+"word": "slab",
+"start": 10.08,
+"end": 10.67
+},
+{
+"word": "no",
+"start": 10.86,
+"end": 11.15
+},
+{
+"word": "lines",
+"start": 11.15,
+"end": 11.75
+},
+{
+"word": "The",
+"start": 12.24,
+"end": 12.35
+},
+{
+"word": "boss",
+"start": 12.35,
+"end": 12.68
+},
+{
+"word": "looked",
+"start": 12.68,
+"end": 12.98
+},
+{
+"word": "at",
+"start": 12.98,
+"end": 13.12
+},
+{
+"word": "it",
+"start": 13.12,
+"end": 13.25
+},
+{
+"word": "and",
+"start": 13.25,
+"end": 13.34
+},
+{
+"word": "said",
+"start": 13.34,
+"end": 13.55
+},
+{
+"word": "one",
+"start": 13.55,
+"end": 13.83
+},
+{
+"word": "thing",
+"start": 13.83,
+"end": 14.2
+},
+{
+"word": "Cut",
+"start": 14.66,
+"end": 14.83
+},
+{
+"word": "the",
+"start": 14.83,
+"end": 14.89
+},
+{
+"word": "lines",
+"start": 14.89,
+"end": 15.48
+},
+{
+"word": "Tom",
+"start": 15.97,
+"end": 16.34
+},
+{
+"word": "laughed",
+"start": 16.34,
+"end": 16.9
+},
+{
+"word": "Why",
+"start": 17.23,
+"end": 17.46
+},
+{
+"word": "ruin",
+"start": 17.46,
+"end": 17.77
+},
+{
+"word": "a",
+"start": 17.77,
+"end": 17.84
+},
+{
+"word": "perfect",
+"start": 17.84,
+"end": 18.2
+},
+{
+"word": "sidewalk",
+"start": 18.2,
+"end": 18.82
+},
+{
+"word": "But",
+"start": 19.28,
+"end": 19.47
+},
+{
+"word": "concrete",
+"start": 19.47,
+"end": 20.05
+},
+{
+"word": "has",
+"start": 20.05,
+"end": 20.25
+},
+{
+"word": "a",
+"start": 20.25,
+"end": 20.3
+},
+{
+"word": "secret",
+"start": 20.3,
+"end": 20.91
+},
+{
+"word": "As",
+"start": 21.38,
+"end": 21.59
+},
+{
+"word": "it",
+"start": 21.59,
+"end": 21.68
+},
+{
+"word": "dries",
+"start": 21.68,
+"end": 22.37
+},
+{
+"word": "it",
+"start": 22.47,
+"end": 22.61
+},
+{
+"word": "shrinks",
+"start": 22.61,
+"end": 23.28
+},
+{
+"word": "And",
+"start": 23.7,
+"end": 23.95
+},
+{
+"word": "every",
+"start": 23.95,
+"end": 24.24
+},
+{
+"word": "hot",
+"start": 24.24,
+"end": 24.54
+},
+{
+"word": "day",
+"start": 24.54,
+"end": 24.84
+},
+{
+"word": "and",
+"start": 24.84,
+"end": 24.95
+},
+{
+"word": "cold",
+"start": 24.95,
+"end": 25.25
+},
+{
+"word": "night",
+"start": 25.25,
+"end": 25.65
+},
+{
+"word": "it",
+"start": 25.87,
+"end": 26.0
+},
+{
+"word": "grows",
+"start": 26.0,
+"end": 26.54
+},
+{
+"word": "and",
+"start": 26.54,
+"end": 26.66
+},
+{
+"word": "shrinks",
+"start": 26.66,
+"end": 27.01
+},
+{
+"word": "again",
+"start": 27.01,
+"end": 27.49
+},
+{
+"word": "A",
+"start": 28.0,
+"end": 28.06
+},
+{
+"word": "long",
+"start": 28.06,
+"end": 28.44
+},
+{
+"word": "slab",
+"start": 28.44,
+"end": 28.88
+},
+{
+"word": "can't",
+"start": 28.88,
+"end": 29.22
+},
+{
+"word": "shrink",
+"start": 29.22,
+"end": 29.6
+},
+{
+"word": "without",
+"start": 29.6,
+"end": 29.89
+},
+{
+"word": "pulling",
+"start": 29.89,
+"end": 30.16
+},
+{
+"word": "against",
+"start": 30.16,
+"end": 30.55
+},
+{
+"word": "itself",
+"start": 30.55,
+"end": 31.02
+},
+{
+"word": "The",
+"start": 31.49,
+"end": 31.59
+},
+{
+"word": "stress",
+"start": 31.59,
+"end": 32.01
+},
+{
+"word": "builds",
+"start": 32.01,
+"end": 32.74
+},
+{
+"word": "and",
+"start": 33.1,
+"end": 33.38
+},
+{
+"word": "builds",
+"start": 33.38,
+"end": 34.04
+},
+{
+"word": "CRACK",
+"start": 34.42,
+"end": 35.09
+},
+{
+"word": "Concrete",
+"start": 35.51,
+"end": 36.05
+},
+{
+"word": "is",
+"start": 36.05,
+"end": 36.16
+},
+{
+"word": "going",
+"start": 36.16,
+"end": 36.36
+},
+{
+"word": "to",
+"start": 36.36,
+"end": 36.42
+},
+{
+"word": "crack",
+"start": 36.42,
+"end": 36.81
+},
+{
+"word": "no",
+"start": 36.81,
+"end": 36.94
+},
+{
+"word": "matter",
+"start": 36.94,
+"end": 37.19
+},
+{
+"word": "what",
+"start": 37.19,
+"end": 37.68
+},
+{
+"word": "The",
+"start": 38.02,
+"end": 38.14
+},
+{
+"word": "lines",
+"start": 38.14,
+"end": 38.55
+},
+{
+"word": "are",
+"start": 38.55,
+"end": 38.69
+},
+{
+"word": "a",
+"start": 38.69,
+"end": 38.74
+},
+{
+"word": "trap",
+"start": 38.74,
+"end": 39.33
+},
+{
+"word": "They",
+"start": 39.72,
+"end": 39.83
+},
+{
+"word": "make",
+"start": 39.83,
+"end": 40.08
+},
+{
+"word": "the",
+"start": 40.08,
+"end": 40.17
+},
+{
+"word": "slab",
+"start": 40.17,
+"end": 40.54
+},
+{
+"word": "thinner",
+"start": 40.54,
+"end": 40.97
+},
+{
+"word": "in",
+"start": 40.97,
+"end": 41.08
+},
+{
+"word": "one",
+"start": 41.08,
+"end": 41.3
+},
+{
+"word": "spot",
+"start": 41.3,
+"end": 41.76
+},
+{
+"word": "so",
+"start": 41.97,
+"end": 42.19
+},
+{
+"word": "when",
+"start": 42.19,
+"end": 42.32
+},
+{
+"word": "it",
+"start": 42.32,
+"end": 42.42
+},
+{
+"word": "cracks",
+"start": 42.42,
+"end": 43.07
+},
+{
+"word": "it",
+"start": 43.22,
+"end": 43.34
+},
+{
+"word": "cracks",
+"start": 43.34,
+"end": 43.74
+},
+{
+"word": "straight",
+"start": 43.74,
+"end": 44.12
+},
+{
+"word": "down",
+"start": 44.12,
+"end": 44.41
+},
+{
+"word": "inside",
+"start": 44.41,
+"end": 44.77
+},
+{
+"word": "the",
+"start": 44.77,
+"end": 44.83
+},
+{
+"word": "groove",
+"start": 44.83,
+"end": 45.3
+},
+{
+"word": "where",
+"start": 45.47,
+"end": 45.62
+},
+{
+"word": "you'll",
+"start": 45.62,
+"end": 45.79
+},
+{
+"word": "never",
+"start": 45.79,
+"end": 46.15
+},
+{
+"word": "see",
+"start": 46.15,
+"end": 46.38
+},
+{
+"word": "it",
+"start": 46.38,
+"end": 46.56
+},
+{
+"word": "Next",
+"start": 47.04,
+"end": 47.4
+},
+{
+"word": "week",
+"start": 47.4,
+"end": 47.78
+},
+{
+"word": "a",
+"start": 47.93,
+"end": 47.99
+},
+{
+"word": "new",
+"start": 47.99,
+"end": 48.27
+},
+{
+"word": "kid",
+"start": 48.27,
+"end": 48.53
+},
+{
+"word": "stares",
+"start": 48.53,
+"end": 48.9
+},
+{
+"word": "at",
+"start": 48.9,
+"end": 48.98
+},
+{
+"word": "a",
+"start": 48.98,
+"end": 49.02
+},
+{
+"word": "fresh",
+"start": 49.02,
+"end": 49.39
+},
+{
+"word": "slab",
+"start": 49.39,
+"end": 49.85
+},
+{
+"word": "Why",
+"start": 50.32,
+"end": 50.56
+},
+{
+"word": "ruin",
+"start": 50.56,
+"end": 50.87
+},
+{
+"word": "a",
+"start": 50.87,
+"end": 50.93
+},
+{
+"word": "perfect",
+"start": 50.93,
+"end": 51.31
+},
+{
+"word": "sidewalk",
+"start": 51.31,
+"end": 51.95
+},
+{
+"word": "Tom",
+"start": 52.42,
+"end": 52.69
+},
+{
+"word": "just",
+"start": 52.69,
+"end": 52.9
+},
+{
+"word": "smiles",
+"start": 52.9,
+"end": 53.46
+},
+{
+"word": "Cut",
+"start": 53.91,
+"end": 54.18
+},
+{
+"word": "the",
+"start": 54.18,
+"end": 54.26
+},
+{
+"word": "lines",
+"start": 54.26,
+"end": 54.85
+}
+]
