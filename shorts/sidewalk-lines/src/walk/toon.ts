@@ -249,7 +249,7 @@ const DEF_LIGHT = rad(-120);
 
 // ---------------- faces ----------------
 export type Expr = "neutral" | "stern" | "grin" | "laugh" | "whistle" | "nervous" | "shock" | "relief" | "relief_open" | "dazed"
-  | "pained" | "smile" | "smile_closed" | "lick" | "sad";
+  | "pained" | "smile" | "smile_closed" | "lick" | "sad" | "talk";
 type EyeK = "dot" | "small" | "lid" | "slit" | "happy" | "dash" | "squeeze" | "shock" | "shockHalf" | "spiral";
 type MouthK = "dash" | "frown" | "smirk" | "smile" | "smileWide" | "grin" | "laugh" | "o" | "O" | "wave" | "teeth" | "lick";
 /** eyes [back, front], brows [inner, outer] offsets in u (+ = down), mouth kind */
@@ -269,6 +269,7 @@ const FACE: Record<Expr, { eye: [EyeK, EyeK]; brow: [number, number]; mouth: Mou
   smile_closed: { eye: ["happy", "happy"], brow: [0, -1], mouth: "smile" },
   lick: { eye: ["dot", "dot"], brow: [0, -1], mouth: "lick" },
   sad: { eye: ["dash", "dash"], brow: [-4, 3], mouth: "frown" },
+  talk: { eye: ["lid", "lid"], brow: [1, -1], mouth: "o" },
 };
 const halfLid = (k: EyeK): EyeK => (k === "dot" || k === "small" ? "lid" : k === "lid" ? "slit" : k === "shock" ? "shockHalf" : k);
 const eyeKind = (k: EyeK, lid: number): EyeK =>
@@ -507,7 +508,7 @@ export type Arms = [P2[], P2[]];
 /** held prop; for the hammer the number is the strike 0 (raised) .. 1 (struck) */
 export type Prop = null | "icecream" | "shako" | "hotdog" | "combo" | "member" | "chart" | "pricecard" | ["hammer", number] | ["stamp", number] | ["stick", number] | ["brush", number] | ["shovel", number] | ["rock", number] | "spear" | "block" | "hold"
   | "sandwich" | "paper" | "jug" | "hat" | "lantern" | "pipe" | "cane" | "briefcase" | "bottle" | "drink" | "star" | "book" | "tire" | "spoon" | "books" | "bible" | "medbag"
-  | ["screwdriver", number] | "phone" | "receiver" | "loupe" | "crate" | "tins" | ["torch", number] | ["torchdown", number];
+  | ["screwdriver", number] | "phone" | "receiver" | "loupe" | "crate" | "tins" | ["torch", number] | ["torchdown", number] | "pole";
 
 const BUILD: Record<Build, { a: number; torso: number; legs: number; tw: number }> = {
   adult: { a: 118, torso: 1.1, legs: 1.4, tw: 0.8 },
@@ -763,8 +764,8 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
       const S = sh(1);
       const hand: P2 = prop === "sandwich" ? [tcx + 0.32 * T.a, chin + 0.02 * HH] : prop === "hat" ? [tcx + 0.15 * T.a, S[1] + 0.3 * HH] : chestHand(S);
       arms.push({ pts: [S, [tcx + 1.05 * T.a + 4 * u, S[1] + 0.45 * HH], hand], front: true });
-    } else if (prop === "spear") {
-      // the spear held upright at the side
+    } else if (prop === "spear" || prop === "pole") {
+      // the spear held upright at the side (pole: the same grip on a long tool drawn in 3D by world.ts)
       const S = sh(1);
       arms.push({ pts: [S, [tcx + 1.2 * T.a + 10 * u, S[1] + 0.3 * HH], [tcx + 1.3 * T.a + 16 * u, S[1] + 0.32 * HH]], front: true });
     } else if (prop === "tins") {
@@ -918,6 +919,8 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
       // a candlestick telephone's earpiece held to the ear, its cord hanging
       p.poly([[hx - 4 * u, hy - 12 * u], [hx + 9 * u, hy - 16 * u], [hx + 9 * u, hy + 10 * u], [hx - 4 * u, hy + 6 * u]], "#1c1a1e", 1.8 * u);
       p.stroke([[hx + 2 * u, hy + 8 * u], [hx + 10 * u, hy + 40 * u], [hx + 4 * u, hy + 70 * u]], 1.6 * u, "#1c1a1e");
+      p.dot(hx, hy, 5.5 * u);
+    } else if (prop === "pole" && hx > tcx) {
       p.dot(hx, hy, 5.5 * u);
     } else if (prop === "spear" && hx > tcx) {
       p.band([[hx, hy + 1.3 * HH], [hx, hy - 1.75 * HH]], "#8a6440", 3.2 * u, 1.3 * u, "round");

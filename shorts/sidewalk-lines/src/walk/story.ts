@@ -1,9 +1,8 @@
-// Timeline of "The Chapel Oak" (Allouville-Bellefosse). Shots cut on the voice words (timing.ts, from
-// voice/words.json). One village square with the oak in the middle; the chapel inside the trunk is its own small set.
-// The oak changes with the story (oakAt): intact (before the lightning), burnt hollow, being built into a chapel,
-// the chapel in the 1790s, and today. Everything is a pure function of (shot id, frame). The opening is a slow tilt up
-// from the stairs to the little roof with a tourist gaping; the last shot pushes back onto the opening frame, so the
-// loop is seamless.
+// Timeline of "Why sidewalks have lines cut into them". Shots cut on the voice words (timing.ts, from voice/words.json).
+// One suburban street: an old sidewalk of 1.5 m panels with grooves, site A (Tom's first slab, x 0..9) and, far down
+// the street, site B (next week's slab, x -40.5..-33). A studio set far away holds the cutaway diagrams of the slab.
+// Everything is a pure function of (shot id, frame). The last shot swings from Tom's smile down onto the old sidewalk:
+// its last frame is shot 1's first, so the loop is seamless.
 import { LINES, TOTAL } from "./timing";
 import type { LightName } from "./lights";
 export { TOTAL };
@@ -37,67 +36,48 @@ export const Lb = (line: number) => LINES[line - 1][LINES[line - 1].length - 1][
 export const F = (t: number, lead = 0) => Math.round(t * FPS) - lead;
 export { LINES };
 
-// ---------------- the oak ----------------
-/** trunk radius at height y (m) and angle th (rad, x = r cos th, z = r sin th; the chapel door faces +z, th = pi/2):
- *  a wide flared base, a twisted, lobed, gnarled section */
-const BASE: [number, number][] = [[0, 2.85], [0.35, 2.35], [0.9, 2.12], [2.0, 2.0], [3.2, 1.9], [4.4, 1.78], [5.4, 1.62], [6.0, 1.5]];
-export const TRUNK_H = 6.0;
-export const trunkR = (y: number, th: number) => {
-  const t = th - 0.16 * y;
-  return lin(BASE, y) * (1 + 0.085 * Math.sin(3 * t + 0.9 * y) + 0.05 * Math.sin(5 * t - 1.3 * y + 1) + 0.03 * Math.sin(11 * t + 2 * y));
-};
-export const DOOR_TH = Math.PI / 2;
-/** the spiral stair: STEP_N steps from the front right, climbing clockwise (seen from above) round the right side */
-export const STEP_N = 24, STEP_RISE = 0.17, STEP_TH0 = Math.PI / 2 - 0.72, STEP_DTH = 0.118, STEP_W = 0.85;
-export const stepAt = (i: number) => {
-  const th = STEP_TH0 - i * STEP_DTH, y = STEP_RISE * (i + 1), r0 = trunkR(Math.min(y, TRUNK_H), th) + 0.06;
-  return { th, y, r0, r1: r0 + STEP_W, mid: r0 + STEP_W / 2 };
-};
-export const UPPER_TH = STEP_TH0 - STEP_N * STEP_DTH - 0.18;
-/** where someone stands on step i (a fraction allowed) */
-export const onStep = (s: number): V3 => {
-  const i = Math.max(0, Math.min(STEP_N - 1, s)), th = STEP_TH0 - i * STEP_DTH, y = STEP_RISE * (i + 1), r = trunkR(y, th) + 0.06 + STEP_W * 0.55;
-  return [Math.cos(th) * r, y, Math.sin(th) * r];
-};
-/** the ladder the man climbs to nail up the Revolution's sign (shot 17): leaning on the trunk right of the door */
-export const LADDER_TH = DOOR_TH - 0.5, LADDER_H = 3.1;
-export const ladderAt = (y: number, out = 0): V3 => {
-  const k = y / LADDER_H, th = LADDER_TH, r = trunkR(Math.min(y, TRUNK_H), th) + 0.85 * (1 - k) + 0.12 * k + out;
-  return [Math.cos(th) * r, y, Math.sin(th) * r];
-};
-export const CHAPEL: V3 = [3000, 0, 0];
+// ---------------- the street ----------------
+/** the sidewalk runs along x: z 0..1.5, top at Y_S; grass strip to the curb, the road beyond (+z), lawns and houses (-z) */
+export const Y_S = 0.1, SW = 1.5, PANEL = 1.5;
+export const A_X0 = 0, A_L = 9, B_X0 = -40.5, B_L = 7.5;
+/** the studio set for the cutaways */
+export const LAB: V3 = [3000, 0, 0];
 
 // ---------------- shots ----------------
 export type ShotDef = { id: number; a: number; b: number; light: LightName; what: string };
-const cutAt = (t: number) => Math.max(0, F(t, 3));
+const cutF = (t: number) => Math.max(0, F(t, 3));
 export const CUT_T: number[] = [
-  0,                        // 1  today: a slow tilt up from the stairs to the little roof; the tourist gapes
-  La(2),                    // 2  centuries back: the great oak whole, in full leaf
-  wt(2, "then"),            // 3  a night storm: lightning strikes it
-  wt(2, "a", 0),            // 4  a slow fire glows inside the trunk
-  wt(2, "and", 0),          // 5  dawn: still standing, a dark hollow at its foot
-  La(3),                    // 6  villagers: cut it down
-  wt(3, "but"),             // 7  the priest peers into the hollow
-  wt(3, "legend"),          // 8  children squeeze in one after another, the count ticking up
-  wt(3, "forty"),           // 9  forty! faces packed inside; the priest laughs
-  La(4),                    // 10 carpenters fit a door to the hollow
-  wt(4, "turned"),          // 11 inside: the altar, the Madonna, candles
-  wt(4, "then"),            // 12 the Hermit's Room: its little door and window high on the trunk
-  wt(4, "and", 0),          // 13 the stair spirals up step by step, the pointed roof goes on
-  La(5),                    // 14 night, the Revolution: a mob marches on the tree with torches
-  wt(5, "it", 1),           // 15 "a symbol of the old rulers": they shout and point
-  wt(5, "then"),            // 16 one man runs in front of it, arms out
-  wt(5, "renamed"),         // 17 he nails up a sign: TEMPLE DE LA RAISON
-  wt(5, "the", 4),          // 18 the mob looks at each other and lowers the torches
-  La(6),                    // 19 today: still standing, propped on wooden posts
-  wt(6, "people"),          // 20 visitors climbing the stair
-  wt(6, "and", 0),          // 21 mass inside the chapel, by candlelight
-  La(7),                    // 22 the tourist, still staring up
-  wt(7, "because"),         // 23 the push back onto the opening frame
+  0,                        // 1  close and low over the old sidewalk: groove after groove
+  wt(1, "tom"),             // 2  Tom walks along it, stepping over every line, frowning
+  La(2),                    // 3  site A: Tom tips a wheelbarrow of concrete into the forms; the pour grows
+  wt(2, "tom"),             // 4  Tom floats the wet slab smooth with a bull float
+  wt(2, "one"),             // 5  the long flawless slab; Tom proud, thumbs up
+  La(3),                    // 6  the boss walks over from his truck and looks down at it
+  wt(3, "cut"),             // 7  the boss, close: "Cut the lines."
+  La(4),                    // 8  Tom laughs, shaking his head
+  wt(4, "why"),             // 9  Tom leans on his float, smug
+  La(5),                    // 10 golden hour, low over the slab: concrete has a secret
+  wt(5, "as"),              // 11 cutaway: the slab drying, steam rising, shrinking
+  wt(5, "and", 0),          // 12 a hot day: the sun blazing, the slab swelling
+  wt(5, "cold"),            // 13 a cold night: the moon, the slab shrinking
+  wt(5, "grows"),           // 14 cutaway: hot, cold, hot: the slab pulses bigger and smaller
+  La(6),                    // 15 down the slab: big red arrows pulling in from both ends; creaking
+  wt(6, "the", 0),          // 16 Tom stops smiling
+  wt(6, "and", 0),          // 17 low along the slab to its middle: the strain builds
+  La(7),                    // 18 CRACK: a jagged crack across the middle; Tom jumps back
+  La(8),                    // 19 the boss beside the cracked slab: it cracks no matter what
+  wt(8, "the", 0),          // 20 at the old sidewalk: the boss points at a groove like a teacher, Tom nods
+  wt(8, "they"),            // 21 cutaway: the groove makes the slab thinner there
+  wt(8, "so"),              // 22 cutaway: the crack runs straight down from the groove
+  wt(8, "where"),           // 23 the groove from above: the crack hidden inside it; Tom nods slowly
+  La(9),                    // 24 next week, site B: a fresh slab, Tom cutting the lines, a new kid staring
+  wt(9, "why"),             // 25 the kid points at the lines, confused
+  La(10),                   // 26 Tom where the boss stood: a slow smile
+  wt(10, "cut"),            // 27 "Cut the lines." then down onto the old sidewalk: shot 1's first frame
 ];
-const B = CUT_T.map((t, i) => (i === 0 ? 0 : cutAt(t)));
+const B = CUT_T.map((t, i) => (i === 0 ? 0 : cutF(t)));
 B.push(TOTAL);
-const LIGHT_OF: Record<number, LightName> = { 2: "golden", 3: "storm", 4: "night", 5: "golden", 11: "inside", 14: "night", 15: "night", 16: "night", 17: "night", 18: "night", 21: "inside" };
+const LIGHT_OF: Record<number, LightName> = { 12: "summer", 13: "night" };
 export const SHOTS: ShotDef[] = CUT_T.map((_, i) => ({ id: i + 1, a: B[i], b: B[i + 1], light: LIGHT_OF[i + 1] ?? "day", what: "" }));
 export const alias = (id: number): { id: number; df: number } => ({ id, df: 0 });
 export const XFADE: Record<number, number> = {};
@@ -106,33 +86,56 @@ export const T0 = (id: number) => sh(id).a / FPS;
 export const T1 = (id: number) => sh(id).b / FPS;
 export const TEND = TOTAL / FPS;
 export const CUTS = B;
-/** the lightning: a white flash as it strikes */
-export const STRIKE_T = () => T0(3) + 0.45;
-export const whiteAt = (f: number) => { const d = f / FPS - STRIKE_T(); return d >= 0 && d < 0.25 ? 0.55 * (1 - d / 0.25) : d >= 0.35 && d < 0.45 ? 0.25 : 0; };
+/** the crack: on the word */
+export const CRACK_T = () => wt(7, "crack") + 0.02;
+export const whiteAt = (f: number) => { const d = f / FPS - CRACK_T(); return d >= 0 && d < 0.12 ? 0.22 * (1 - d / 0.12) : 0; };
 export const darkAt = (_f: number) => 0;
 export type Layer = { id: number; alpha: number; pane?: "L" | "R" };
 export const layersAt = (f: number): Layer[] => {
   const s = SHOTS.find((x) => f >= x.a && f < x.b) ?? SHOTS[SHOTS.length - 1];
   return [{ id: s.id, alpha: 1 }];
 };
+export const isLab = (id: number) => id === 11 || id === 14 || id === 21 || id === 22;
 
-// ---------------- the oak's state ----------------
-export type OakState = { hollow: boolean; char: boolean; door: boolean; altar: boolean; window: boolean; steps: number; upper: boolean; roof: boolean; today: boolean; sign: boolean; ladder: boolean; inside: boolean };
-const BARE: OakState = { hollow: false, char: false, door: false, altar: false, window: false, steps: 0, upper: false, roof: false, today: false, sign: false, ladder: false, inside: false };
-const CHAPEL1790: OakState = { ...BARE, hollow: true, door: true, altar: true, window: true, steps: STEP_N, upper: true, roof: true };
-const TODAY: OakState = { ...CHAPEL1790, today: true };
-/** the nail goes in (shot 17) */
-export const NAIL_T = () => T0(17) + 0.55;
-export const oakAt = (id: number, t: number): OakState => {
-  if (id === 2 || id === 3) return BARE;
-  if (id === 4) return { ...BARE, hollow: true, char: true };
-  if (id >= 5 && id <= 9) return { ...BARE, hollow: true };
-  if (id === 10) return { ...BARE, hollow: true, door: t - T0(10) > 0.55 };
-  if (id === 11 || id === 21) return { ...(id === 11 ? { ...BARE, hollow: true, door: true, altar: t - T0(11) > 0.35 } : TODAY), inside: true };
-  if (id === 12) { const u = t - T0(12); return { ...BARE, hollow: true, door: true, window: u > 0.3, upper: u > 0.75 }; }
-  if (id === 13) { const u = clamp01((t - T0(13) - 0.1) / (T1(13) - T0(13) - 0.7)); return { ...BARE, hollow: true, door: true, window: true, upper: true, steps: Math.floor(u * STEP_N + 0.001), roof: t > T1(13) - 0.5 }; }
-  if (id >= 14 && id <= 18) return { ...CHAPEL1790, sign: id === 18 || (id === 17 && t > NAIL_T()), ladder: id === 17 };
-  return TODAY;
+// ---------------- the sites' state ----------------
+export type SiteState = {
+  /** site A: empty forms on gravel, the pour (fill 0..1), wet, cured */
+  a: "forms" | "pour" | "wet" | "cured"; fill: number; crack: number;
+  /** site B: old panels, or a fresh slab with `grooves` of its joints cut (fractional = the one being cut) */
+  b: "old" | "fresh"; grooves: number;
+  /** strain arrows on slab A: -1 pulling in .. +1 pushing out, and their size */
+  strain: number;
+};
+export const B_JOINTS = [B_X0 + 1.5, B_X0 + 3.0, B_X0 + 4.5, B_X0 + 6.0];
+/** Tom cuts the joints of site B in shot 24, one after another: each joint takes a share of the shot, 70 % cutting
+ *  (the groove runs from the grass-strip edge across to the lawn edge), 30 % stepping along to the next joint */
+export const jointCut = (t: number) => {
+  const n = B_JOINTS.length, U = 1.6 + (n - 1.6) * clamp01((t - T0(24) - 0.1) / (T1(24) - T0(24) - 0.3)), i = Math.min(n - 1, Math.floor(U)), s = U - i;
+  const k = clamp01(s / 0.7), walk = smooth(clamp01((s - 0.72) / 0.28));
+  return { i, k: U >= n ? 1 : k, done: U >= n ? n : i + k, x: B_JOINTS[i] + 0.42 + (i < n - 1 ? 1.5 * walk : 0), walking: s > 0.72 && i < n - 1 };
+};
+export const grooveAt = (t: number) => jointCut(t).done;
+export const siteAt = (id: number, t: number): SiteState => {
+  const S: SiteState = { a: "forms", fill: 0, crack: 0, b: "old", grooves: 0, strain: 0 };
+  if (id === 3) return { ...S, a: "pour", fill: 0.18 + 0.7 * clamp01((t - T0(3)) / (T1(3) - T0(3))) };
+  if (id >= 4 && id <= 10) return { ...S, a: "wet" };
+  if (id === 12) return { ...S, a: "cured", strain: 1 };
+  if (id === 13) return { ...S, a: "cured", strain: -1 };
+  if (id >= 15 && id <= 17) return { ...S, a: "cured", strain: -1 };
+  if (id === 18) return { ...S, a: "cured", crack: clamp01((t - CRACK_T()) / 0.22), strain: t < CRACK_T() ? -1 : 0 };
+  if (id >= 19 && id <= 23) return { ...S, a: "cured", crack: 1 };
+  if (id === 24) return { ...S, b: "fresh", grooves: grooveAt(t) };
+  if (id >= 25) return { ...S, b: "fresh", grooves: B_JOINTS.length };
+  return S;
+};
+/** the cutaway block: grooved or plain, length scale, heat tint (-1 cold blue .. 1 hot orange), wet sheen, crack 0..1 */
+export type LabState = { groove: boolean; sx: number; heat: number; wet: number; crack: number; base: boolean };
+export const labAt = (id: number, t: number): LabState => {
+  if (id === 11) { const u = clamp01((t - T0(11) - 0.15) / (T1(11) - T0(11) - 0.3)); return { groove: false, sx: 1 - 0.07 * smooth(u), heat: 0, wet: 1 - u, crack: 0, base: false }; }
+  if (id === 14) { const ph = Math.sin(((t - T0(14)) / 0.9) * Math.PI * 2); return { groove: false, sx: 1 + 0.045 * ph, heat: ph, wet: 0, crack: 0, base: false }; }
+  if (id === 21) return { groove: true, sx: 1, heat: 0, wet: 0, crack: 0, base: true };
+  if (id === 22) return { groove: true, sx: 1, heat: 0, wet: 0, crack: clamp01((t - T0(22) - 0.3) / 1.0), base: true };
+  return { groove: false, sx: 1, heat: 0, wet: 0, crack: 0, base: false };
 };
 
 // ---------------- walkers ----------------
@@ -150,11 +153,14 @@ export const along = (path: Path, t: number) => {
   const e = path[path.length - 1];
   return { x: e[1], z: e[2], dx: 0, dz: 0, dist, moving: false };
 };
-/** the tourist (shots 1, 22, 23), out on the square looking up at the tree */
-export const TOURIST: V3 = [2.6, 0, 6.4];
-/** the mob's march (shot 14): from the lane to the east toward the tree */
-export const MOB0: V3 = [9.0, 0, 7.5], MOB1: V3 = [3.4, 0, 5.4];
-export const mobAt = (k: number, u: number): V3 => { const row = Math.floor(k / 3), col = k % 3; return add(mix3(MOB0, MOB1, u), [row * 0.9 + col * 0.25, 0, (col - 1) * 0.75 + row * 0.3]); };
+/** where people stand */
+export const BOSS_SPOT: V3 = [A_X0 + 6.5, 0, 1.95], TOM_SPOT: V3 = [A_X0 + 8.1, 0, 2.0], TOM_B: V3 = [B_X0 + 6.5, 0, 1.95];
+/** the boss's pickup, parked at the kerb past site A */
+export const TRUCK: V3 = [14.5, 0, 3.6];
+/** Tom's walk in shot 2: along the old sidewalk */
+export const walkPath = (): Path => [[T0(2) - 0.6, -27.2, 0.72], [T1(2) + 0.4, -22.6, 0.72]];
+/** the pour front and the wheelbarrow (shot 3): the barrow stands on the gravel ahead of the front, facing -x */
+export const pourFront = (u: number) => A_X0 + A_L * u;
 
 // ---------------- camera ----------------
 export type Cam = { pos: V3; look: V3; fov: number; roll: number };
@@ -167,39 +173,49 @@ const push = (id: number, f: number, p0: V3, p1: V3, l0: V3, l1: V3, fov = 40, r
   const u = glide(st(id, f) / sd(id)) * 0.85 + 0.15 * clamp01(st(id, f) / sd(id));
   return { pos: mix3(p0, p1, u), look: mix3(l0, l1, u), fov, roll };
 };
-/** the opening frame: low by the tourist, on the foot of the stair; shot 1 tilts up to the roof */
-export const OPEN_P: V3 = [4.4, 1.45, 10.2], OPEN_L: V3 = [1.3, 1.2, 1.6];
+const shake = (f: number, t0: number, amp: number, dur = 0.35): V3 => { const d = f / FPS - t0; if (d < 0 || d > dur) return [0, 0, 0]; const k = amp * (1 - d / dur); return [k * Math.sin(d * 71), k * Math.sin(d * 53 + 1), k * Math.sin(d * 61 + 2)]; };
+/** the opening frame: low over the old sidewalk past site B, looking down the street (+x) */
+export const OPEN_P: V3 = [-31.7, 1.0, 1.25], OPEN_L: V3 = [-29.9, 0.0, 0.62];
+const L0 = LAB;
 const CAMS: Record<number, (f: number) => Shot> = {
-  1: (f) => { const u = glide(clamp01(st(1, f) / (sd(1) - 0.2))); return { pos: mix3(OPEN_P, [4.0, 2.4, 10.6], u), look: mix3(OPEN_L, [0.2, 6.6, 0.2], u), fov: 46 }; },
-  2: (f) => push(2, f, [8.5, 2.2, 15.5], [7.6, 2.4, 14.2], [0, 4.8, 0], [0, 5.0, 0], 50),
-  3: (f) => push(3, f, [5.0, 1.2, 14.0], [4.6, 1.2, 13.2], [0, 6.5, 0], [0, 6.0, 0], 54),
-  4: (f) => push(4, f, [1.6, 1.4, 7.2], [1.3, 1.35, 6.6], [0, 1.3, 1.8], [0, 1.3, 1.9], 44),
-  5: (f) => push(5, f, [3.0, 1.9, 10.0], [1.8, 1.6, 7.6], [0, 2.2, 0], [0, 1.3, 1.8], 46),
-  6: (f) => push(6, f, [-1.4, 1.65, 9.6], [-1.2, 1.6, 9.0], [-0.5, 2.0, 0], [-0.5, 2.1, 0], 46),
-  7: (f) => push(7, f, [1.9, 1.5, 6.0], [1.7, 1.45, 5.6], [0.2, 1.25, 2.2], [0.15, 1.25, 2.2], 42),
-  8: (f) => push(8, f, [2.9, 1.6, 7.6], [2.7, 1.55, 7.2], [0.5, 1.15, 2.4], [0.4, 1.15, 2.4], 46),
-  9: (f) => push(9, f, [0.4, 1.35, 5.7], [0.35, 1.3, 5.25], [0, 1.15, 2.3], [0, 1.15, 2.3], 40),
-  10: (f) => push(10, f, [1.9, 1.5, 6.4], [1.7, 1.45, 6.0], [0, 1.25, 2.3], [0, 1.25, 2.3], 44),
-  11: (f) => push(11, f, [CHAPEL[0], 1.45, CHAPEL[2] + 1.25], [CHAPEL[0], 1.42, CHAPEL[2] + 1.15], [CHAPEL[0], 1.0, CHAPEL[2] - 1.1], [CHAPEL[0], 1.05, CHAPEL[2] - 1.1], 66),
-  12: (f) => { const th = UPPER_TH + 0.35; return push(12, f, [Math.cos(th) * 7.5, 3.4, Math.sin(th) * 7.5], [Math.cos(th) * 7.0, 3.6, Math.sin(th) * 7.0], [0, 3.6, 0], [0, 3.9, 0], 46); },
-  13: (f) => { const u = clamp01(st(13, f) / sd(13)), th = Math.PI / 2 - 0.2 - 1.3 * u, r = 10.5; return { pos: [Math.cos(th) * r, 2.6 + 1.6 * u, Math.sin(th) * r], look: [0, 2.6 + 1.8 * u, 0], fov: 50 }; },
-  14: (f) => push(14, f, [-2.2, 1.6, 3.6], [-2.0, 1.6, 3.7], [5.0, 1.4, 6.6], [4.4, 1.4, 6.2], 50),
-  15: (f) => push(15, f, [1.2, 1.55, 9.2], [1.4, 1.55, 8.8], [4.4, 1.6, 5.6], [4.3, 1.65, 5.6], 44),
-  16: (f) => push(16, f, [6.6, 1.6, 9.8], [6.4, 1.6, 9.4], [0.8, 1.5, 2.8], [0.8, 1.5, 2.8], 48),
-  17: (f) => push(17, f, [1.7, 2.1, 7.0], [1.55, 2.1, 6.7], [0.5, 2.2, 2.2], [0.5, 2.25, 2.2], 48),
-  18: (f) => push(18, f, [1.0, 1.6, 8.4], [1.2, 1.6, 8.0], [4.2, 1.4, 5.4], [4.1, 1.35, 5.4], 46),
-  19: (f) => push(19, f, [9.5, 2.8, 15.0], [8.6, 2.6, 13.6], [0, 3.8, 0], [0, 3.6, 0], 50),
-  20: (f) => push(20, f, [5.6, 2.4, 6.8], [5.2, 2.6, 6.4], [1.6, 2.3, -0.6], [1.4, 2.8, -0.8], 50),
-  21: (f) => push(21, f, [CHAPEL[0], 1.5, CHAPEL[2] + 1.25], [CHAPEL[0], 1.48, CHAPEL[2] + 1.15], [CHAPEL[0], 1.05, CHAPEL[2] - 1.1], [CHAPEL[0], 1.05, CHAPEL[2] - 1.1], 70),
-  22: (f) => push(22, f, [TOURIST[0] + 1.3, 1.35, TOURIST[2] + 2.6], [TOURIST[0] + 1.1, 1.3, TOURIST[2] + 2.2], [TOURIST[0] - 0.5, 1.6, TOURIST[2] - 1.0], [TOURIST[0] - 0.6, 1.75, TOURIST[2] - 1.0], 42),
-  // 23: pushing in from a little further back onto the exact opening frame (its last frame is shot 1's first)
-  23: (f) => { const u = clamp01(st(23, f) / sd(23)), g = 1 - (1 - u) ** 2; return { pos: mix3([5.4, 1.6, 12.4], OPEN_P, g), look: mix3([1.6, 1.5, 1.8], OPEN_L, g), fov: 46 }; },
+  1: (f) => push(1, f, OPEN_P, add(OPEN_P, [1.6, 0.03, 0]), OPEN_L, add(OPEN_L, [1.6, 0, 0]), 44),
+  2: (f) => { const x = along(walkPath(), T(f)).x; return { pos: [x + 0.6, 1.25, 5.9], look: [x + 0.2, 0.7, 0.72], fov: 42 }; },
+  3: (f) => { const ax = pourFront(siteAt(3, T(f)).fill) + 0.42; return { pos: [ax + 1.6, 2.6, 6.4], look: [ax + 0.5, 0.45, 0.75], fov: 50 }; },
+  4: (f) => push(4, f, [8.6, 2.0, 6.7], [8.8, 1.9, 6.3], [8.45, 0.55, 0.75], [8.55, 0.55, 0.75], 50),
+  5: (f) => push(5, f, [13.9, 3.3, 3.5], [13.5, 3.0, 3.2], [3.4, 0.0, 0.6], [3.8, 0.1, 0.6], 46),
+  6: (f) => push(6, f, [4.2, 1.7, 7.0], [4.5, 1.65, 6.6], [8.6, 0.85, 1.6], [7.8, 0.8, 1.6], 46),
+  7: (f) => push(7, f, [BOSS_SPOT[0] - 0.25, 1.4, -1.2], [BOSS_SPOT[0] - 0.2, 1.42, -0.85], [BOSS_SPOT[0], 1.5, 1.95], [BOSS_SPOT[0], 1.52, 1.95], 36),
+  8: (f) => push(8, f, [TOM_SPOT[0] - 0.4, 1.4, -1.0], [TOM_SPOT[0] - 0.35, 1.42, -0.7], [TOM_SPOT[0] - 0.12, 1.45, 2.0], [TOM_SPOT[0] - 0.12, 1.48, 2.0], 38),
+  9: (f) => push(9, f, [TOM_SPOT[0] + 0.5, 1.3, -1.7], [TOM_SPOT[0] + 0.4, 1.3, -1.45], [TOM_SPOT[0], 1.05, 2.0], [TOM_SPOT[0], 1.08, 2.0], 40),
+  10: (f) => push(10, f, [9.8, 0.52, 0.95], [8.6, 0.4, 0.88], [4.0, 0.06, 0.7], [3.6, 0.04, 0.7], 42),
+  11: (f) => push(11, f, [L0[0] + 0.12, 1.5, 4.1], [L0[0] + 0.08, 1.45, 3.8], [L0[0], 1.25, 0], [L0[0], 1.25, 0], 48),
+  12: (f) => push(12, f, [4.3, 3.0, 7.4], [4.5, 2.9, 7.1], [4.5, 0.95, -4], [4.5, 0.9, -4], 52),
+  13: (f) => push(13, f, [4.5, 2.9, 7.1], [4.7, 2.85, 6.9], [4.5, 0.9, -4], [4.5, 0.85, -4], 52),
+  14: (f) => push(14, f, [L0[0] - 0.12, 1.5, 4.1], [L0[0] - 0.08, 1.45, 3.8], [L0[0], 1.3, 0], [L0[0], 1.3, 0], 48),
+  15: (f) => push(15, f, [12.8, 3.6, 2.6], [12.2, 3.3, 2.4], [3.4, 0.0, 0.75], [3.8, 0.0, 0.75], 44),
+  16: (f) => push(16, f, [TOM_SPOT[0] - 0.4, 1.35, -1.3], [TOM_SPOT[0] - 0.3, 1.4, -0.95], [TOM_SPOT[0], 1.4, 2.0], [TOM_SPOT[0], 1.45, 2.0], 38),
+  17: (f) => { const s = push(17, f, [11.4, 0.5, 0.95], [9.6, 0.42, 0.9], [4.5, 0.06, 0.75], [4.5, 0.05, 0.75], 44), k = shake(f, T0(17) + 0.2, 0.006, 9); return { ...s, pos: add(s.pos, k) }; },
+  18: (f) => { const s = push(18, f, [5.4, 3.1, 4.6], [5.3, 3.0, 4.4], [4.85, 0.2, 0.95], [4.85, 0.25, 0.95], 50), k = shake(f, CRACK_T(), 0.08, 0.45); return { ...s, pos: add(s.pos, k) }; },
+  19: (f) => push(19, f, [4.6, 2.2, 7.6], [4.55, 2.1, 7.2], [4.55, 0.7, 1.2], [4.55, 0.75, 1.2], 50),
+  20: (f) => push(20, f, [-1.45, 1.6, 6.0], [-1.5, 1.55, 5.6], [-1.5, 0.7, 1.0], [-1.5, 0.7, 1.0], 48),
+  21: (f) => push(21, f, [L0[0] + 0.1, 1.3, 3.6], [L0[0] + 0.05, 1.25, 3.2], [L0[0], 1.05, 0], [L0[0], 1.05, 0], 44),
+  22: (f) => push(22, f, [L0[0] + 0.05, 1.3, 4.4], [L0[0], 1.25, 4.1], [L0[0], 1.02, 0], [L0[0], 1.0, 0], 46),
+  23: (f) => push(23, f, [-1.4, 1.7, 4.6], [-1.45, 1.55, 4.2], [-1.5, 0.45, 0.2], [-1.5, 0.4, 0.2], 48),
+  24: (f) => { const x = jointCut(T(f)).x; return { pos: [x - 0.6, 2.5, 6.8], look: [x - 0.9, 0.5, 0.6], fov: 52 }; },
+  25: (f) => push(25, f, [-38.1, 1.05, 3.8], [-38.2, 1.0, 3.5], [-38.6, 0.85, -0.7], [-38.6, 0.85, -0.7], 40),
+  26: (f) => push(26, f, [TOM_B[0] - 0.25, 1.4, -1.2], [TOM_B[0] - 0.2, 1.42, -0.85], [TOM_B[0], 1.5, 1.95], [TOM_B[0], 1.52, 1.95], 36),
+  // 27: hold on Tom's smile, then swing down onto the old sidewalk: its last frame is shot 1's first
+  27: (f) => {
+    const u = clamp01(st(27, f) / sd(27)), g = glide(clamp01((u - 0.3) / 0.7));
+    const p0: V3 = [TOM_B[0] - 0.2, 1.42, -0.85], l0: V3 = [TOM_B[0], 1.52, 1.95];
+    return { pos: mix3(p0, OPEN_P, g), look: mix3(l0, OPEN_L, g), fov: 36 + 8 * g };
+  },
 };
 export const camAt = (id0: number, f0: number): Cam => full(CAMS[id0](f0));
 export const segAt = (id: number, f: number): [number, number] => { const s = SHOTS[id - 1]; void f; return [s.a, s.b]; };
 
 // ---------------- lens ----------------
-const DOF_SHOT: Record<number, number> = { 1: 3, 23: 3, 4: 4, 7: 5, 8: 4, 9: 5, 10: 4, 11: 4, 15: 4, 17: 5, 20: 3, 21: 4, 22: 6 };
+const DOF_SHOT: Record<number, number> = { 1: 3, 27: 3, 7: 5, 8: 5, 9: 4, 10: 3, 16: 5, 17: 3, 23: 4, 25: 4, 26: 5 };
 export type Dof = { f: number; dur?: number; cInf: number; focus?: (f: number) => V3 };
 export const dofAt = (f: number) => {
   const s = SHOTS.find((x) => f >= x.a && f < x.b) ?? SHOTS[SHOTS.length - 1];

@@ -24,11 +24,12 @@ const CHUNKS: Chunk[] = (() => {
 })();
 // the script's punctuation: line ends get a full stop (the last line trails off), plus the commas and the colon
 const MARK: Record<number, Record<string, string>> = {
-  1: { "it#0": ",", "it#1": "," }, 2: { France: ",", old: ".", Then: ",", ago: ",", "it#0": "." },
-  3: { down: ".", idea: ".", "inside#1": "." }, 4: { "1600s": ",", chapel: ".", Then: ",", second: ",", it: ",", Room: "," },
-  5: { Revolution: ",", down: ".", rulers: ".", Reason: "." }, 6: { Today: ",", standing: ",", supports: ".", stairs: "," },
-  7: { lightning: ",", mob: ",", alive: "." },
+  1: { it: "." }, 2: { job: ":", sidewalk: ".", perfect: ".", slab: "," }, 3: { thing: ":" }, 4: { laughed: "." },
+  5: { secret: ".", dries: ",", "shrinks#0": ".", night: "," }, 6: { itself: ".", "builds#0": "…" },
+  8: { what: ".", trap: ".", spot: ",", "cracks#0": ",", groove: "," }, 9: { week: ",", slab: "." }, 10: { smiles: "." },
 };
+/** how each line ends */
+const END: Record<number, string> = { 4: "?", 6: "…", 7: "!", 9: "?" };
 const PUNCT: Record<string, string> = {};
 LINES.forEach((L, i) => {
   const count: Record<string, number> = {};
@@ -36,7 +37,7 @@ LINES.forEach((L, i) => {
     const n = count[w] ?? 0; count[w] = n + 1;
     const m = MARK[i + 1]?.[`${w}#${n}`] ?? (n === 0 ? MARK[i + 1]?.[w] : undefined);
     if (m) PUNCT[`${SHOW[w] ?? w}@${a}`] = m;
-    if (j === L.length - 1) PUNCT[`${SHOW[w] ?? w}@${a}`] = i === LINES.length - 1 ? "…" : ".";
+    if (j === L.length - 1) PUNCT[`${SHOW[w] ?? w}@${a}`] = END[i + 1] ?? ".";
   });
 });
 

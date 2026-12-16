@@ -227,6 +227,8 @@ export const blob = (out: Stage, x: number, y: number, z: number, sc = 1, k = 1)
 };
 
 
-export type Stage = { places: Place[]; fx: FxPlace[] };
+/** a long-handled tool drawn in 3D: the bull float or the groover, from the hand (a) to its head on the slab (b) */
+export type ToolPlace = { kind: "float" | "groover"; a: [number, number, number]; b: [number, number, number] };
+export type Stage = { places: Place[]; fx: FxPlace[]; tools?: ToolPlace[] };
 export { hh, q, lidAt, viewOf, light2D, findSun, LEAD, SUN, tmp, fkey };
 export const setLight = (n: LightName) => { LNAME = n; };
