@@ -1,7 +1,7 @@
-"""Original score + synthesized sound effects for "The Chapel Oak" (Allouville-Bellefosse). Writes
+"""Original score + synthesized sound effects for "Why sidewalks have lines cut into them". Writes
 audio/stem_music_raw.wav and audio/stem_sfx_raw.wav (48 kHz stereo, exact video length). All synthesis is our own
-(dsp / instruments / sfx_gen): the series' shuffling work song, an uneasy descent into the shaft, a slow-motion fall into
-a long echoing clang, a comic stab for "HEY!", a bright resolve for the circle, the round cover wobbling and rolling."""
+(dsp / instruments / sfx_gen): the series' shuffling work song for Tom, a sly pizzicato for the secret, cicadas and
+crickets for hot day and cold night, a creaking build of strain, the CRACK, a warm explainer pad, the song again."""
 import os, sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -640,45 +640,55 @@ def sfx():
     s = Track()
     r = R
     S = T.S
-    square = lambda a, b, g=0.15: (s.add(G.bird_chirps(b - a, r, 0.6), a, g * 0.6, 0.3), s.add(G.breeze(b - a, r, 0.5), a, g, -0.2))
-    # 1: the square: birds, a breeze, the tourist's camera click
-    square(0, S[2][0]); s.add(shutter(r), 2.4, 0.3, 0.3)
-    # 2: leaves rustling, a peasant's steps
-    square(S[2][0], S[3][0], 0.12); s.add(rustle(S[3][0] - S[2][0], r), S[2][0], 0.12)
-    # 3: the storm: rain, wind, the lightning crack and the thunder
-    s.add(rain(S[5][0] - S[3][0], r), S[3][0], 0.3); s.add(howl(S[5][0] - S[3][0], r, 0.6), S[3][0], 0.15)
-    s.add(thunder(r, near=True), T.STRIKE_T, 0.6); s.add(shatter(r, 0.6), T.STRIKE_T, 0.25)
-    # 4: the slow fire: a low crackle
-    s.add(fire_bed(S[5][0] - S[4][0], r), S[4][0], 0.3)
-    # 5: dawn: birds, a last drip of smoke
-    square(S[5][0], S[6][0], 0.12)
-    # 6-9: the square again; children's laughter and steps as they squeeze in; a cheer for forty
-    square(S[6][0], S[10][0], 0.12)
-    for k in range(int((S[9][0] - S[8][0]) / 0.22)): s.add(G.stroll_step(r, 0.3) * 0.5, S[8][0] + k * 0.22, 0.18, r.uniform(-0.3, 0.3))
-    s.add(G.babble(S[9][0] - S[8][0], r, 280, 0.8, rate=6) * 0.4, S[8][0], 0.15)
-    s.add(G.hurrah(r, 300, 0.8, kid=True) * 0.6, S[9][0] + 0.1, 0.3)
-    # 10-13: hammering, sawing, the bustle of the build
-    for sh_, rate in [(10, 0.32), (12, 0.4), (13, 0.25)]:
-        a, b = S[sh_]
-        for k in range(int((b - a) / rate)): s.add(G.hammer_hit(r, 0.7), a + 0.1 + k * rate, 0.25, r.uniform(-0.4, 0.4))
-    s.add(scrape(0.8, r), S[13][0] + 0.4, 0.2)
-    # 11: inside: a match struck, the candles
-    s.add(fizz(0.4, r), S[11][0] + 0.35, 0.3)
-    # 14-18: night: the mob's tramping feet and angry murmur, torches crackling; the run; the nail; quiet
-    s.add(fire_bed(S[19][0] - S[14][0], r) * 0.5, S[14][0], 0.15, 0.3)
-    s.add(G.babble(S[16][0] - S[14][0], r, 140, 1.1, rate=5.5) * 0.6, S[14][0], 0.22)
-    for k in range(int((S[16][0] - S[14][0]) / 0.3)): s.add(G.boot(r, 0.6), S[14][0] + k * 0.3, 0.15, r.uniform(-0.4, 0.4))
-    for k in range(4): s.add(G.stroll_step(r, 0.6), S[16][0] + k * 0.2, 0.3, -0.3)
-    s.add(G.whoa(r, 150) * 0.5, S[16][0] + 0.8, 0.3)
-    for k in range(3): s.add(G.hammer_hit(r, 1.0), T.NAIL_T - 0.4 + k * 0.2, 0.35, 0.1)
-    s.add(G.babble(S[19][0] - S[18][0], r, 140, 1.0, rate=3.5) * 0.3, S[18][0], 0.12)
-    # 19-20: today: birds, visitors' steps on the wooden stair
-    square(S[19][0], S[21][0], 0.14)
-    for k in range(int((S[21][0] - S[20][0]) / 0.28)): s.add(knock(r, 0.5), S[20][0] + k * 0.28, 0.18, 0.2)
-    # 21: inside: a hush, a small bell
-    s.add(ding(r, 1568), S[21][0] + 0.3, 0.25); s.add(ding(r, 1568), S[21][0] + 1.0, 0.18)
-    # 22-23: the square
-    square(S[22][0], T.DUR + 1)
+    street = lambda a, b, g=0.13: (s.add(G.bird_chirps(b - a, r, 0.55), a, g * 0.55, 0.3), s.add(G.breeze(b - a, r, 0.45), a, g, -0.2))
+    # 1-10: the street by day: birds and a breeze under it all
+    street(0, S[11][0])
+    # 2: Tom's steps on the old sidewalk, a little hop over every line
+    steps(s, r, S[2][0] - 0.1, S[3][0], 2.4, 0.3, 0.1, stone=True)
+    # 3: the wheelbarrow wheel squeaks; the wet concrete slops out and slides into the forms
+    for k in range(3): s.add(squeak(r, 0.22, 700 + 60 * k, 0.5), S[3][0] + 0.15 + k * 0.55, 0.12, -0.2)
+    s.add(trickle(S[4][0] - S[3][0], r, 1.0), S[3][0], 0.18, 0.1)
+    for k in range(4): s.add(squelch(r, 0.5), S[3][0] + 0.3 + k * 0.55, 0.3, 0.1)
+    # 4: the bull float swishing over the wet slab, one swish per stroke
+    a, b = S[4]
+    for k in range(6):
+        tk = a + 0.05 + k * (np.pi / 4.2)
+        if tk < b: s.add(scrape(0.55, r) * 0.6, tk, 0.22, -0.1)
+    # 5, 10: sparkles on the flawless slab
+    for j in range(4): s.add(shimmer(r, 0.6), S[5][0] + 0.2 + j * 0.3, 0.1, -0.3 + 0.2 * j)
+    for j in range(3): s.add(shimmer(r, 0.5), S[10][0] + 0.3 + j * 0.42, 0.1, 0.2)
+    # 6: the truck door, the boss's steps over the grass strip
+    s.add(thud(r), S[6][0] - 0.05, 0.25, 0.4); s.add(latch(r, 0.6), S[6][0] - 0.02, 0.2, 0.4)
+    steps(s, r, S[6][0], S[6][0] + 1.2, 1.9, 0.2, 0.2)
+    # 11: the cutaway: steam hissing off the drying slab
+    s.add(fizz(S[12][0] - S[11][0], r) * 0.6, S[11][0], 0.16)
+    s.add(room(S[12][0] - S[11][0], r), S[11][0], 0.3)
+    # 12: a hot day: cicadas; 13: a cold night: crickets
+    s.add(cicadas(S[13][0] - S[12][0] + 0.1, r), S[12][0], 0.25)
+    s.add(G.crickets(S[14][0] - S[13][0] + 0.1, r, 3), S[13][0], 0.35)
+    # 14: the cutaway pulsing: a soft whoosh with each swell
+    s.add(room(S[15][0] - S[14][0], r), S[14][0], 0.3)
+    for k in range(3): s.add(G.whoosh(0.6, r, 0.3, 300, 1500), S[14][0] + k * 0.9, 0.2, 0.0)
+    # 15-17: the street again, quieter; the slab creaks and groans as the strain builds, faster and louder
+    street(S[15][0], S[18][0], 0.08)
+    a, b = S[15][0], T.CRACK_T
+    for k in range(6):
+        tk = a + 0.2 + k * (b - a - 0.3) / 6
+        s.add(G.creak(0.5, r, 90 + 25 * k, 150 + 30 * k), tk, 0.15 + 0.05 * k, -0.2 + 0.08 * k)
+    s.add(rumble(b - a, r, 0.8), a, 0.15)
+    # 18: CRACK: a sharp snap, the crunch running across the slab, a thud and a puff of dust
+    s.add(G.wood_crack(r), T.CRACK_T, 0.75, 0.0); s.add(G.bolt_snap(r), T.CRACK_T, 0.45, 0.1)
+    s.add(crunch(r, 1.0, 0.35), T.CRACK_T + 0.04, 0.55, -0.1); s.add(thud(r), T.CRACK_T + 0.02, 0.5)
+    s.add(poof(r), T.CRACK_T + 0.08, 0.25, 0.1)
+    street(S[19][0], S[21][0], 0.11)
+    # 21-22: the cutaway: a soft hum; a thin crack ticking down under the groove
+    s.add(room(S[23][0] - S[21][0], r), S[21][0], 0.3)
+    for k in range(6): s.add(crunch(r, 0.4, 0.08), S[22][0] + 0.3 + k * 0.17, 0.18, 0.0)
+    # 23-27: the street; next week Tom's groover scraping each joint, a couple of steps between
+    street(S[23][0], T.DUR + 1, 0.12)
+    a, b = S[24]
+    for k in range(4): s.add(scrape(0.6, r) * 0.7, a + 0.1 + k * 0.62, 0.2, 0.15)
+    s.add(shimmer(r, 0.6), S[26][0] + 0.25, 0.1, 0.0)
     return s.b
 
 
@@ -749,37 +759,26 @@ def engine(dur, r, g=1.0):
 def music():
     m = Track()
     S = T.S
-    # 1: wonder: a soft pad, a music-box line climbing with the tilt up the tree
-    pad(m, 0.0, S[2][0], ["D3", "A3", "D4", "F#4"], 0.32, 0.45, 1500)
-    arp(m, 0.2, S[2][0], ["D5", "F#5", "A5", "D6", "A5", "F#5"], 0.3, "box", 0.45, 0.32, 0.1)
-    # 2: centuries back: a warm old-world hymn on plucked strings
-    pad(m, S[2][0], S[3][0], ["G2", "D3", "G3", "B3"], 0.35, 0.45, 1200)
-    hymn(m, S[2][0] + 0.1, S[3][0], 0.33, "box")
-    # 3-5: the storm: a low dark drone; a cymbal swell into the strike; a slow burn; a pale dawn chord
-    pad(m, S[3][0], S[5][0], ["D2", "A2", "Eb3"], 0.45, 0.55, 600)
-    m.add(I.cymbal(0.5, R, 2.0, 0.8), T.STRIKE_T - 0.3, 0.3)
-    stab(m, T.STRIKE_T, ["D2", "D3", "A3"], 1.0, 0.5, "stab", 0.9)
-    pad(m, S[5][0], S[6][0], ["F2", "C3", "F3", "A3"], 0.35, 0.45, 1400)
-    # 6-9: the priest's idea: a light, playful pizzicato; a glock tick for every child; a fanfare for forty
-    sneak(m, S[6][0], S[10][0], 0.3, 0.45, 0.8)
-    for k in range(39): m.add(I.glock(m2f(nm(["C6", "D6", "E6", "G6"][k % 4])), 0.35, R, 0.4), S[8][0] + k * (S[9][0] - S[8][0]) / 39, 0.18, 0.2)
-    for k, q in enumerate([["C4", "E4", "G4"], ["C4", "E4", "G4"], ["F4", "A4", "C5"], ["E4", "G4", "C5"]]): stab(m, S[9][0] + 0.05 + [0, 0.15, 0.3, 0.5][k], q, 0.85, 0.15 if k < 3 else 0.5, "horn", 0.6)
-    # 10-13: the build: a bustling waltz, sparkles as the pieces appear, a rising gliss as the roof goes on
-    waltz(m, S[10][0], S[14][0], 0.27, 0.55, True, 0, 1.0, 0.3)
-    gliss(m, S[13][1] - 0.5, ["C5", "E5", "G5", "C6", "E6", "G6"], 0.06, "glock", 0.5, 0.4)
-    # 14-18: the mob: drums and a dark pad; a stab as the man steps in; the nail; the tension lets go
-    pad(m, S[14][0], S[18][0], ["D2", "A2", "D3", "F3"], 0.45, 0.55, 700)
-    drums(m, S[14][0], S[16][0] + 0.3, 0.42, 0.75, 0.45, "D2")
-    stab(m, S[16][0] + 0.75, ["D3", "F3", "Ab3", "D4"], 1.0, 0.35, "stab", 0.8)
-    pad(m, S[18][0], S[19][0], ["F2", "C3", "F3", "A3"], 0.35, 0.45, 1300)
-    for k, q in enumerate(["A4", "G4", "F4", "C4"]): m.add(I.vibes(m2f(nm(q)), 0.5, R, 1.4), S[18][0] + 0.45 + k * 0.18, 0.3)
-    # 19-21: today: the warm theme back, a soft organ-like pad in the chapel
-    pad(m, S[19][0], S[22][0], ["D3", "A3", "D4", "F#4", "A4"], 0.4, 0.5, 1700)
-    arp(m, S[19][0], S[21][0], ["D5", "A5", "F#5", "A5"], 0.25, "glock", 0.38, 0.25, 0.1)
-    hymn(m, S[21][0], S[22][0], 0.3, "box")
-    # 22-23: the tourist: the wonder pad again, on into the loop
-    pad(m, S[22][0], T.DUR, ["D3", "A3", "D4", "F#4"], 0.32, 0.45, 1500)
-    arp(m, S[22][0] + 0.2, T.DUR, ["D5", "F#5", "A5", "D6", "A5", "F#5"], 0.3, "box", 0.45, 0.32, 0.1)
+    # 1-9: Tom's shuffle work song: cheeky and confident; a stab for "Cut the lines.", a laugh of plucks
+    song(m, 0.0, S[7][0], 0.27, 0.6, True, 0)
+    stab(m, S[7][0] + 0.02, ["G2", "D3", "G3"], 0.8, 0.3, "horn", 0.55)
+    song(m, S[8][0], S[10][0], 0.27, 0.55, True, 4)
+    # 10-14: the secret: a sly pizzicato; a heat shimmer chord on the hot day, a cold pad at night
+    sneak(m, S[10][0], S[15][0], 0.3, 0.45, 0.8)
+    pad(m, S[12][0], S[13][0], ["D3", "A3", "D4", "F#4"], 0.4, 0.4, 2600)
+    pad(m, S[13][0], S[14][0], ["D2", "A2", "C3", "E3"], 0.4, 0.45, 800)
+    # 15-17: the strain builds: a low dark pad, drums getting faster, a rising tremolo; it stops dead before the CRACK
+    pad(m, S[15][0], T.CRACK_T, ["D2", "A2", "D3", "Eb3"], 0.5, 0.6, 700)
+    drums(m, S[15][0], S[16][0], 0.42, 0.7, 0.4, "D2"); drums(m, S[16][0], T.CRACK_T - 0.05, 0.26, 0.8, 0.45, "D2")
+    tremolo(m, S[17][0], T.CRACK_T - 0.05, [("D4", 0.3), ("Eb4", 0.3), ("E4", 0.3), ("F4", 0.4)], 0.055, 0.4)
+    m.add(I.cymbal(0.5, R, 1.6, 0.8), T.CRACK_T - 0.5, 0.25)
+    stab(m, T.CRACK_T, ["D2", "D3", "Ab3", "D4"], 1.0, 0.5, "stab", 0.85)
+    # 19-23: the explanation: a warm, bright pad and a patient glock arpeggio; a little "aha" sparkle for the trap
+    pad(m, S[19][0] + 0.2, S[24][0], ["G2", "D3", "G3", "B3", "D4"], 0.38, 0.45, 1600)
+    arp(m, S[19][0] + 0.3, S[24][0], ["G4", "B4", "D5", "B4"], 0.27, "glock", 0.38, 0.25, 0.1)
+    gliss(m, S[20][0] + 0.1, ["G5", "B5", "D6", "G6"], 0.06, "glock", 0.45, 0.35)
+    # 24-27: next week: the work song again, on into the loop
+    song(m, S[24][0], T.DUR, 0.27, 0.6, True, 0)
     return m.b
 
 

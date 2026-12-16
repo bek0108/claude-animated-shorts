@@ -37,15 +37,14 @@ def hh(i, s=0):
     return v - math.floor(v)
 
 
-# cut times (seconds) mirroring story.ts CUT_T; S[k] = the span of picture shot k (1..23)
-CUT_T = [0, La(2), wt(2, "then"), wt(2, "a", 0), wt(2, "and", 0), La(3), wt(3, "but"), wt(3, "legend"), wt(3, "forty"), La(4), wt(4, "turned"),
-         wt(4, "then"), wt(4, "and", 0), La(5), wt(5, "it", 1), wt(5, "then"), wt(5, "renamed"), wt(5, "the", 4), La(6), wt(6, "people"),
-         wt(6, "and", 0), La(7), wt(7, "because")]
+# cut times (seconds) mirroring story.ts CUT_T; S[k] = the span of picture shot k (1..27)
+CUT_T = [0, wt(1, "tom"), La(2), wt(2, "tom"), wt(2, "one"), La(3), wt(3, "cut"), La(4), wt(4, "why"), La(5), wt(5, "as"),
+         wt(5, "and", 0), wt(5, "cold"), wt(5, "grows"), La(6), wt(6, "the", 0), wt(6, "and", 0), La(7), La(8), wt(8, "the", 0),
+         wt(8, "they"), wt(8, "so"), wt(8, "where"), La(9), wt(9, "why"), La(10), wt(10, "cut")]
 _B = [0] + [max(0, F(t, 3)) / FPS for t in CUT_T[1:]] + [DUR]
 S = {i + 1: (_B[i], _B[i + 1]) for i in range(len(CUT_T))}
 T0 = {k: v[0] for k, v in S.items()}
-STRIKE_T = T0[3] + 0.45
-NAIL_T = T0[17] + 0.55
+CRACK_T = wt(7, "crack") + 0.02
 
 
 def speech_spans(merge=0.3):
