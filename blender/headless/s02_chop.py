@@ -34,6 +34,8 @@ from kit import bm_box, mat_flat, mesh_obj
 from mathutils import Euler, Quaternion, Vector
 from stickman import Stickman
 
+
+
 BLOCK = FM.BLOCK
 TOP = 0.53                     # chopping block top height
 
@@ -76,14 +78,36 @@ def hand_hold(R, side, target):
     return target
 
 
-def axe_pose(axe, grip, d, fwd):
-    """Place the axe: grip point (hand), handle direction d (bottom -> head), blade toward fwd."""
+SWING_N = Vector((1, 0, 0))     # swing-plane normal (Lloyd faces the camera, -Y)
+GRIP = 0.07                     # right hand, from the knob
+GRIP_L = 0.26                   # left hand, from the knob
+HEAD_AT = 0.76                  # axe head centre along the handle
+
+
+def blade_dir(d):
+    """Leading edge of the blade: perpendicular to the handle, in the swing plane."""
+    return SWING_N.cross(d).normalized()
+
+
+def axe_set(axe, loc, d):
     d = d.normalized()
-    axe.location = grip - d * 0.07
-    bl = fwd - d * fwd.dot(d)
-    if bl.length < 1e-4:
-        bl = Vector((0, -1, 0))
-    axe.rotation_quaternion = kit.look_quat(bl.normalized(), up=d)
+    axe.location = loc
+    axe.rotation_quaternion = kit.look_quat(blade_dir(d), up=d)
+
+
+def axe_pose(axe, grip, d, fwd=None):
+    """Place the axe: right-hand grip point, handle direction d (knob -> head)."""
+    d = d.normalized()
+    axe_set(axe, grip - d * GRIP, d)
+
+
+# the axe stuck in the block: edge 4 cm into the top where Mike's neck was
+STUCK_D = Vector((0.04, -0.55, -0.83)).normalized()
+_EDGE = Vector((BLOCK.x + 0.01, BLOCK.y - 0.03, TOP - 0.04))
+_HEAD_C = _EDGE - blade_dir(STUCK_D) * 0.10
+STUCK_LOC = _HEAD_C - STUCK_D * HEAD_AT
+GRIP_IMPACT = STUCK_LOC + STUCK_D * GRIP
+CONTACT = Vector((_EDGE.x, _EDGE.y, TOP))
 
 
 def lloyd_idle(t):
@@ -105,11 +129,11 @@ def build_A(samples=48):
     common.finish()
     cam, focus = common.camera(fstop=2.0, lens=35)
 
-    start = Vector((2.55, 0.55, 0))
-    stop = Vector((1.5, 1.2, 0))
+    start = Vector((2.25, 3.2, 0))
+    stop = Vector((1.55, 2.4, 0))
     wdir = (stop - start).normalized()
     wlen = (stop - start).length
-    clara_pos = Vector((2.15, 3.05, 0))
+    clara_pos = Vector((2.4, 3.75, 0))
     for f in range(1, A_FRAMES + 1):
         sc.frame_set(f)
         t = (f - 1) / 30.0
@@ -172,9 +196,9 @@ def build_A(samples=48):
         _hens(hens, t, f)
         common.spin_windmill(f)
         # ---- camera: follows Lloyd's walk with a slow push
-        mid = ((w['pos'] + MIKE_A) / 2).lerp(clara_pos, 0.2)
-        tgt = Vector((mid.x, mid.y - 0.3, 0.55))
-        kit.aim_camera(cam, tgt, common.push_dist(f, 5.4, 5.15, 4.45, A_FRAMES, tau=14), 25.0, 6.0 - 6.0 * e)
+        mid = ((start.lerp(stop, u) + MIKE_A) / 2).lerp(clara_pos, 0.2)
+        tgt = Vector((mid.x + 0.0025 * f, mid.y - 0.55, 0.45))
+        kit.aim_camera(cam, tgt, common.push_dist(f, 5.5, 5.2, 4.7, A_FRAMES, tau=14), 25.0, 6.0 - 7.0 * u)
         focus.location = Vector((w['pos'].x, w['pos'].y, 1.6)).lerp(Vector((MIKE_A.x, MIKE_A.y, 0.6)),
                                                                      MO.ramp(f, 62, 80))
         common.key_cam(cam, focus, f)
@@ -207,6 +231,10 @@ def block_rig(samples, with_headless=False):
     mike2 = Chicken(MIKE, 'BIRD_Mike') if with_headless else None
     hens = [Chicken(HEN_A), Chicken(HEN_B)]
     axe = FM.axe(M, lloyd.coll, 'lloyd_axe')
+    # foreground depth: a pail and a feed sack, soft in the lower third
+    SET = bpy.data.collections['SET']
+    FM.pail(M, SET, BLOCK + Vector((-0.55, -1.3, 0)))
+    FM.feed_sack(M, SET, BLOCK + Vector((0.62, -1.15, 0)), 0.5)
     return sc, M, L, lloyd, mike, mike2, hens, axe
 
 
@@ -228,7 +256,7 @@ def lloyd_at_block(lloyd, t, raise_, hold, brows, extra=None):
 def raised_grip(R0, raise_):
     """Right hand from hanging at the side to high over the right shoulder."""
     low = R0['shoulder_R'] - R0['u'] * 0.55 - R0['s'] * 0.08 + R0['f'] * 0.05
-    high = R0['shoulder_R'] + R0['u'] * 0.42 - R0['s'] * 0.10 - R0['f'] * 0.08
+    high = R0['shoulder_R'] + R0['u'] * 0.36 - R0['s'] * 0.20 - R0['f'] * 0.04
     mid = R0['shoulder_R'] - R0['s'] * 0.30 + R0['f'] * 0.15
     if raise_ < 0.5:
         return low.lerp(mid, MO.smooth(raise_ * 2))
@@ -237,7 +265,7 @@ def raised_grip(R0, raise_):
 
 def axe_dir_raised(R0, raise_):
     down = -R0['u'] * 1.0 + R0['f'] * 0.12
-    up = R0['u'] * 0.55 - R0['f'] * 0.85 - R0['s'] * 0.1
+    up = R0['u'] * 0.8 - R0['f'] * 0.3 - R0['s'] * 0.55
     return down.lerp(up, MO.smooth(raise_)).normalized()
 
 
@@ -309,7 +337,7 @@ def chip_lib(M, coll, n, seed):
 
 def build_C(samples=48):
     sc, M, L, lloyd, mike, mike2, hens, axe = block_rig(samples, with_headless=True)
-    feathers = feather_lib(M, lloyd.coll, 34, 11)
+    feathers = feather_lib(M, lloyd.coll, 44, 11)
     chips = chip_lib(M, lloyd.coll, 22, 12)
     common.finish()
     cam, focus = common.camera(fstop=2.2, lens=35)
@@ -321,9 +349,9 @@ def build_C(samples=48):
         sp = rng.uniform(0.6, 2.2)
         fdat.append((Vector((math.cos(a) * sp, math.sin(a) * sp * 0.8, rng.uniform(0.8, 2.6))),
                      Vector((rng.uniform(-9, 9), rng.uniform(-9, 9), rng.uniform(-6, 6))),
-                     rng.uniform(0.18, 0.32), rng.uniform(0.25, 0.45), origin + Vector((rng.uniform(-0.08, 0.08),
-                                                                                         rng.uniform(-0.08, 0.08),
-                                                                                         rng.uniform(-0.1, 0.1)))))
+                     rng.uniform(0.18, 0.32), rng.uniform(0.25, 0.45), origin + Vector((rng.uniform(-0.12, 0.12),
+                                                                                         rng.uniform(-0.12, 0.12),
+                                                                                         rng.uniform(-0.14, 0.1)))))
     cdat = []
     for ob in chips:
         a = rng.uniform(0, math.tau)
@@ -338,46 +366,62 @@ def build_C(samples=48):
         sc.frame_set(f)
         t = (f - 1) / 30.0
         u = (f - 1) / (C_FRAMES - 1)
-        # ---------------- axe: hold high (1-9), swing (10-IMPACT), stuck in the block after
+        # ---------------- the strike in five phases
+        #   wind-up 1-9 (creep higher, left hand joins the handle), blow 9-IMPACT,
+        #   hold IMPACT..IMPACT+1 (hands still on the handle), rebound (lets go, jumps back), settle
+        HOLD_END = IMPACT + 2
         swing = MO.smooth(MO.ramp(f, 9, IMPACT)) ** 1.6
-        raise_ = 1.0 - swing
-        after = f >= IMPACT
-        recoil = MO.ramp(f, IMPACT + 1, IMPACT + 12)
+        creep = 0.06 * MO.smooth(MO.ramp(f, 1, 9))
+        after = f >= HOLD_END
+        recoil = MO.ramp(f, HOLD_END, HOLD_END + 10)
         brows = {'tilts': {'L': -20 + 46 * recoil, 'R': -16 + 46 * recoil}, 'raise': 0.07 * recoil}
         extra = None
         if after:
             back = MO.smooth(recoil)
             extra = {'pos': (LLOYD_B.x + 0.05 * back, LLOYD_B.y + 0.28 * back), 'lean': -10 * back,
                      'head': (35 * MO.ramp(f, IMPACT + 14, IMPACT + 30), -18 + 12 * back, 0),
-                     'feet': {'L': LLOYD_B + Vector((0.17, 0.02 + 0.3 * MO.ramp(f, IMPACT + 2, IMPACT + 9), 0)),
-                              'R': LLOYD_B + Vector((-0.17, 0.08 + 0.3 * MO.ramp(f, IMPACT + 5, IMPACT + 12), 0))}}
-        P, R0 = lloyd_at_block(lloyd, t, raise_ if not after else 0.0, 1.0, brows, extra)
+                     'feet': {'L': LLOYD_B + Vector((0.17, 0.02 + 0.3 * MO.ramp(f, HOLD_END, HOLD_END + 7), 0)),
+                              'R': LLOYD_B + Vector((-0.17, 0.08 + 0.3 * MO.ramp(f, HOLD_END + 3, HOLD_END + 10), 0))}}
+        elif f >= 9:
+            extra = {'lean': 8 + 10 * swing, 'head': (4, -26 - 10 * swing, 0)}
+        P, R0 = lloyd_at_block(lloyd, t, 1.0 - swing if not after else 0.0, 1.0, brows, extra)
         if not after:
-            grip = raised_grip(R0, raise_) if f < 9 else raised_grip(R0, 1.0).lerp(
-                BLOCK + Vector((0.05, 0.25, TOP + 0.6)), swing)
-            hand_L = Vector((MIKE_B.x, MIKE_B.y, TOP + 0.55)) + Vector((0.02, 0.1, 0.12))
+            # handle: raised (with a slow creep) -> stuck pose
+            d_up = axe_dir_raised(R0, 1.0)
+            g_up = raised_grip(R0, 1.0) + R0['u'] * creep
+            if f >= IMPACT:
+                d, grip = STUCK_D, GRIP_IMPACT
+            else:
+                d = d_up.lerp(STUCK_D, swing).normalized()
+                # arc: the hands travel forward over the top, not straight through the hat
+                grip = g_up.lerp(GRIP_IMPACT, swing) + R0['f'] * 0.18 * math.sin(math.pi * swing)
+            loc = grip - d * GRIP
+            hold_mike = 1 - MO.smooth(MO.ramp(f, 2, 8))
+            on_mike = Vector((MIKE_B.x, MIKE_B.y, TOP + 0.55)) + Vector((0.02, 0.1, 0.12))
+            hand_L = on_mike.lerp(loc + d * GRIP_L, 1 - hold_mike)
             P['hands'] = {'L': hand_L, 'R': grip}
             P['elbow_pole'] = {'L': R0['s'] * 0.8 - R0['u'] * 0.4, 'R': -R0['s'] * 1.0 - R0['f'] * 0.3}
-            R = lloyd.pose(P)
-            d = axe_dir_raised(R, 1.0).lerp((R['f'] * 0.9 - R['u'] * 0.45), swing).normalized()
-            axe_pose(axe, R['hand_R'], d, -R['u'] if swing > 0.5 else -R['f'])
+            lloyd.pose(P)
+            if f >= IMPACT:
+                axe_set(axe, STUCK_LOC, STUCK_D)
+            else:
+                axe_set(axe, loc, d)
         else:
-            # both hands fly up in shock, then settle at chest height
+            # rebound: both hands fly up in shock, then settle at chest height
             up = MO.smooth(recoil)
             settle = MO.ramp(f, IMPACT + 30, IMPACT + 50)
             hL = R0['shoulder_L'] + R0['u'] * (0.25 - 0.3 * settle) + R0['s'] * 0.18 + R0['f'] * 0.2
             hR = R0['shoulder_R'] + R0['u'] * (0.25 - 0.3 * settle) - R0['s'] * 0.18 + R0['f'] * 0.2
-            rest = {'L': R0['shoulder_L'] - R0['u'] * 0.5, 'R': R0['shoulder_R'] - R0['u'] * 0.5}
-            P['hands'] = {'L': rest['L'].lerp(hL, up), 'R': rest['R'].lerp(hR, up)}
+            from_axe = {'L': STUCK_LOC + STUCK_D * GRIP_L, 'R': GRIP_IMPACT}
+            P['hands'] = {'L': from_axe['L'].lerp(hL, up), 'R': from_axe['R'].lerp(hR, up)}
             P['elbow_pole'] = {'L': R0['s'] * 1.0 - R0['u'] * 0.5, 'R': -R0['s'] * 1.0 - R0['u'] * 0.5}
             lloyd.pose(P)
-            # axe stuck in the block top, handle sticking up toward Lloyd
-            d = Vector((0.08, 0.75, 0.62)).normalized()
-            head_pt = BLOCK + Vector((0.0, 0.02, TOP - 0.06))
-            axe.location = head_pt - d * 0.74
-            axe.rotation_quaternion = kit.look_quat(Vector((0, -1, 0)) - d * (-d.y), up=d)
-            wob = 6 * math.exp(-(f - IMPACT) / 6) * math.sin((f - IMPACT) * 1.9)
-            axe.rotation_quaternion = Quaternion(Vector((1, 0, 0)), math.radians(wob)) @ axe.rotation_quaternion
+            # axe stays stuck in the block; the handle wobbles from the blow
+            k = f - HOLD_END
+            wob = 5 * math.exp(-k / 6) * math.sin(k * 1.9)
+            q = Quaternion(SWING_N, math.radians(wob))
+            axe.rotation_quaternion = q @ kit.look_quat(blade_dir(STUCK_D), up=STUCK_D)
+            axe.location = _HEAD_C + q @ (STUCK_LOC - _HEAD_C)
         lloyd.key(f)
         axe.keyframe_insert('location', frame=f)
         axe.keyframe_insert('rotation_quaternion', frame=f)
@@ -419,7 +463,7 @@ def build_C(samples=48):
             set_visible(mike, f < IMPACT, f)
             set_visible(mike2, f >= IMPACT, f)
         # ---------------- burst: feathers drift, chips fly and land
-        tt = max(0.0, (f - IMPACT) / 30.0)
+        tt = max(0.0, (f - IMPACT + 1.5) / 30.0)
         for ob, (v, spin, tau, vterm, p0) in zip(feathers, fdat):
             if f < IMPACT:
                 ob.location = p0
@@ -463,18 +507,21 @@ def build_C(samples=48):
         # ---------------- camera: hold on the raised axe, impact flip-shake, pan right after Mike
         lin = (f - 1) / (C_FRAMES - 1)
         e = 0.75 * MO.smooth(MO.ramp(f, IMPACT + 8, C_FRAMES)) + 0.25 * lin
-        tgt = BLOCK + Vector((0.05 + 0.7 * e, 0.1 + 0.9 * e, 0.95 - 0.35 * e))
-        kick = 0.0
-        if f >= IMPACT:
-            kick = 0.035 * math.exp(-(f - IMPACT) / 3.0) * (1 if (f - IMPACT) % 2 == 0 else -1)
+        tgt = BLOCK + Vector((0.05 + 0.5 * e, 0.1 + 0.8 * e, 0.95 - 0.35 * e))
+        kick = {IMPACT: 0.012, IMPACT + 1: -0.012}.get(f, 0.0)
         kit.aim_camera(cam, tgt + Vector((kick, 0, kick * 0.6)),
                        4.15 + 0.15 * e - 0.15 * MO.ramp(f, 1, IMPACT) - 0.004 * f,
                        25.0, -8 + 10 * e)
-        if f < IMPACT:
-            focus.location = BLOCK + Vector((0, 0, TOP + 0.5))
+        face = lloyd.head.location.copy()
+        mb = mike2.body.location
+        if f < 9:
+            fp = BLOCK + Vector((0, 0, TOP + 0.5))
+        elif f < IMPACT + 6:
+            fp = CONTACT
         else:
-            mb = mike2.body.location
-            focus.location = Vector((mb.x, mb.y, mb.z))
+            fp = CONTACT.lerp(face, MO.smooth(MO.ramp(f, IMPACT + 6, IMPACT + 13)))
+            fp = fp.lerp(Vector((mb.x, mb.y, mb.z)), MO.smooth(MO.ramp(f, IMPACT + 24, IMPACT + 34)))
+        focus.location = fp
         common.key_cam(cam, focus, f)
     return sc
 
