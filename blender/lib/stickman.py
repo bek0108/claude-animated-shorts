@@ -49,6 +49,14 @@ class Look:
         self.mustache = False
         self.mustache_col = '#5a554f'
         self.belly = 1.0
+        # outfit: 'vest' (railroad hi-vis vest), 'overalls' (bib overalls over a shirt), 'dress' (dress + apron)
+        self.outfit = 'vest'
+        # hat: 'hard' (hard hat), 'straw' (wide-brim straw hat), 'bun' (hair cap + bun), 'none'
+        self.hat = 'hard'
+        self.stripe_metal = 0.4
+        self.hat_band_col = '#7a2a22'
+        self.hair_col = '#6b4428'
+        self.button_col = '#c9a24a'
         self.__dict__.update(kw)
 
     @property
@@ -95,7 +103,12 @@ class Stickman:
         self.m_brow = mat_flat(f'{L.name}_brow', L.brow_col, rough=0.7)
         self.m_vest = mat_noise(f'{L.name}_vest', [(0.2, _shade(L.vest_col, 0.9)), (0.8, L.vest_col)],
                                 scale=40, rough=0.75, bump=0.08)
-        self.m_stripe = mat_flat(f'{L.name}_stripe', L.stripe_col, rough=0.3, metal=0.4, spec=0.7)
+        self.m_stripe = mat_flat(f'{L.name}_stripe', L.stripe_col, rough=0.3 if L.stripe_metal else 0.6,
+                                 metal=L.stripe_metal, spec=0.7 if L.stripe_metal else 0.35)
+        self.m_band = mat_flat(f'{L.name}_hatband', L.hat_band_col, rough=0.6)
+        self.m_hair = mat_noise(f'{L.name}_hair', [(0.3, _shade(L.hair_col, 0.8)), (0.8, L.hair_col)],
+                                scale=60, rough=0.55, bump=0.15, stretch=(1, 1, 0.2))
+        self.m_button = mat_flat(f'{L.name}_button', L.button_col, rough=0.3, metal=0.8, spec=0.8)
         self.m_shirt = mat_flat(f'{L.name}_shirt', L.shirt_col, rough=0.8)
         self.m_hat = mat_flat(f'{L.name}_hat', L.hat_col, rough=0.35, spec=0.5, coat=0.3)
         self.m_boot = mat_flat(f'{L.name}_boot', L.boot_col, rough=0.7)
@@ -145,20 +158,25 @@ class Stickman:
                 v.co.y *= 1 + (L.belly - 1) * k
         # neck (dark)
         bm_cyl(bm, (0, 0, T - 0.03), (0, 0, T + L.neck + 0.05), 0.034, seg=12, mat_index=3)
-        # reflective vest stripes: two rings + two front/back straps
-        for zz in (T * 0.30, T * 0.52):
-            bm_cyl(bm, (0, 0, zz - 0.018), (0, 0, zz + 0.018), r * 1.035 * _belly_r(L, zz), seg=28,
-                   mat_index=1)
-        for sx in (-1, 1):
-            for sy in (-1, 1):
-                x = sx * r * 0.42
-                y = sy * math.sqrt(max(r * r - x * x, 0)) * 1.02
-                bm_box(bm, (x, y * (L.belly if sy < 0 else 1.0) ** 0.5, T * 0.62), (0.03, 0.012, T * 0.62),
+        if L.outfit == 'vest':
+            # reflective vest stripes: two rings + two front/back straps
+            for zz in (T * 0.30, T * 0.52):
+                bm_cyl(bm, (0, 0, zz - 0.018), (0, 0, zz + 0.018), r * 1.035 * _belly_r(L, zz), seg=28,
                        mat_index=1)
+            for sx in (-1, 1):
+                for sy in (-1, 1):
+                    x = sx * r * 0.42
+                    y = sy * math.sqrt(max(r * r - x * x, 0)) * 1.02
+                    bm_box(bm, (x, y * (L.belly if sy < 0 else 1.0) ** 0.5, T * 0.62), (0.03, 0.012, T * 0.62),
+                           mat_index=1)
+        elif L.outfit == 'overalls':
+            _overalls(bm, L, r, T)
+        elif L.outfit == 'dress':
+            _dress(bm, L, r, T)
         # shirt collar band where vest meets neck
         bm_cyl(bm, (0, 0, T - 0.07), (0, 0, T - 0.02), r * 0.78, seg=20, mat_index=2)
-        ob = mesh_obj(f'{L.name}_torso', bm, self.coll, [self.m_vest, self.m_stripe, self.m_shirt, self.m_limb],
-                      smooth=True)
+        ob = mesh_obj(f'{L.name}_torso', bm, self.coll, [self.m_vest, self.m_stripe, self.m_shirt, self.m_limb,
+                                                         self.m_button], smooth=True)
         return ob
 
     def _build_head(self):
@@ -170,21 +188,12 @@ class Stickman:
         bm_sphere(bm, (0, 0, 0), r, seg=32, rings=20)
         skull = mesh_obj(f'{L.name}_skull', bm, self.coll, self.m_skin, smooth=True)
         skull.parent = root
-        # hard hat
-        bm = bmesh.new()
-        hr = r * 1.07
-        bmesh.ops.create_uvsphere(bm, u_segments=32, v_segments=20, radius=hr)
-        cut = r * 0.58
-        bmesh.ops.transform(bm, matrix=Matrix.Translation((0, 0.0, 0.03)), verts=bm.verts)
-        geom = bm.verts[:] + bm.edges[:] + bm.faces[:]
-        bmesh.ops.bisect_plane(bm, geom=geom, plane_co=(0, 0, cut), plane_no=(0, 0, 1), clear_inner=True)
-        bmesh.ops.holes_fill(bm, edges=[e for e in bm.edges if e.is_boundary])
-        # brim ring + front peak + top ridge
-        rim_r = math.sqrt(max(hr * hr - (cut - 0.03) ** 2, 0)) + 0.012
-        bm_cyl(bm, (0, 0, cut - 0.010), (0, 0, cut + 0.010), rim_r + 0.008, seg=32)
-        bm_sphere(bm, (0, -rim_r * 0.92, cut - 0.002), 1.0, scale=(rim_r * 0.62, rim_r * 0.22, 0.012), seg=24, rings=8)
-        hat = mesh_obj(f'{L.name}_hat', bm, self.coll, self.m_hat, smooth=True)
-        hat.parent = root
+        if L.hat == 'hard':
+            self._hard_hat(root, r)
+        elif L.hat == 'straw':
+            self._straw_hat(root, r)
+        elif L.hat == 'bun':
+            self._hair_bun(root, r)
         # eyes + brows (positioned every frame in pose())
         self.eyes = {}
         self.brows = {}
@@ -217,6 +226,51 @@ class Stickman:
                 m.location = n * (r * 0.985)
                 m.rotation_quaternion = _frame(xa, n).to_quaternion()
         return root
+
+    def _hard_hat(self, root, r):
+        L = self.L
+        bm = bmesh.new()
+        hr = r * 1.07
+        bmesh.ops.create_uvsphere(bm, u_segments=32, v_segments=20, radius=hr)
+        cut = r * 0.58
+        bmesh.ops.transform(bm, matrix=Matrix.Translation((0, 0.0, 0.03)), verts=bm.verts)
+        geom = bm.verts[:] + bm.edges[:] + bm.faces[:]
+        bmesh.ops.bisect_plane(bm, geom=geom, plane_co=(0, 0, cut), plane_no=(0, 0, 1), clear_inner=True)
+        bmesh.ops.holes_fill(bm, edges=[e for e in bm.edges if e.is_boundary])
+        # brim ring + front peak + top ridge
+        rim_r = math.sqrt(max(hr * hr - (cut - 0.03) ** 2, 0)) + 0.012
+        bm_cyl(bm, (0, 0, cut - 0.010), (0, 0, cut + 0.010), rim_r + 0.008, seg=32)
+        bm_sphere(bm, (0, -rim_r * 0.92, cut - 0.002), 1.0, scale=(rim_r * 0.62, rim_r * 0.22, 0.012), seg=24, rings=8)
+        hat = mesh_obj(f'{L.name}_hat', bm, self.coll, self.m_hat, smooth=True)
+        hat.parent = root
+
+    def _straw_hat(self, root, r):
+        L = self.L
+        bm = bmesh.new()
+        z0 = r * 0.58
+        # wide brim, turned up a little so the eyes stay visible from the 3/4 camera
+        ret = bmesh.ops.create_circle(bm, cap_ends=True, segments=40, radius=r * 1.62)
+        for v in ret['verts']:
+            v.co.z = z0 + 0.018 * (v.co.length / (r * 1.62)) ** 2
+        bmesh.ops.solidify(bm, geom=bm.faces[:], thickness=0.014)
+        # crown
+        bm_cyl(bm, (0, 0, z0 - 0.01), (0, 0, z0 + 0.15), r * 0.86, seg=32, r1=r * 0.80)
+        bm_sphere(bm, (0, 0, z0 + 0.15), 1.0, scale=(r * 0.80, r * 0.80, 0.035), seg=24, rings=8)
+        bm_cyl(bm, (0, 0, z0 + 0.005), (0, 0, z0 + 0.05), r * 0.875, seg=32, r1=r * 0.865, mat_index=1)
+        hat = mesh_obj(f'{L.name}_hat', bm, self.coll, [self.m_hat, self.m_band], smooth=True)
+        hat.parent = root
+
+    def _hair_bun(self, root, r):
+        L = self.L
+        bm = bmesh.new()
+        bmesh.ops.create_uvsphere(bm, u_segments=32, v_segments=20, radius=r * 1.045)
+        n = Vector((0, 0.42, 1)).normalized()
+        geom = bm.verts[:] + bm.edges[:] + bm.faces[:]
+        bmesh.ops.bisect_plane(bm, geom=geom, plane_co=(0, 0, r * 0.36), plane_no=n, clear_inner=True)
+        bmesh.ops.holes_fill(bm, edges=[e for e in bm.edges if e.is_boundary])
+        bm_sphere(bm, (0, r * 0.62, r * 0.72), r * 0.36, seg=20, rings=12)
+        hair = mesh_obj(f'{L.name}_hair', bm, self.coll, self.m_hair, smooth=True)
+        hair.parent = root
 
     # ------------------------------------------------------------ pose
     def pose(self, P):
@@ -350,6 +404,50 @@ class Stickman:
             ob.keyframe_insert('location', frame=frame)
             ob.keyframe_insert('rotation_quaternion', frame=frame)
             ob.keyframe_insert('scale', frame=frame)
+
+
+def _overalls(bm, L, r, T):
+    """Bib overalls: denim (vest material, index 0) below the bib line, shirt (index 2) above,
+    a front bib, two straps over the shoulders (index 1) and brass buttons (index 4)."""
+    zb = T * 0.62
+    for f in bm.faces:
+        if f.calc_center_median().z > zb and f.material_index == 0:
+            f.material_index = 2
+    # bib panel on the front (-Y)
+    bm_box(bm, (0, -r * 0.93, zb - 0.02), (r * 1.05, 0.03, T * 0.36), mat_index=0)
+    bm_box(bm, (0, -r * 0.965, zb - 0.06), (r * 0.55, 0.02, 0.07), mat_index=1)   # bib pocket
+    for sx in (-1, 1):
+        x = sx * r * 0.40
+        # front strap from the bib corner up over the shoulder, then down the back
+        bm_box(bm, (x, -r * 0.80, T * 0.86), (0.034, 0.03, T * 0.40), mat_index=1)
+        bm_box(bm, (x, 0.0, T + 0.015), (0.036, r * 1.6, 0.03), mat_index=1)
+        bm_box(bm, (x, r * 0.86, T * 0.78), (0.034, 0.03, T * 0.5), mat_index=1)
+        bm_sphere(bm, (x, -r * 0.985, zb + 0.09), 0.016, scale=(1, 0.6, 1), seg=10, rings=6, mat_index=4)
+    # waistband
+    bm_cyl(bm, (0, 0, T * 0.06), (0, 0, T * 0.12), r * 1.04, seg=28, mat_index=1)
+
+
+def _dress(bm, L, r, T):
+    """Dress (vest material, index 0) with a flared skirt to the knee and a white apron (index 1)."""
+    ret = bmesh.ops.create_cone(bm, cap_ends=True, segments=32, radius1=r * 2.05, radius2=r * 1.02,
+                                depth=0.46)
+    bmesh.ops.translate(bm, vec=(0, 0, -0.18), verts=ret['verts'])
+    # gentle hem wave
+    for v in ret['verts']:
+        if v.co.z < -0.4:
+            a = math.atan2(v.co.y, v.co.x)
+            v.co.z += 0.012 * math.sin(a * 7)
+    for f in {f for v in ret['verts'] for f in v.link_faces}:
+        f.material_index = 0
+    # apron: front panel from waist to near the hem + bib + waist tie
+    slope = math.atan2(r * 1.03, 0.46)
+    vs = bm_box(bm, (0, 0, 0), (r * 1.3, 0.018, 0.40), mat_index=1)
+    bmesh.ops.transform(bm, matrix=Matrix.Translation((0, -(r * 1.535 + 0.012), -0.19))
+                        @ Matrix.Rotation(-slope, 4, 'X'), verts=vs)
+    bm_box(bm, (0, -r * 0.96, T * 0.48), (r * 0.95, 0.02, T * 0.40), mat_index=1)
+    bm_cyl(bm, (0, 0, T * 0.06), (0, 0, T * 0.12), r * 1.05, seg=28, mat_index=1)
+    # collar
+    bm_cyl(bm, (0, 0, T - 0.09), (0, 0, T - 0.05), r * 0.86, seg=24, mat_index=1)
 
 
 def _belly_r(L, zz):
