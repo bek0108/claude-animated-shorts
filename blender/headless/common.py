@@ -65,3 +65,10 @@ def blink_at(t, times, dur=0.13):
         if abs(t - b) < dur / 2:
             return 1.0 - abs(t - b) / (dur / 2)
     return 0.0
+
+
+def push_dist(f, d0, d1, d2, n, tau=9.0):
+    """Camera distance with the series' opening move: a fast push-in in the first second (exponential, from
+    d0 to about d1 by frame 31) on top of a steady slow drift from d1 to d2 over the shot. Never zero speed."""
+    import math
+    return d1 + (d0 - d1) * math.exp(-(f - 1) / tau) + (d2 - d1) * (f - 1) / max(1, n - 1)

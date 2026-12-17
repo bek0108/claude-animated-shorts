@@ -6,6 +6,7 @@ scene and keys frames 1..nframes. Usage:
   python sNN_x.py <shot> still  <frame> <out.png> [scale%]
   python sNN_x.py <shot> frames <f1,f2,..> <outdir> [scale%]
   python sNN_x.py <shot> anim   <outdir> [scale%]      (resumes: skips frames already on disk)
+  python sNN_x.py <shot> check  <f1,f2,..|all>            (frame check, no render: framecheck.py)
 """
 import os
 import sys
@@ -17,6 +18,13 @@ def main(SHOTS, prefix):
     args = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]
     shot, mode = args[0], args[1]
     nframes, build = SHOTS[shot]
+    if mode == 'check':
+        import framecheck
+        sc = build(1)
+        sc.frame_start, sc.frame_end = 1, nframes
+        frames = list(range(1, nframes + 1)) if args[2] == 'all' else [int(x) for x in args[2].split(',')]
+        framecheck.run(sc, frames, f'{prefix}{shot}')
+        return
     nargs = {'still': 4, 'frames': 4, 'anim': 3}[mode]
     scale = int(args[nargs]) if len(args) > nargs else 100
     sc = build(int(os.environ.get('SAMPLES', 48)))

@@ -20,8 +20,8 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [os.path.join(HERE, '..', 'lib'), HERE]
 
-import bmesh  # noqa: E402
-import bpy
+import bpy  # noqa: E402
+import bmesh
 
 import common
 import farm as FM
@@ -40,12 +40,12 @@ TOP = 0.53                     # chopping block top height
 
 # ------------------------------------------------------------------ helpers
 def set_visible(bird, vis, frame):
-    for ob in bird.coll.all_objects:
+    for ob in list(bird.coll.all_objects):
         ob.hide_render = not vis
         ob.hide_viewport = not vis
         ob.keyframe_insert('hide_render', frame=frame)
         ob.keyframe_insert('hide_viewport', frame=frame)
-    for fc in _fcurves(bird.coll.all_objects):
+    for fc in _fcurves(list(bird.coll.all_objects)):
         for kp in fc.keyframe_points:
             kp.interpolation = 'CONSTANT'
 
@@ -92,7 +92,7 @@ def lloyd_idle(t):
 
 # ------------------------------------------------------------------ shot A
 A_FRAMES = 105
-MIKE_A = Vector((0.25, 0.15, 0))
+MIKE_A = Vector((0.85, 1.65, 0))
 
 
 def build_A(samples=48):
@@ -101,15 +101,15 @@ def build_A(samples=48):
     clara = Stickman(CLARA)
     mike = Chicken(MIKE_HEAD, 'BIRD_MikeHead')
     hens = [Chicken(HEN_A), Chicken(HEN_B)]
-    FM.feed_pan(M, lloyd.coll, Vector((-0.9, -1.7, 0)), random.Random(3))
+    FM.feed_pan(M, bpy.data.collections['SET'], Vector((-0.9, -1.7, 0)), random.Random(3))
     common.finish()
     cam, focus = common.camera(fstop=2.0, lens=35)
 
-    start = Vector((2.25, 1.55, 0))
-    stop = Vector((0.95, 0.75, 0))
+    start = Vector((2.55, 0.55, 0))
+    stop = Vector((1.5, 1.2, 0))
     wdir = (stop - start).normalized()
     wlen = (stop - start).length
-    clara_pos = Vector((2.35, 2.75, 0))
+    clara_pos = Vector((2.15, 3.05, 0))
     for f in range(1, A_FRAMES + 1):
         sc.frame_set(f)
         t = (f - 1) / 30.0
@@ -172,9 +172,9 @@ def build_A(samples=48):
         _hens(hens, t, f)
         common.spin_windmill(f)
         # ---- camera: follows Lloyd's walk with a slow push
-        mid = (w['pos'] + MIKE_A) / 2
-        tgt = Vector((mid.x + 0.2, mid.y - 0.5, 0.6))
-        kit.aim_camera(cam, tgt, 5.0 - 0.4 * e, 25.0, 6.0 - 6.0 * e)
+        mid = ((w['pos'] + MIKE_A) / 2).lerp(clara_pos, 0.2)
+        tgt = Vector((mid.x, mid.y - 0.3, 0.55))
+        kit.aim_camera(cam, tgt, common.push_dist(f, 5.4, 5.15, 4.45, A_FRAMES, tau=14), 25.0, 6.0 - 6.0 * e)
         focus.location = Vector((w['pos'].x, w['pos'].y, 1.6)).lerp(Vector((MIKE_A.x, MIKE_A.y, 0.6)),
                                                                      MO.ramp(f, 62, 80))
         common.key_cam(cam, focus, f)
@@ -273,7 +273,7 @@ def build_B(samples=48):
         _hens(hens, t, f)
         common.spin_windmill(f)
         tgt = BLOCK + Vector((0.05, 0.15, 0.95 + 0.1 * e))
-        kit.aim_camera(cam, tgt, 4.5 - 0.5 * e, 25.0, -12 + 4 * e)
+        kit.aim_camera(cam, tgt, common.push_dist(f, 4.7, 4.5, 3.95, B_FRAMES, tau=14), 25.0, -12 + 4 * e)
         focus.location = mp['body'] + Vector((0, 0, 0.12))
         common.key_cam(cam, focus, f)
     return sc
@@ -332,8 +332,8 @@ def build_C(samples=48):
                      Vector((rng.uniform(-18, 18), rng.uniform(-18, 18), rng.uniform(-18, 18))),
                      BLOCK + Vector((rng.uniform(-0.15, 0.15), rng.uniform(-0.15, 0.15), TOP + 0.02))))
     # Mike after the chop: jump off the block, then a frantic run to the right
-    land = BLOCK + Vector((0.75, -0.55, 0))
-    run_dir = Vector((1.0, -0.25, 0)).normalized()
+    land = BLOCK + Vector((0.5, 0.62, 0))
+    run_dir = Vector((0.45, 1.0, 0)).normalized()
     for f in range(1, C_FRAMES + 1):
         sc.frame_set(f)
         t = (f - 1) / 30.0
@@ -461,12 +461,14 @@ def build_C(samples=48):
         _hens(hens, t, f)
         common.spin_windmill(f)
         # ---------------- camera: hold on the raised axe, impact flip-shake, pan right after Mike
-        e = MO.smooth(MO.ramp(f, IMPACT + 8, C_FRAMES))
-        tgt = BLOCK + Vector((0.05 + 1.0 * e, 0.1 - 0.35 * e, 0.95 - 0.3 * e))
+        lin = (f - 1) / (C_FRAMES - 1)
+        e = 0.75 * MO.smooth(MO.ramp(f, IMPACT + 8, C_FRAMES)) + 0.25 * lin
+        tgt = BLOCK + Vector((0.05 + 0.7 * e, 0.1 + 0.9 * e, 0.95 - 0.35 * e))
         kick = 0.0
         if f >= IMPACT:
             kick = 0.035 * math.exp(-(f - IMPACT) / 3.0) * (1 if (f - IMPACT) % 2 == 0 else -1)
-        kit.aim_camera(cam, tgt + Vector((kick, 0, kick * 0.6)), 4.1 + 0.6 * e - 0.15 * MO.ramp(f, 1, IMPACT),
+        kit.aim_camera(cam, tgt + Vector((kick, 0, kick * 0.6)),
+                       4.15 + 0.15 * e - 0.15 * MO.ramp(f, 1, IMPACT) - 0.004 * f,
                        25.0, -8 + 10 * e)
         if f < IMPACT:
             focus.location = BLOCK + Vector((0, 0, TOP + 0.5))

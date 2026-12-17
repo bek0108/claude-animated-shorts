@@ -13,7 +13,8 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [os.path.join(HERE, '..', 'lib'), HERE]
 
-import common  # noqa: E402
+import bpy  # noqa: E402
+import common
 import farm as FM
 import kit
 import motion as MO
@@ -39,8 +40,8 @@ def build_A(samples=48):
     hens = [Chicken(HEN_A), Chicken(HEN_B)]
     axe = FM.axe(M, lloyd.coll, 'lloyd_axe')
     import random
-    FM.feed_pan(M, lloyd.coll, Vector((-0.8, -2.0, 0)), random.Random(3))
-    FM.weeds(M, lloyd.coll, [Vector(v) for v in ((0.75, -1.65, 0), (-1.45, -1.0, 0), (1.25, -0.5, 0),
+    FM.feed_pan(M, bpy.data.collections['SET'], Vector((-0.8, -2.0, 0)), random.Random(3))
+    FM.weeds(M, bpy.data.collections['SET'], [Vector(v) for v in ((0.75, -1.65, 0), (-1.45, -1.0, 0), (1.25, -0.5, 0),
                                                  (-1.7, -0.1, 0), (0.95, 0.9, 0))],
              random.Random(4))
     common.finish()
@@ -120,7 +121,7 @@ def build_A(samples=48):
         common.spin_windmill(f)
         # ---------------- camera: 3/4 view 25 deg down, slow push-in drifting left with Mike
         tgt = Vector((0.12 - 0.25 * e, -0.5 - 0.2 * e, 0.42))
-        kit.aim_camera(cam, tgt, 4.4 - 0.45 * e, 25.0, 4.0 - 4.0 * e)
+        kit.aim_camera(cam, tgt, common.push_dist(f, 5.0, 4.45, 3.8, FRAMES), 25.0, 4.0 - 4.0 * e)
         focus.location = P['body'] + Vector((0, 0, 0.08))
         common.key_cam(cam, focus, f)
     return sc
